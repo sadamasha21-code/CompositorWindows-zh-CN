@@ -56,12 +56,16 @@ namespace {
 ui::CapsuleDropdown* glassCombo(){auto* box=new ui::CapsuleDropdown;box->useGlassPopup();return box;}
 std::filesystem::path subjectModelPath(){
     auto model=QDir(QApplication::applicationDirPath()).filePath("models/birefnet-lite.onnx");
+#ifndef COMPOSITOR_PORTABLE_RUNTIME
     if(!QFileInfo::exists(model))model=QStringLiteral(COMPOSITOR_SOURCE_ROOT)+"/dependencies/imaging/model/birefnet-lite.onnx";
+#endif
     return std::filesystem::path(model.toStdWString());
 }
 std::filesystem::path depthModelPath(){
     auto model=QDir(QApplication::applicationDirPath()).filePath("models/depth-anything-v2-small.onnx");
+#ifndef COMPOSITOR_PORTABLE_RUNTIME
     if(!QFileInfo::exists(model))model=QStringLiteral(COMPOSITOR_SOURCE_ROOT)+"/dependencies/imaging/depth-model/depth-anything-v2-small.onnx";
+#endif
     return std::filesystem::path(model.toStdWString());
 }
 struct VolumetricPreparation {
@@ -575,7 +579,7 @@ class FilterPanel final:public ui::EditPanelSession {
             }
             host_.commit({{},original_.id,false,{},std::move(layers),"Split to Layers"});
         }else if(answer==QDialog::Accepted&&extractingDepth_&&depthLayer_&&host_.commit){
-            Layer layer;layer.id=newId();layer.name="Depth";layer.raster=std::move(depthLayer_);
+            Layer layer;layer.id=newId();layer.name="深度";layer.raster=std::move(depthLayer_);
             ui::EditPanelResult result;result.active=original_.id;result.insertAfterTarget.push_back(std::move(layer));
             result.insertName="Extract Depth";result.insertAboveClipping=true;result.activateInserted=true;
             host_.commit(std::move(result));

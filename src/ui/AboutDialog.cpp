@@ -20,12 +20,12 @@ QString link(const QString& address, const QString& text) {
 // Paragraph spacing sits between paragraphs only, so nothing follows the last sentence.
 QString aboutText() {
     const QStringList paragraphs{
-        "An independent Windows port of Compositor by Robbie Tilton.",
-        "Compose images with layers, masks, selections, painting, adjustments, filters, and background removal. Import and develop RAW images, combine photos with focus stacking, and save editable .comp projects.",
-        "Maintained by " + link("https://x.com/Cengokill", "@Cengokill") + ", Compositor Windows receives regular updates that follow Compositor's update history, with approximately one release per week. Full Mac equivalence and project exchange are unverified.",
-        link("https://github.com/robbietilton/Compositor", "Original Compositor project") + "<br>Copyright Wonder Assembly LLC. MIT source.",
-        "This independent port is not endorsed by the upstream author.",
-        "Qt and other dependency notices accompany this package."};
+        "基于 Robbie Tilton 的 Compositor 制作的 Windows 便携版。",
+        "使用图层、蒙版、选区、画笔、调整和滤镜合成图像，也可移除背景、处理 RAW 照片、进行焦点堆栈，并保存可编辑的 .comp 工程。",
+        "Windows 移植项目由 " + link("https://x.com/Cengokill", "@Cengokill") + " 维护。与 Mac 版的完整功能及工程互通性尚未验证。",
+        link("https://github.com/robbietilton/Compositor", "Compositor 原始项目") + "<br>版权所有 © Wonder Assembly LLC，源代码采用 MIT 许可。",
+        "本定制版本未经原作者背书。",
+        "Qt 和其他依赖项的许可声明随软件包提供。"};
     QString text;
     for (const auto& paragraph : paragraphs)
         text += QString("<p style=\"margin: %1px 0 0 0;\">%2</p>").arg(text.isEmpty() ? 0 : 10).arg(paragraph);
@@ -43,7 +43,10 @@ QDialog* openAboutDialog(QWidget* parent) {
     layout->setSpacing(12);
     auto* heading = new QLabel("Compositor");
     heading->setProperty("glassHeading", true);
-    auto* version = new QLabel("Compositor Windows " + QCoreApplication::applicationVersion());
+    auto label = "Compositor Windows " + QCoreApplication::applicationVersion();
+    if (QCoreApplication::instance()->property("portableBuild").toBool())
+        label += "（简体中文便携版）";
+    auto* version = new QLabel(label);
     version->setObjectName("aboutVersion");
     version->setTextFormat(Qt::PlainText);
     // The version reads as part of the title, in the same ink.

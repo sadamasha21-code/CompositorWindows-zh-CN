@@ -1,3 +1,4 @@
+#include "ui/ZhCn.h"
 #include "MainWindow.h"
 #include "NumberScrub.h"
 #include "EditorIcons.h"
@@ -570,7 +571,7 @@ bool MainWindow::publishTextEdit(){
     TextContent shown=session.style;
     if(!session.preedit.empty()){auto withMark=shown;if(text::replaceText(withMark,session.caret,0,session.preedit))shown=std::move(withMark);}
     const auto previousRaster=session.layout.raster;const int previousWidth=session.layout.width,previousHeight=session.layout.height;
-    try{session.layout=text::layoutText(shown);}catch(const std::exception& error){statusBar()->showMessage(error.what());return false;}
+    try{session.layout=text::layoutText(shown);}catch(const std::exception& error){statusBar()->showMessage(compositor::zh::text(error.what()));return false;}
     const bool glyphsChanged=session.layout.raster!=previousRaster||session.layout.width!=previousWidth||session.layout.height!=previousHeight;
     const auto& layout=session.layout;
     Layer* existing=nullptr;
@@ -679,7 +680,7 @@ void MainWindow::beginText(Point point,bool forceNew,bool extend,int clickCount)
         }
     }
     if(session.layerId.empty()){session.style.value.clear();session.style.colorRuns.clear();session.style.fontRuns.clear();session.style.red=foreground_.redF();session.style.green=foreground_.greenF();session.style.blue=foreground_.blueF();session.style.alpha=foreground_.alphaF();session.style.value=kPlaceholderText;}
-    try{session.layout=text::layoutText(session.style);}catch(const std::exception& error){statusBar()->showMessage(error.what());return;}
+    try{session.layout=text::layoutText(session.style);}catch(const std::exception& error){statusBar()->showMessage(compositor::zh::text(error.what()));return;}
     if(!session.layerId.empty()){
         auto found=std::find_if(project->document->layers.begin(),project->document->layers.end(),[&](const Layer& layer){return layer.id==session.layerId;});
         if(found!=project->document->layers.end())alignTextOrigin(session.originX,session.originY,session.style,session.layout,*found);
@@ -794,7 +795,7 @@ void MainWindow::beginParagraph(Point start,Point end){
     session.style.value.clear();session.style.colorRuns.clear();session.style.fontRuns.clear();session.style.value=kPlaceholderText;
     session.style.red=foreground_.redF();session.style.green=foreground_.greenF();session.style.blue=foreground_.blueF();session.style.alpha=foreground_.alphaF();
     session.style.boxWidth=std::clamp(std::abs(end.x-start.x),16.,30000.);session.style.boxHeight=std::clamp(std::abs(end.y-start.y),16.,30000.);
-    try{session.layout=text::layoutText(session.style);}catch(const std::exception& error){statusBar()->showMessage(error.what());return;}
+    try{session.layout=text::layoutText(session.style);}catch(const std::exception& error){statusBar()->showMessage(compositor::zh::text(error.what()));return;}
     session.homeOriginX=session.originX;session.homeOriginY=session.originY;
     session.anchor=0;session.caret=text::utf16Length(session.style.value);textSession_=std::move(session);tool_=Tool::Text;
     if(canvas())canvas()->setFocus();publishTextEdit();
@@ -847,7 +848,7 @@ bool MainWindow::finishText(){
         }
         textDefaults_.fontFamily=session.style.fontFamily;textDefaults_.fontStyle=session.style.fontStyle;textDefaults_.fontSize=session.style.fontSize;
         clear();if(project==current())refresh();return true;
-    }catch(const std::exception& error){if(!textSession_)textSession_=std::move(session);statusBar()->showMessage(error.what());if(textSession_)publishTextEdit();return false;}
+    }catch(const std::exception& error){if(!textSession_)textSession_=std::move(session);statusBar()->showMessage(compositor::zh::text(error.what()));if(textSession_)publishTextEdit();return false;}
 }
 void MainWindow::cancelText(){
     textSelecting_=false;

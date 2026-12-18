@@ -111,7 +111,7 @@ QDialog* openWhatsNewDialog(QWidget* parent,const QString& version,const Release
     content->setMinimumSize(0,0);
     QString markdown;
     const auto append=[&](const QString& title,const QString& body){if(hasContent(body))markdown+=QStringLiteral("## ")+title+QStringLiteral("\n\n")+body.trimmed()+QStringLiteral("\n\n");};
-    append("New features",notes.features);append("Improvements",notes.improvements);append("Fixes",notes.fixes);
+    append("新功能",notes.features);append("改进",notes.improvements);append("修复",notes.fixes);
     content->setMarkdown(markdown);layout->addWidget(content,1);
     auto* buttons=new QHBoxLayout;buttons->addStretch();
     auto* proceed=new QPushButton("Continue");proceed->setObjectName("whatsNewContinue");proceed->setDefault(true);proceed->setProperty("pill",true);proceed->setProperty("primary",true);

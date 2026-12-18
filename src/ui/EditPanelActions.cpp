@@ -1,3 +1,4 @@
+#include "ui/ZhCn.h"
 #include "MainWindow.h"
 #include "EditPanelSession.h"
 #include <QDialog>
@@ -121,7 +122,7 @@ ui::EditPanelHost MainWindow::makeEditPanelHost(EditorProject& project,const Doc
                 // Cancel still ends the source transaction so independently
                 // accepted imports survive; only a failed end rolls it back.
                 try{owner->history.end(owner->document,owner->active);}
-                catch(const std::exception& error){if(auto snapshot=owner->history.cancel()){owner->document=std::move(snapshot->document);owner->active=std::move(snapshot->activeLayer);}statusBar()->showMessage(QString::fromUtf8(error.what()));}
+                catch(const std::exception& error){if(auto snapshot=owner->history.cancel()){owner->document=std::move(snapshot->document);owner->active=std::move(snapshot->activeLayer);}statusBar()->showMessage(compositor::zh::text(QString::fromUtf8(error.what())));}
                 state->livePending=false;
             }
             owner->effectPreview.reset();if(current()==owner){
@@ -132,7 +133,7 @@ ui::EditPanelHost MainWindow::makeEditPanelHost(EditorProject& project,const Doc
             }
         }
     };
-    host.error=[this](const QString& message){statusBar()->showMessage(message);};
+    host.error=[this](const QString& message){statusBar()->showMessage(compositor::zh::text(message));};
     if(state->live){owner->history.begin(action,owner->document,owner->active);state->livePending=true;}
     return host;
 }

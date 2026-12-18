@@ -1,3 +1,4 @@
+#include "ui/ZhCn.h"
 #include "MainWindow.h"
 #include "LayerPanel.h"
 #include "filters/PixelFilters.h"
@@ -82,7 +83,7 @@ bool MainWindow::handleEditingKey(QKeyEvent* event){
         if(plain&&shift&&key==Qt::Key_U){
             if(tool_==Tool::Shape){if(!shapeDraftId_.empty())pointerCancel();shapeStyle_.kind=shapeStyle_.kind==editing::ShapeKind::Rectangle?editing::ShapeKind::Ellipse:shapeStyle_.kind==editing::ShapeKind::Ellipse?editing::ShapeKind::Line:editing::ShapeKind::Rectangle;if(auto* combo=findChild<QComboBox*>("shapeKind")){QSignalBlocker block(combo);combo->setCurrentIndex(int(shapeStyle_.kind));}refresh(false,false);}else selectTool(Tool::Shape);return true;
         }
-    }catch(const std::exception& error){if(transformSession_&&!transformSession_->persistent)cancelTransformSession();statusBar()->showMessage(error.what());return true;}
+    }catch(const std::exception& error){if(transformSession_&&!transformSession_->persistent)cancelTransformSession();statusBar()->showMessage(compositor::zh::text(error.what()));return true;}
     return false;
 }
 
@@ -127,7 +128,7 @@ void MainWindow::interruptPointer(){
     if(transformSession_&&transformSession_->persistent){
         if(transformDrag_){transformSession_->draft=transformDrag_->original;transformSession_->duplicateOnDrag=false;transformDrag_.reset();
             // The pinned source restores the affine draft but retains current corners.
-            try{publishTransformSession(false);}catch(const std::exception& error){cancelTransformSession();statusBar()->showMessage(error.what());}}
+            try{publishTransformSession(false);}catch(const std::exception& error){cancelTransformSession();statusBar()->showMessage(compositor::zh::text(error.what()));}}
         pointerOwner_=nullptr;refresh();return;
     }
     if(cropDraft_){cropDrag_.reset();cropSnap_.reset();pointerOwner_=nullptr;refresh(false,false);return;}

@@ -1,3 +1,4 @@
+#include "ui/ZhCn.h"
 #include "MainWindow.h"
 #include "NumberScrub.h"
 #include "PropertyControls.h"
@@ -164,13 +165,13 @@ bool MainWindow::beginRetouch(Point point,Qt::KeyboardModifiers modifiers) {
     if(retouch_)cancelRetouch();
     // Source sampling is a pointer action, even on an ineligible paint target.
     if(tool_==Tool::CloneStamp&&modifiers.testFlag(Qt::AltModifier)) {
-        try{project->cloneAlignment.setSource(point);statusBar()->showMessage(QString("Clone source: %1, %2").arg(point.x,0,'f',1).arg(point.y,0,'f',1));}
-        catch(const std::exception& error){statusBar()->showMessage(error.what());}
+        try{project->cloneAlignment.setSource(point);statusBar()->showMessage(compositor::zh::text(QString("Clone source: %1, %2").arg(point.x,0,'f',1).arg(point.y,0,'f',1)));}
+        catch(const std::exception& error){statusBar()->showMessage(compositor::zh::text(error.what()));}
         return true;
     }
     auto* layer=active();
     if(!layer||layerSelection().ids.size()!=1)return true;
-    if(!project->maskSelected&&layer->deep&&layer->deep->isHdr()){statusBar()->showMessage("Use Layer > Convert HDR to 16-Bit before retouching");return true;}
+    if(!project->maskSelected&&layer->deep&&layer->deep->isHdr()){statusBar()->showMessage(compositor::zh::text("Use Layer > Convert HDR to 16-Bit before retouching"));return true;}
     const auto entries=layers::entries(*project->document);
     if(std::none_of(entries.begin(),entries.end(),[&](const layers::Entry& entry){return entry.id==layer->id&&entry.visible;}))return true;
     const auto& selected=project->document->selection;
@@ -181,14 +182,14 @@ bool MainWindow::beginRetouch(Point point,Qt::KeyboardModifiers modifiers) {
     else {settings.mode=healingMode_;settings.radius=brushSettings_.radius;settings.hardness=brushSettings_.hardness;settings.opacity=brushSettings_.opacity;settings.healingSeed=QRandomGenerator::global()->generate();}
     const bool mask=project->maskSelected;
     if(mask) {
-        if(settings.mode!=retouch::Mode::Blur){statusBar()->showMessage("Use Blur to retouch a mask. Clone, Healing, Smudge and Liquify edit image pixels.");return true;}
+        if(settings.mode!=retouch::Mode::Blur){statusBar()->showMessage(compositor::zh::text("Use Blur to retouch a mask. Clone, Healing, Smudge and Liquify edit image pixels."));return true;}
         if(!layer->mask||!layer->mask->enabled||!layer->mask->raster)return true;
     } else if(layer->group||!layer->adjustmentJson.empty()||(!layer->raster&&(settings.mode==retouch::Mode::Blur||isWarp(settings.mode))))return true;
     const Point start=modifiers.testFlag(Qt::ShiftModifier)&&lastBrushPoint_&&lastBrushLayer_==layer->id&&lastBrushMask_==mask?*lastBrushPoint_:point;
     retouch::Sources sources;
     if(settings.mode==retouch::Mode::Clone) {
         sources.cloneOffset=project->cloneAlignment.strokeOffset(start);
-        if(!sources.cloneOffset){statusBar()->showMessage("Alt-click where Clone Stamp should copy from first.");return true;}
+        if(!sources.cloneOffset){statusBar()->showMessage(compositor::zh::text("Alt-click where Clone Stamp should copy from first."));return true;}
     }
     const bool heal=tool_==Tool::SpotHealing;
     const bool huge=uint64_t(project->document->width)*project->document->height>=25000000;
@@ -210,7 +211,9 @@ bool MainWindow::beginRetouch(Point point,Qt::KeyboardModifiers modifiers) {
         const auto remainingPixels=retouchPixelBudget(document,original,mask);
         if(!brushGpu_) {
             auto shader=QDir(QApplication::applicationDirPath()).filePath("shaders/BrushCoverage.hlsl");
+#ifndef COMPOSITOR_PORTABLE_RUNTIME
             if(!QFileInfo::exists(shader))shader=QStringLiteral(COMPOSITOR_SOURCE_ROOT)+"/shaders/BrushCoverage.hlsl";
+#endif
             try{brushGpu_=std::make_shared<graphics::D3D11BrushCoverage>(std::filesystem::path(shader.toStdWString()),warp_);}
             catch(const std::exception& error){fallback=QString("Using software retouch coverage: ")+error.what();}
         }
@@ -226,8 +229,8 @@ bool MainWindow::beginRetouch(Point point,Qt::KeyboardModifiers modifiers) {
         retouchAxisAnchor_=modifiers.testFlag(Qt::ShiftModifier)?std::optional(point):std::nullopt;retouchAxisHorizontal_.reset();
         lastBrushPoint_=point;lastBrushLayer_=original.id;lastBrushMask_=mask;
         publishRetouch(false);refresh(true,false);
-        if(!fallback.isEmpty())statusBar()->showMessage(fallback);
-    } catch(const std::exception& error) {cancelRetouch();statusBar()->showMessage(error.what());}
+        if(!fallback.isEmpty())statusBar()->showMessage(compositor::zh::text(fallback));
+    } catch(const std::exception& error) {cancelRetouch();statusBar()->showMessage(compositor::zh::text(error.what()));}
     return true;
 }
 
@@ -262,7 +265,7 @@ bool MainWindow::updateRetouch(Point point,Qt::KeyboardModifiers modifiers) {
         point=constrainRetouch(point,modifiers);
         retouch_->append(point);lastBrushPoint_=point;
         publishRetouch(false);refresh(true,false);
-    } catch(const std::exception& error) {cancelRetouch();statusBar()->showMessage(error.what());}
+    } catch(const std::exception& error) {cancelRetouch();statusBar()->showMessage(compositor::zh::text(error.what()));}
     return true;
 }
 
@@ -275,7 +278,7 @@ bool MainWindow::endRetouch(Point point,Qt::KeyboardModifiers modifiers) {
         retouchOwner_->history.end(retouchOwner_->document,retouchOwner_->active);
         retouch_.reset();retouchOriginal_.reset();retouchOwner_=nullptr;
         retouchAxisAnchor_.reset();retouchAxisHorizontal_.reset();refresh();
-    } catch(const std::exception& error) {cancelRetouch();statusBar()->showMessage(error.what());}
+    } catch(const std::exception& error) {cancelRetouch();statusBar()->showMessage(compositor::zh::text(error.what()));}
     return true;
 }
 

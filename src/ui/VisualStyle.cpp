@@ -258,7 +258,7 @@ void installVisualStyle() {
     // Qt fades or rolls a tooltip in from an opaque snapshot, which would replace its glass.
     QApplication::setEffectEnabled(Qt::UI_FadeTooltip,false);QApplication::setEffectEnabled(Qt::UI_AnimateTooltip,false);
     const auto fontId=QFontDatabase::addApplicationFont(":/assets/fonts/InterVariable.ttf");
-    const auto family=QFontDatabase::applicationFontFamilies(fontId).value(0,"Inter");
+    const auto family=QFontDatabase::families().contains("Microsoft YaHei UI")?QStringLiteral("Microsoft YaHei UI"):QFontDatabase::applicationFontFamilies(fontId).value(0,"Inter");
     qApp->setStyle(new StudioStyle);
     QFont font(family);font.setPixelSize(13);qApp->setFont(font);qApp->setProperty("studioFontFamily",family);
     QPalette palette;

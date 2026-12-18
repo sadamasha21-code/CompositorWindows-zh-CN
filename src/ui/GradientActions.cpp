@@ -1,3 +1,4 @@
+#include "ui/ZhCn.h"
 #include "MainWindow.h"
 #include <QStatusBar>
 #include <cmath>
@@ -47,7 +48,7 @@ void MainWindow::refreshGradient(){
                 Pixel{uint8_t(bg.red()),uint8_t(bg.green()),uint8_t(bg.blue()),255},gradientMask_);
         }
         if(gradientOwner_==current())refresh();
-    }catch(const std::exception&e){cancelGradient();statusBar()->showMessage(e.what());}
+    }catch(const std::exception&e){cancelGradient();statusBar()->showMessage(compositor::zh::text(e.what()));}
 }
 void MainWindow::applyGradient(){
     auto*owner=gradientOwner_;if(!drawingOriginal_||!owner)return;
@@ -64,7 +65,7 @@ void MainWindow::applyGradient(){
         drawingOriginal_.reset();gradientOwner_=nullptr;gradientHandle_=-1;refresh(false);
     }catch(const std::exception& e){
         if(began)if(auto snapshot=owner->history.cancel()){owner->document=std::move(snapshot->document);owner->active=std::move(snapshot->activeLayer);}
-        cancelGradient();statusBar()->showMessage(e.what());
+        cancelGradient();statusBar()->showMessage(compositor::zh::text(e.what()));
     }
 }
 void MainWindow::cancelGradient(){

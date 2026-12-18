@@ -1,3 +1,4 @@
+#include "ui/ZhCn.h"
 #include "MainWindow.h"
 #include "EditPanelPlacement.h"
 #include "SelectionCursors.h"
@@ -57,7 +58,7 @@ void MainWindow::setupSelectionActions(){
     qApp->installEventFilter(this);
     qApp->installNativeEventFilter(this);
     selectionScrollTimer_=new QChronoTimer(this);selectionScrollTimer_->setTimerType(Qt::PreciseTimer);selectionScrollTimer_->setInterval(std::chrono::nanoseconds(16666667));
-    connect(selectionScrollTimer_,&QChronoTimer::timeout,this,[this]{try{stepSelectionAutoscroll();}catch(const std::exception& error){pointerCancel();statusBar()->showMessage(error.what());}});
+    connect(selectionScrollTimer_,&QChronoTimer::timeout,this,[this]{try{stepSelectionAutoscroll();}catch(const std::exception& error){pointerCancel();statusBar()->showMessage(compositor::zh::text(error.what()));}});
     auto*menu=menuBar()->addMenu("&Select");
     // Expand, Contract and Feather share one amount: a dialog starts from it and remembers what it applies.
     const auto rememberAmount=[this](int amount){selectionModifyAmount_=amount;if(auto* spin=findChild<QSpinBox*>("selectionModifyAmount")){const QSignalBlocker block(spin);spin->setValue(amount);}};
@@ -325,7 +326,7 @@ bool MainWindow::eventFilter(QObject* watched,QEvent* event){
             if(key->key()==Qt::Key_Shift||key->key()==Qt::Key_Alt||key->key()==Qt::Key_Control){
                 auto flags=key->modifiers();const auto flag=key->key()==Qt::Key_Shift?Qt::ShiftModifier:key->key()==Qt::Key_Alt?Qt::AltModifier:Qt::ControlModifier;
                 flags.setFlag(flag,event->type()==QEvent::KeyPress);
-                try{selectionModifiersChanged(flags);}catch(const std::exception& error){pointerCancel();statusBar()->showMessage(error.what());}
+                try{selectionModifiersChanged(flags);}catch(const std::exception& error){pointerCancel();statusBar()->showMessage(compositor::zh::text(error.what()));}
             }else if(event->type()==QEvent::KeyPress&&!textSession_&&widget->objectName()=="layersTree"&&(ui::plainDigit(key)>=0||ui::brushSizeKey(*key)!=-1)){
                 // The Layers list would take a digit or a brush size key as type-ahead search; let the window use it first.
                 // Not while text is being edited: the window would type the digit into the text.
@@ -346,7 +347,7 @@ void MainWindow::addPixelLayer(std::shared_ptr<const Raster> raster,Point origin
     if(!raster||!canEditLayers())return;
     edit(operation,[&](Document& document){
         Layer layer;layer.id=newId();layer.raster=std::move(raster);layer.transform={origin.x,origin.y,double(layer.raster->width),double(layer.raster->height)};
-        int number=1;while(std::any_of(document.layers.begin(),document.layers.end(),[&](const Layer& item){return item.name=="Layer "+std::to_string(number);}))++number;layer.name="Layer "+std::to_string(number);
+        int number=1;while(std::any_of(document.layers.begin(),document.layers.end(),[&](const Layer& item){return item.name=="图层 "+std::to_string(number);}))++number;layer.name="图层 "+std::to_string(number);
         auto selected=std::find_if(document.layers.begin(),document.layers.end(),[&](const Layer& item){return item.id==current()->active;});size_t insertion=document.layers.size();
         if(selected!=document.layers.end()){insertion=size_t(selected-document.layers.begin())+1;layer.parentId=selected->group?selected->id:selected->parentId;}
         current()->active=layer.id;current()->selected={layer.id};current()->maskSelected=false;

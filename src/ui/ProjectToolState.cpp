@@ -1,3 +1,4 @@
+#include "ui/ZhCn.h"
 #include "MainWindow.h"
 #include "SegmentedControl.h"
 #include <QSettings>
@@ -37,7 +38,7 @@ void ProjectFilterSettings::rememberAdjustment(const std::string& json) {
 namespace {
 template<class T> T* control(QObject* root,const char* objectName,const char* accessibleName="") {
     if(*objectName)if(auto* found=root->findChild<T*>(objectName))return found;
-    if(*accessibleName)for(auto* found:root->findChildren<T*>())if(found->accessibleName()==accessibleName)return found;
+    if(*accessibleName)for(auto* found:root->findChildren<T*>())if(found->accessibleName()==accessibleName||found->accessibleName()==zh::text(accessibleName))return found;
     return nullptr;
 }
 void combo(QObject* root,const char* objectName,const char* accessibleName,int value) {
@@ -51,7 +52,7 @@ void number(QObject* root,const char* objectName,const char* accessibleName,doub
 }
 void check(QObject* root,const char* objectName,const char* toolbar,const char* label,bool value) {
     auto* item=*objectName?root->findChild<QCheckBox*>(objectName):nullptr;
-    if(!item){auto* scope=root->findChild<QToolBar*>(toolbar);if(scope)for(auto* candidate:scope->findChildren<QCheckBox*>())if(candidate->text()==label){item=candidate;break;}}
+    if(!item){auto* scope=root->findChild<QToolBar*>(toolbar);if(scope)for(auto* candidate:scope->findChildren<QCheckBox*>())if(candidate->text()==label||candidate->text()==zh::text(label)){item=candidate;break;}}
     if(item){const QSignalBlocker blocker(item);item->setChecked(value);}
 }
 }
@@ -107,7 +108,7 @@ void MainWindow::restoreToolState(const EditorProject& project) {
     check(this,"transformAutoSelect","transformOptions","Auto Select",autoSelectLayers_);
     check(this,"transformShowControls","transformOptions","Show Controls",transformControls_);
     check(this,"transformSnapping","transformOptions","Snap",snapPolicy_.enabled);
-    for(auto* item:findChildren<QAction*>())if(item->objectName()=="pixelGrid"||item->text()=="Pixel Grid"){const QSignalBlocker blocker(item);item->setChecked(state.showPixelGrid);}
+    for(auto* item:findChildren<QAction*>())if(item->objectName()=="pixelGrid"||item->text()=="Pixel Grid"||item->text()==zh::text("Pixel Grid")){const QSignalBlocker blocker(item);item->setChecked(state.showPixelGrid);}
     // These existing refreshers block signals and read the newly selected project
     // for clone source/alignment and layer eligibility.
     refreshBrushControls();refreshRetouchControls();refreshSnapControls();

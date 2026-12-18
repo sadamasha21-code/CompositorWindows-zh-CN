@@ -1,3 +1,4 @@
+#include "ui/ZhCn.h"
 #include "MainWindow.h"
 #include "LayerPanel.h"
 #include "LayerPanelWidgets.h"
@@ -305,7 +306,7 @@ void MainWindow::setupLayerFooter() {
     auto* editTarget = new QComboBox(panel);
     editTarget->setObjectName("layerEditTarget");
     editTarget->setAccessibleName("Layer editing target");
-    editTarget->addItems({"Edit image", "Edit mask"});
+    editTarget->addItems({"编辑图像", "编辑蒙版"});
     layout->addWidget(editTarget);
     editTarget->hide();
     connect(editTarget, &QComboBox::currentIndexChanged, this, [this](int value) {
@@ -325,7 +326,7 @@ void MainWindow::setupLayerFooter() {
         button->setToolTip(tip);
         connect(button, &QToolButton::clicked, this, [this, run] {
             try { run(); }
-            catch (const std::exception& error) { statusBar()->showMessage(error.what()); }
+            catch (const std::exception& error) { statusBar()->showMessage(compositor::zh::text(error.what())); }
         });
         row->addWidget(button);
         return button;

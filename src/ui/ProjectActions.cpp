@@ -1,3 +1,4 @@
+#include "ui/ZhCn.h"
 #include "MainWindow.h"
 #include <algorithm>
 #include <cmath>
@@ -224,10 +225,10 @@ void MainWindow::initializeProject(EditorProject&project){
     }
     project.canvas=new NativeCanvas(warp_);
     project.canvas->showPixelGrid=true;
-    project.canvas->pointerDown=[this](NativeCanvas::PointerSample p,Qt::KeyboardModifiers m){try{pointerBegin(p.position,m,1,p.pressure);}catch(const std::exception&e){pointerCancel();statusBar()->showMessage(e.what());}};
-    project.canvas->pointerDoubleClick=[this](QPointF p,Qt::KeyboardModifiers m){try{pointerBegin(p,m,2);}catch(const std::exception&e){pointerCancel();statusBar()->showMessage(e.what());}};
-    project.canvas->pointerMove=[this](NativeCanvas::PointerSample p,Qt::KeyboardModifiers m){try{pointerUpdate(p.position,m,p.pressure.value_or(1));}catch(const std::exception&e){pointerCancel();statusBar()->showMessage(e.what());}};
-    project.canvas->pointerUp=[this](NativeCanvas::PointerSample p,Qt::KeyboardModifiers m){try{pointerEnd(p.position,m,p.pressure.value_or(1));}catch(const std::exception&e){pointerCancel();statusBar()->showMessage(e.what());}};
+    project.canvas->pointerDown=[this](NativeCanvas::PointerSample p,Qt::KeyboardModifiers m){try{pointerBegin(p.position,m,1,p.pressure);}catch(const std::exception&e){pointerCancel();statusBar()->showMessage(compositor::zh::text(e.what()));}};
+    project.canvas->pointerDoubleClick=[this](QPointF p,Qt::KeyboardModifiers m){try{pointerBegin(p,m,2);}catch(const std::exception&e){pointerCancel();statusBar()->showMessage(compositor::zh::text(e.what()));}};
+    project.canvas->pointerMove=[this](NativeCanvas::PointerSample p,Qt::KeyboardModifiers m){try{pointerUpdate(p.position,m,p.pressure.value_or(1));}catch(const std::exception&e){pointerCancel();statusBar()->showMessage(compositor::zh::text(e.what()));}};
+    project.canvas->pointerUp=[this](NativeCanvas::PointerSample p,Qt::KeyboardModifiers m){try{pointerEnd(p.position,m,p.pressure.value_or(1));}catch(const std::exception&e){pointerCancel();statusBar()->showMessage(compositor::zh::text(e.what()));}};
     project.canvas->viewChanged=[this]{refreshZoomControl();refreshStatusInfo();};
     project.canvas->pointerCancel=[this]{pointerCancel();};project.canvas->pointerInterrupted=[this]{interruptPointer();};
     project.canvas->pointerHover=[this](QPointF point,Qt::KeyboardModifiers flags){if(editPanel_)editPanel_->sampleHover({point.x(),point.y()});updateBrushPointer(point,flags);hoverSelection(point,flags);hoverDistances(point,flags);if(tool_==Tool::Hand&&!spaceHeld_&&!spaceDragging_)if(auto* view=canvas())view->setCursor(pointerOwner_==current()?Qt::ClosedHandCursor:Qt::OpenHandCursor);};
@@ -246,7 +247,7 @@ void MainWindow::initializeProject(EditorProject&project){
         if(!view->isVisible()||view->viewportBounds()!=*requested)return;
         if(!result.error.isEmpty()){
             view->failWheelComposite();
-            statusBar()->showMessage(result.error);
+            statusBar()->showMessage(compositor::zh::text(result.error));
             return;
         }
         view->presentWheelComposite(std::move(result.view));
@@ -263,7 +264,7 @@ void MainWindow::initializeProject(EditorProject&project){
     };
     view->cancelWheelComposite=[zoomJob]{zoomJob->invalidate();};
     project.canvas->navigatorProvider=[this,owner](int edge){return navigatorComposite(*owner,edge);};
-    project.canvas->guideDragUpdated=[this](bool horizontal,double position){statusBar()->showMessage(QString("%1 guide %2").arg(horizontal?QStringLiteral("Horizontal"):QStringLiteral("Vertical")).arg(position,0,'f',1));};
+    project.canvas->guideDragUpdated=[this](bool horizontal,double position){statusBar()->showMessage(compositor::zh::text(QString("%1 guide %2").arg(horizontal?QStringLiteral("Horizontal"):QStringLiteral("Vertical")).arg(position,0,'f',1)));};
     project.canvas->guideDragCanceled=[this]{statusBar()->clearMessage();};
     project.canvas->guideDragFinished=[this](bool horizontal,double position,int index){
         statusBar()->clearMessage();
@@ -275,7 +276,7 @@ void MainWindow::initializeProject(EditorProject&project){
                 if(index<0||size_t(index)>=document.guides.size()||document.guides[size_t(index)].horizontal!=horizontal)return;
                 document.guides[size_t(index)].position=position;
             });
-        }catch(const std::exception& error){statusBar()->showMessage(error.what());}
+        }catch(const std::exception& error){statusBar()->showMessage(compositor::zh::text(error.what()));}
     };
 }
 bool MainWindow::canSwitchProjects(){
@@ -304,7 +305,7 @@ EditorProject& MainWindow::addEmptyProject(bool reuseEmpty){
     if(reuseEmpty&&projects_.size()==1&&!projects_.front()->document&&!projects_.front()->importing&&
        (!importQueue_||!importQueue_->contains(projects_.front()->canvas)))return *projects_.front();
     const bool first=projects_.empty();auto project=std::make_unique<EditorProject>();auto*raw=project.get();
-    raw->defaultTitle=first&&nextProjectNumber_==2?"Untitled":QString("Untitled %1").arg(nextProjectNumber_++);
+    raw->defaultTitle=first&&nextProjectNumber_==2?"未命名":QString("未命名 %1").arg(nextProjectNumber_++);
     initializeProject(*raw);applyRememberedBrushPressure(raw->toolState.brushSettings);applyRememberedSnapAndGrid(raw->toolState.snapPolicy,raw->toolState.layoutGrid);raw->page=new QStackedWidget;raw->page->setObjectName("projectPage");
     raw->welcome=new QWidget;raw->welcome->setObjectName("newCanvasWelcome");auto*outer=new QVBoxLayout(raw->welcome);outer->addStretch();
     auto*row=new QHBoxLayout;row->addStretch();auto*panel=new QWidget;panel->setObjectName("newCanvasCard");panel->setMaximumWidth(440);
@@ -375,11 +376,11 @@ EditorProject& MainWindow::addEmptyProject(bool reuseEmpty){
         const QColor color=background->currentData().value<QColor>();const bool solid=color.alpha()>0;
         if(solid&&uint64_t(draft->width)*uint64_t(draft->height)>solidCanvasPixelBudget)return;
         Document document;document.id=newId();document.width=draft->width;document.height=draft->height;document.resolution=draft->dpi;
-        Layer layer;layer.id=newId();layer.name=solid?"Background":"Layer 1";layer.transform={0,0,double(document.width),double(document.height)};
+        Layer layer;layer.id=newId();layer.name=solid?"背景":"图层 1";layer.transform={0,0,double(document.width),double(document.height)};
         if(solid)layer.raster=Raster::filled(document.width,document.height,Pixel{uint8_t(color.red()),uint8_t(color.green()),uint8_t(color.blue()),255});
-        if(pasted&&!solid){layer.name="Paste";layer.raster=pasted;}
+        if(pasted&&!solid){layer.name="粘贴";layer.raster=pasted;}
         document.layers.push_back(layer);
-        if(pasted&&solid){layer=Layer{};layer.id=newId();layer.name="Paste";layer.transform={0,0,double(pasted->width),double(pasted->height)};layer.raster=pasted;document.layers.push_back(layer);}
+        if(pasted&&solid){layer=Layer{};layer.id=newId();layer.name="粘贴";layer.transform={0,0,double(pasted->width),double(pasted->height)};layer.raster=pasted;document.layers.push_back(layer);}
         raw->history.begin("New Canvas",std::nullopt,{});raw->document=std::move(document);raw->active=layer.id;raw->selected={layer.id};raw->history.end(raw->document,raw->active);refresh();raw->canvas->fit();raw->canvas->setFocus();
     };
     connect(create,&QPushButton::clicked,this,[createCanvas]{createCanvas(nullptr);});
@@ -401,7 +402,7 @@ EditorProject& MainWindow::addEmptyProject(bool reuseEmpty){
                 ui::WorkspaceDropRequest request;request.paths={urls.front().toLocalFile()};request.destination=raw->canvas;request.hasDestination=true;
                 if(const QColor color=background->currentData().value<QColor>();color.alpha()>0)request.background=Pixel{uint8_t(color.red()),uint8_t(color.green()),uint8_t(color.blue()),255};
                 queue->enqueue(std::move(request));
-            }else statusBar()->showMessage("A file import is already running",5000);
+            }else statusBar()->showMessage(compositor::zh::text("A file import is already running"),5000);
             return true;
         }
         // Not hasText(): it also counts the web address that a browser's "Copy image" adds.
@@ -438,7 +439,7 @@ EditorProject& MainWindow::addProject(Document document,QString title,bool reuse
     const auto* welcome=projects_.size()==1?projects_.front()->canvas:nullptr;
     const bool awaited=welcome&&welcome==importDestination_;
     const bool replaceWelcome=!reuseEmpty&&!awaited&&projects_.size()==1&&!projects_.front()->document&&!projects_.front()->importing&&!projects_.front()->projectBusy&&(!importQueue_||!importQueue_->contains(projects_.front()->canvas));
-    auto&project=addEmptyProject(reuseEmpty);project.document=std::move(document);project.active=project.document->layers.empty()?"":project.document->layers.back().id;project.selected={project.active};project.defaultTitle=title;if(!project.document->guides.empty())project.canvas->showGuides=true;
+    auto&project=addEmptyProject(reuseEmpty);project.document=std::move(document);project.active=project.document->layers.empty()?"":project.document->layers.back().id;project.selected={project.active};project.defaultTitle=title=="Untitled"?QStringLiteral("未命名"):title;if(!project.document->guides.empty())project.canvas->showGuides=true;
     if(replaceWelcome){
         // ProjectWorkspace.swift:81-86: attach the successfully loaded fresh
         // session before discarding the sole empty welcome session. Tab-change

@@ -1,3 +1,4 @@
+#include "ui/ZhCn.h"
 #include "MainWindow.h"
 #include "EditPanelPlacement.h"
 #include "LastFilterJob.h"
@@ -47,8 +48,8 @@ void MainWindow::newBlankLayer(){
     if(!canEditLayers())return;
     edit("New Blank Layer",[this](Document& document){
         Layer layer;layer.id=newId();layer.transform={0,0,double(document.width),double(document.height)};
-        int number=1;while(std::any_of(document.layers.begin(),document.layers.end(),[&](const Layer& item){return item.name=="Layer "+std::to_string(number);}))++number;
-        layer.name="Layer "+std::to_string(number);
+        int number=1;while(std::any_of(document.layers.begin(),document.layers.end(),[&](const Layer& item){return item.name=="图层 "+std::to_string(number);}))++number;
+        layer.name="图层 "+std::to_string(number);
         auto selected=std::find_if(document.layers.begin(),document.layers.end(),[&](const Layer& item){return item.id==current()->active;});
         size_t insertion=document.layers.size();
         if(selected!=document.layers.end()){
@@ -185,7 +186,7 @@ void MainWindow::layerCommand(int command){
             else{if(choices->currentIndex()!=0)return;target=&addEmptyProject(false);}
             const bool first=!target->document;Document destination;
             if(target->document)destination=*target->document;
-            else{destination.id=newId();destination.width=d.width;destination.height=d.height;Layer blank;blank.id=newId();blank.name="Layer 1";blank.transform={0,0,double(d.width),double(d.height)};destination.layers.push_back(blank);}
+            else{destination.id=newId();destination.width=d.width;destination.height=d.height;Layer blank;blank.id=newId();blank.name="图层 1";blank.transform={0,0,double(d.width),double(d.height)};destination.layers.push_back(blank);}
             auto result=layers::copySubtree(d,p->active,destination);
             ui::commitPreparedLayerCopy(*target,target->document,target->active,result.edit);
             for(int i=0;i<int(projects_.size());++i)if(projects_[i].get()==target)tabs_->setCurrentIndex(i);refresh();if(first)target->canvas->fit();break;
@@ -232,7 +233,7 @@ void MainWindow::setupLayerActions(){
     host.select=[this](layers::SelectionState selection,bool mask){auto*p=current();if(refreshing_||!p||!p->document||p->importing||p->projectBusy||selection.ids.empty())return;selection=layers::normalizeSelection(*p->document,std::move(selection));p->active=selection.primary;p->selected=selection.ids;p->maskSelected=mask&&selection.ids.size()==1&&active()&&active()->mask.has_value();refresh(false,false);if(auto*c=ui::LayerPanelController::find(layers_))c->updateSelection();};
     host.commit=[this](layers::EditResult result,bool mask){if(auto*p=current()){p->maskSelected=mask;applyLayerEdit(std::move(result));}};
     host.collapse=[this](const std::string& id,bool collapsed){auto*p=current();if(!p||!p->document)return;if(collapsed){auto children=layers::descendants(*p->document,id);if(children.contains(p->active)){p->active=id;p->selected={id};p->maskSelected=false;}p->collapsedGroups.insert(id);}else p->collapsedGroups.erase(id);if(auto*c=ui::LayerPanelController::find(layers_))c->updateSelection();};
-    host.layerCommand=[this](int command){layerCommand(command);};host.maskCommand=[this](int command){maskCommand(command);};host.loadSelection=[this](const std::string&id,bool mask,Qt::KeyboardModifiers modifiers){loadLayerSelection(id,mask,modifiers);};host.error=[this](const QString& error){statusBar()->showMessage(error);};
+    host.layerCommand=[this](int command){layerCommand(command);};host.maskCommand=[this](int command){maskCommand(command);};host.loadSelection=[this](const std::string&id,bool mask,Qt::KeyboardModifiers modifiers){loadLayerSelection(id,mask,modifiers);};host.error=[this](const QString& error){statusBar()->showMessage(compositor::zh::text(error));};
     host.canEdit=[this]{return canEditLayers();};
     host.targetEnabled=[this]{auto* project=current();if(!project||!project->document)return false;const auto state=commandState(project);return !state.modalDialog&&!state.projectBusy&&!state.importing;};
     host.selectTarget=[this](const std::string& id,bool mask){selectLayerTarget(id,mask);};
@@ -273,7 +274,7 @@ void MainWindow::setupLayerActions(){
                 const bool renamed=!name.empty()&&name!=found->name;if(!renamed&&visible==found->visible)return;
                 applyGradient();if(transformSession_&&transformSession_->persistent)applyTransformSession();pointerCancel();
                 const bool visibilityOnly=!renamed;edit(renamed?"Rename Layer":"Layer Visibility",[&](Document& document){for(auto& layer:document.layers)if(layer.id==id){layer.visible=visible;if(!name.empty())layer.name=name;}},!visibilityOnly);if(visibilityOnly)if(auto* panel=ui::LayerPanelController::find(layers_))panel->syncVisibilityChrome(id,visible);
-            }catch(const std::exception& error){statusBar()->showMessage(QString::fromUtf8(error.what()));}
+            }catch(const std::exception& error){statusBar()->showMessage(compositor::zh::text(QString::fromUtf8(error.what())));}
         });
     });
     connect(layers_,&QTreeWidget::itemDoubleClicked,this,[this](QTreeWidgetItem*item,int column){if(!item||column!=0)return;const auto id=item->data(0,Qt::UserRole).toString().toStdString();selectLayerTarget(id,false);if(active()&&!active()->adjustmentJson.empty())adjust({},true,true);else if(auto* current=layers_->currentItem())layers_->editItem(current,0);});

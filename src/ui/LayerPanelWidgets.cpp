@@ -1,3 +1,4 @@
+#include "ui/ZhCn.h"
 #include "LayerPanelWidgets.h"
 #include "LayerPanelTokens.h"
 #include <QAbstractItemView>
@@ -18,6 +19,8 @@
 #include <QRegularExpression>
 #include <QStyleFactory>
 #include <QStyleOptionSlider>
+#include <QStylePainter>
+#include <QStyleOptionComboBox>
 #include <QStyledItemDelegate>
 #include <QTimer>
 #include <QXmlStreamReader>
@@ -45,8 +48,8 @@ constexpr int glassBlurReduction = 5;
 constexpr int glassBackdropLimit = 95;
 
 QFont panelFont(int pixels, QFont::Weight weight = QFont::Normal) {
-    static const QString family = QFontDatabase::families().contains("Segoe UI Variable")
-        ? "Segoe UI Variable" : "Segoe UI";
+    static const QString family = QFontDatabase::families().contains("Microsoft YaHei UI")
+        ? "Microsoft YaHei UI" : "Segoe UI";
     QFont font(family);
     font.setPixelSize(pixels);
     font.setWeight(weight);
@@ -56,6 +59,10 @@ QFont panelFont(int pixels, QFont::Weight weight = QFont::Normal) {
 class BlendGroupDelegate final : public QStyledItemDelegate {
 public:
     BlendGroupDelegate(QComboBox* owner, QObject* parent) : QStyledItemDelegate(parent), owner_(owner) {}
+    QString displayText(const QVariant& value, const QLocale& locale) const override {
+        const auto raw = QStyledItemDelegate::displayText(value,locale);
+        return owner_ && owner_->objectName()=="textFamily" ? raw : zh::text(raw);
+    }
     QSize sizeHint(const QStyleOptionViewItem& option, const QModelIndex& index) const override {
         auto size = QStyledItemDelegate::sizeHint(option, index);
         if (index.data(Qt::UserRole + 1).toBool()) size.rheight() += t::blendGroupGap;
@@ -668,7 +675,7 @@ void CapsuleDropdown::showPopup() {
     // combo box's list would otherwise only be as wide as the box.
     int widest = 0;
     for (int index = 0; index < count(); ++index)
-        widest = std::max({widest, view()->fontMetrics().horizontalAdvance(itemText(index)), fontMetrics().horizontalAdvance(itemText(index))});
+        widest = std::max({widest, view()->fontMetrics().horizontalAdvance(zh::text(itemText(index))), fontMetrics().horizontalAdvance(zh::text(itemText(index)))});
     view()->setMinimumWidth(widest + t::blendMenuTextInset + 8 + 2 * 8 + 2 * 6 + view()->verticalScrollBar()->sizeHint().width() + 12);
     // Qt rolls an editable combo box's list in from an opaque snapshot, which the glass, taken from the screen behind
     // the list as it appears, would then show instead of what lies behind.
@@ -677,7 +684,18 @@ void CapsuleDropdown::showPopup() {
 }
 void CapsuleDropdown::hidePopup() { QComboBox::hidePopup(); dismiss(); }
 void CapsuleDropdown::paintEvent(QPaintEvent* event) {
-    QComboBox::paintEvent(event);
+    // Keep the model and currentText() in the original language for .comp values,
+    // font names and preferences. Translate only the displayed label.
+    if(isEditable())QComboBox::paintEvent(event);
+    else {
+        QStylePainter painter(this);
+        QStyleOptionComboBox option;
+        initStyleOption(&option);
+        option.currentText=zh::text(option.currentText);
+        painter.setPen(palette().color(QPalette::Text));
+        painter.drawComplexControl(QStyle::CC_ComboBox,option);
+        painter.drawControl(QStyle::CE_ComboBoxLabel,option);
+    }
     QPainter painter(this);
     const auto color = isEnabled() ? QColor(t::primary) : QColor(t::disabled);
     const qreal x = width() - t::blendChevronTrailing;
@@ -796,9 +814,9 @@ void EmptyState::paintEvent(QPaintEvent*) {
     painter.setPen(QColor(t::secondary));
     painter.setFont(panelFont(t::calloutFont, QFont::Medium));
     painter.drawText(QRect(t::emptyPadding, iconTop + t::emptyIcon + t::emptySpacing,
-                           width() - 2 * t::emptyPadding, 18), Qt::AlignCenter, "No layers yet");
+                           width() - 2 * t::emptyPadding, 18), Qt::AlignCenter, "暂无图层");
     painter.setFont(panelFont(t::captionFont));
     painter.drawText(QRect(t::emptyPadding, iconTop + t::emptyIcon + t::emptySpacing + 24,
-                           width() - 2 * t::emptyPadding, 40), Qt::AlignHCenter | Qt::TextWordWrap, detail_);
+                           width() - 2 * t::emptyPadding, 40), Qt::AlignHCenter | Qt::TextWordWrap, zh::text(detail_));
 }
 }

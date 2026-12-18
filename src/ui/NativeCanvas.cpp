@@ -49,7 +49,7 @@ IDWriteFactory* textFactory(){
 IDWriteTextFormat* distanceTextFormat(){
     static ComPtr<IDWriteTextFormat> format;
     if(!format){
-        check(textFactory()->CreateTextFormat(L"Segoe UI",nullptr,DWRITE_FONT_WEIGHT_SEMI_BOLD,DWRITE_FONT_STYLE_NORMAL,DWRITE_FONT_STRETCH_NORMAL,11.f,L"en-us",&format),"Distance text format");
+        check(textFactory()->CreateTextFormat(L"Microsoft YaHei UI",nullptr,DWRITE_FONT_WEIGHT_SEMI_BOLD,DWRITE_FONT_STYLE_NORMAL,DWRITE_FONT_STRETCH_NORMAL,11.f,L"zh-cn",&format),"Distance text format");
         format->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_CENTER);
         format->SetParagraphAlignment(DWRITE_PARAGRAPH_ALIGNMENT_CENTER);
         format->SetWordWrapping(DWRITE_WORD_WRAPPING_NO_WRAP);
@@ -59,7 +59,7 @@ IDWriteTextFormat* distanceTextFormat(){
 IDWriteTextFormat* rulerTextFormat(){
     static ComPtr<IDWriteTextFormat> format;
     if(!format){
-        check(textFactory()->CreateTextFormat(L"Segoe UI",nullptr,DWRITE_FONT_WEIGHT_NORMAL,DWRITE_FONT_STYLE_NORMAL,DWRITE_FONT_STRETCH_NORMAL,8.f,L"en-us",&format),"Ruler text format");
+        check(textFactory()->CreateTextFormat(L"Microsoft YaHei UI",nullptr,DWRITE_FONT_WEIGHT_NORMAL,DWRITE_FONT_STYLE_NORMAL,DWRITE_FONT_STRETCH_NORMAL,8.f,L"zh-cn",&format),"Ruler text format");
         format->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_CENTER);
         format->SetParagraphAlignment(DWRITE_PARAGRAPH_ALIGNMENT_CENTER);
         format->SetWordWrapping(DWRITE_WORD_WRAPPING_NO_WRAP);
@@ -378,7 +378,7 @@ void NativeCanvas::drawDragSize(){
     if(!context_||!dragSize_||documentWidth_<=0||documentHeight_<=0)return;
     // A box size reads on two lines, "W : 1015 px" over "H : 288 px"; a line's length stays on one.
     auto text=QString::fromStdString(dragSize_->text);
-    if(const auto cross=text.indexOf(QString::fromUtf8(" × "));cross>0)text=QString("W :  %1 px\nH :  %2").arg(text.left(cross),text.mid(cross+3));
+    if(const auto cross=text.indexOf(QString::fromUtf8(" × "));cross>0)text=QString("宽  %1 px\n高  %2").arg(text.left(cross),text.mid(cross+3));
     const auto label=text.toStdWString();
     ComPtr<IDWriteTextLayout> layout;
     check(textFactory()->CreateTextLayout(label.c_str(),UINT32(label.size()),distanceTextFormat(),400,40,&layout),"Drag size layout");

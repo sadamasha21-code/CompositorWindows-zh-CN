@@ -1,6 +1,18 @@
+#include "ui/ZhCn.h"
 #include "MainWindow.h"
+#include "CommandRegistry.h"
+#include <QMenuBar>
+#include <QMenu>
+#include <QComboBox>
+#include <QTextStream>
+#include <QRegularExpression>
 #include "VisualStyle.h"
 #include "persistence/ProjectStore.h"
+#include "imaging/psd/PsdDocument.h"
+#include "imaging/psd/PsdWriter.h"
+#include "text/TextRaster.h"
+#include <QMessageBox>
+#include <QScopeGuard>
 #include <QApplication>
 #include <QDialog>
 #include <QDialogButtonBox>
@@ -79,7 +91,7 @@ void MainWindow::exerciseNativeUi(const QString&dir){
             }
             auto* d=panel.data();if(!d)return;
             if(!commit){if(elapsed.elapsed()>=180){auto name=kind;name.replace('/', '-');d->grab().save(dir+"/panel-"+name+".png");d->reject();}return;}
-            for(auto*spin:d->findChildren<QDoubleSpinBox*>())if(spin->accessibleName()=="Exposure"&&!applied){spin->setValue(1);applied=true;}
+            for(auto*spin:d->findChildren<QDoubleSpinBox*>())if(spin->accessibleName()==zh::text("Exposure")&&!applied){spin->setValue(1);applied=true;}
             for(auto*box:d->findChildren<QDialogButtonBox*>())if(auto*button=box->button(QDialogButtonBox::Apply);button&&button->isEnabled()&&applied&&!submitted){submitted=true;button->click();}
         });
         adjust(kind,false);drive.start();if(!finished)wait.exec();drive.stop();disconnect(completion);
@@ -95,7 +107,13 @@ void MainWindow::exerciseNativeUi(const QString&dir){
     {auto before=*current()->document;selectTool(Tool::Wand);wandAllLayers_=true;wandTolerance_=0;runWand({20,20},Qt::NoModifier);require(current()->document->selection&&current()->document->selection->coverage->pixel(20,20)>0,"Native wand result failed");undo_->trigger();require(*current()->document==before,"Wand undo failed");passed("asynchronous wand / exact undo");}
     {auto paletteBefore=foreground_;openPalette();require(colorPicker_,"Floating picker failed to open");pointerBegin({100,350},Qt::NoModifier);pointerEnd({100,350},Qt::NoModifier);auto sample=colorPicker_->color();require(sample==effects_tools::PaletteColor{35/255.,65/255.,90/255.}&&foreground_==paletteBefore,"Picker sampling changed palette before Apply");colorPicker_->grab().save(dir+"/panel-Palette.png");colorPicker_->reject();require(foreground_==paletteBefore,"Palette Cancel changed foreground");openPalette();pointerBegin({100,350},Qt::NoModifier);pointerEnd({100,350},Qt::NoModifier);colorPicker_->accept();require(foreground_.red()==35&&foreground_.green()==65&&foreground_.blue()==90,"Palette Apply failed");foreground_=paletteBefore;passed("floating palette original-composite sampling / Cancel / Apply");}
     {auto zoom=canvas()->zoom;selectTool(Tool::Zoom);auto point=canvas()->rect().center();auto documentBefore=canvas()->documentPoint(point);QTest::mouseClick(canvas(),Qt::LeftButton,{},point);require(std::abs(canvas()->zoom-zoom*2)<1e-9&&QLineF(canvas()->documentPoint(point),documentBefore).length()<1e-6,"Anchored zoom click failed");QTest::mouseClick(canvas(),Qt::LeftButton,Qt::AltModifier,point);require(std::abs(canvas()->zoom-zoom)<1e-9,"Zoom out click failed");passed("anchored zoom tool / Alt zoom out");}
-    {Document large;large.id=newId();large.width=large.height=30000;Layer emptyLayer;emptyLayer.id=newId();emptyLayer.name="Layer 1";emptyLayer.transform={0,0,30000,30000};large.layers.push_back(emptyLayer);QElapsedTimer clock;clock.start();Raster::resetMaterializationCount();addProject(large);canvas()->repaint();QTest::qWait(30);require(canvas()->deviceReady()&&canvas()->deviceError().isEmpty(),"Large blank canvas presentation failed");auto frame=canvas()->captureRendered();require(!frame.isNull(),"Large blank canvas readback failed");QFile timing(dir+"/large-canvas.json");if(timing.open(QIODevice::WriteOnly))timing.write(QJsonDocument(QJsonObject{{"width",30000},{"height",30000},{"create_and_present_ms",double(clock.elapsed())},{"display_tile_budget",64},{"rgba_materializations",double(Raster::materializationCount())}}).toJson());require(Raster::materializationCount()==0,"Blank canvas presentation flattened pixels");closeProject(tabs_->currentIndex());passed("30000-square blank canvas native presentation with bounded viewport tiles");}
+    {Document large;large.id=newId();large.width=large.height=30000;Layer emptyLayer;emptyLayer.id=newId();emptyLayer.name="Layer 1";emptyLayer.transform={0,0,30000,30000};large.layers.push_back(emptyLayer);QElapsedTimer clock;clock.start();Raster::resetMaterializationCount();addProject(large);
+        // A newly exposed native surface may receive its first paint asynchronously.
+        canvas()->repaint();
+        const bool initialized=QTest::qWaitFor([&]{return canvas()->deviceReady()||!canvas()->deviceError().isEmpty();},3000);
+        if(!initialized||!canvas()->deviceReady()||!canvas()->deviceError().isEmpty())
+            throw std::runtime_error("Large blank canvas presentation failed: "+(canvas()->deviceError().isEmpty()?QString("no native surface after 3 seconds. Visible %1, window minimized %2, canvas %3x%4, tab %5").arg(canvas()->isVisible()).arg(isMinimized()).arg(canvas()->width()).arg(canvas()->height()).arg(tabs_->currentIndex()).toStdString():canvas()->deviceError().toStdString()));
+        auto frame=canvas()->captureRendered();require(!frame.isNull(),"Large blank canvas readback failed");QFile timing(dir+"/large-canvas.json");if(timing.open(QIODevice::WriteOnly))timing.write(QJsonDocument(QJsonObject{{"width",30000},{"height",30000},{"create_and_present_ms",double(clock.elapsed())},{"display_tile_budget",64},{"rgba_materializations",double(Raster::materializationCount())}}).toJson());require(Raster::materializationCount()==0,"Blank canvas presentation flattened pixels");closeProject(tabs_->currentIndex());passed("30000-square blank canvas native presentation with bounded viewport tiles");}
     {
         // A real mouse stroke publishes a renderer-only source before commit.
         // Capture the D3D back buffer while the canonical Layer is still intact.
@@ -141,7 +159,7 @@ void MainWindow::exerciseNativeUi(const QString&dir){
     auto* savedProject=current();const auto tabCount=tabs_->count();const auto savedDocument=current()->document;openPath(path);
     require(current()==savedProject&&tabs_->count()==tabCount&&current()->document==savedDocument&&!current()->history.modified(),"Opening an existing project did not preserve its tab and state");
     passed("native save/load Unicode directory package, exact composite round trip and existing-tab reuse");
-    QAbstractButton* maximize=nullptr;for(auto* button:findChildren<QAbstractButton*>())if(button->accessibleName()=="Maximize or restore window")maximize=button;
+    QAbstractButton* maximize=nullptr;for(auto* button:findChildren<QAbstractButton*>())if(button->accessibleName()==zh::text("Maximize or restore window"))maximize=button;
     if(ui::macTitleBarEnabled()){
         require(maximize&&windowFlags().testFlag(Qt::FramelessWindowHint),"Custom window controls missing");maximize->click();QTest::qWait(50);require(isMaximized(),"Custom maximize failed");maximize->click();QTest::qWait(50);require(!isMaximized(),"Custom restore failed");
     }else{
@@ -164,6 +182,89 @@ void MainWindow::exerciseNativeUi(const QString&dir){
     auto widgetLayout=grab();
     {QPainter painter(&widgetLayout);painter.drawImage(QRect(canvas()->mapTo(this,QPoint{}),canvas()->size()),gpu);}
     require(widgetLayout.save(dir+"/widget-layout.png"),"Widget layout capture failed");
+    if(zh::text("File")=="文件"){
+        QFile catalog(dir+"/commands-zh.txt");
+        require(catalog.open(QIODevice::WriteOnly),"Cannot write command evidence");
+        QTextStream output(&catalog);
+        const auto commands=commands_->listCommands();
+        for(const auto& item:commands)output<<item.id<<" | "<<item.menu<<" | "<<item.label<<Qt::endl;
+        const auto found=ui::filterCommands(commands,"导出图像");
+        require(std::any_of(found.begin(),found.end(),[](const auto& item){return item.id=="file.export";}),"Chinese search failed");
+        const QRegularExpression han(QStringLiteral("[\\x{4e00}-\\x{9fff}]"));
+        for(auto* action:menuBar()->actions())if(action->isVisible()&&action->menu())
+            require(action->text().contains(han),"Untranslated menu heading");
+        output<<"--- menus ---"<<Qt::endl;
+        for(auto* popup:findChildren<QMenu*>())for(auto* a:popup->actions())if(!a->isSeparator())
+            output<<popup->title()<<" | "<<a->text()<<Qt::endl;
+        auto* box=findChild<QComboBox*>("transformSampling");
+        require(box&&box->itemText(2)=="High quality"&&zh::text(box->itemText(2))=="高质量","Sampling value changed");
+        passed("Chinese menus, command search, unchanged combo keys");
+        bool captured=false;
+        QTimer closePreview;
+        closePreview.setInterval(650);
+        connect(&closePreview,&QTimer::timeout,this,[&]{
+            if(auto* dlg=findChild<QDialog*>("imageExportDialog")){
+                captured=dlg->grab().save(dir+"/export-zh.png")&&dlg->windowTitle().contains("导出");
+                dlg->reject();
+            }
+        });
+        closePreview.start();exportImage();closePreview.stop();
+        require(captured,"Localized export preview failed");
+        passed("Chinese export dialog preview and cancel");
+        const QString copy=dir+"/图层 副本";
+        const QString psdPath=copy+".psd";
+        auto resetPicker=qScopeGuard([this]{setProperty("testNativeSavePath",QVariant{});});
+        setProperty("testNativeSavePath",copy);
+        QTimer prompts;
+        bool rejected=false,failed=false;
+        connect(&prompts,&QTimer::timeout,this,[&]{
+            for(auto* prompt:findChildren<QMessageBox*>()){
+                if(!prompt->isVisible())continue;
+                if(prompt->objectName()=="psdConfirmReplace"){rejected=true;prompt->reject();}
+                if(prompt->objectName()=="psdSaveError"){failed=true;prompt->reject();}
+                if(prompt->objectName()=="psdSaveWarnings")prompt->accept();
+            }
+        });
+        prompts.start(35);
+        require(commands_->invoke("file.save_psd")&&!failed,"PSD command failed");
+        require(current()==savedProject&&current()->path==path&&current()->document==savedDocument&&!current()->history.modified(),"PSD copy modified open project");
+        const auto imported=imaging::readPsd(std::filesystem::path(psdPath.toStdWString()));
+        require(imported.document.width==savedDocument->width&&imported.document.height==savedDocument->height&&
+                imported.document.layers.size()==savedDocument->layers.size(),"Invalid PSD from save command");
+        passed("Chinese layered PSD command / suffix / re-import / project state");
+        auto readCopy=[&]{QFile file(psdPath);require(file.open(QIODevice::ReadOnly),"No PSD file");return file.readAll();};
+        const auto bytes=readCopy();
+        require(commands_->invoke("file.save_psd")&&rejected&&readCopy()==bytes,"PSD overwrite confirmation failed");
+        prompts.stop();
+        int polls=0;bool cancelled=false;
+        try{imaging::writeLayeredPsd(*savedDocument,psdPath,[&]{return ++polls>4;});}
+        catch(const std::exception&){cancelled=polls>4;}
+        require(cancelled&&readCopy()==bytes,"PSD interruption changed the existing destination");
+        passed("PSD overwrite decline and interrupted write preserve destination");
+        Document psdDoc;psdDoc.id=newId();psdDoc.width=400;psdDoc.height=140;
+        Layer folder;folder.id=newId();folder.group=true;folder.name="分层读写";
+        folder.transform={0,0,400,140};
+        Layer base;base.id=newId();base.name="底片";base.parentId=folder.id;
+        base.transform={5,6,360,120};base.raster=Raster::filled(360,120,{220,208,202,255});
+        auto gray=std::make_shared<GrayRaster>();gray->width=360;gray->height=120;gray->pixels.resize(360*120,255);
+        gray->pixels[41]=95;base.mask.emplace();base.mask->raster=gray;base.mask->linked=false;
+        Layer type;type.id=newId();type.parentId=folder.id;type.maskSourceId=base.id;type.name="文字和剪贴";
+        type.text.emplace();type.text->value="分层 (PSD)";type.text->fontFamily="Microsoft YaHei";type.text->fontSize=32;
+        type.blend=Blend::Multiply;type.opacity=.6;
+        const auto label=text::rasterize(*type.text);
+        type.raster=label.raster;type.transform={16,18,double(label.width),double(label.height)};
+        psdDoc.layers={folder,base,type};
+        const auto textFile=dir+"/文字与剪贴.psd";
+        const auto warnings=imaging::writeLayeredPsd(psdDoc,textFile);
+        const auto result=imaging::readPsd(std::filesystem::path(textFile.toStdWString()));
+        const auto& layers=result.document.layers;
+        require(warnings.empty()&&layers.size()==3&&layers[2].group&&layers[0].parentId==layers[2].id&&
+            layers[1].parentId==layers[2].id&&layers[1].maskSourceId==layers[0].id,"PSD folder / clipping lost");
+        require(layers[0].mask&&!layers[0].mask->linked&&layers[0].mask->raster->pixel(41,0)==95&&
+            layers[1].text&&layers[1].text->value==type.text->value&&layers[1].blend==type.blend&&
+            layers[1].opacity==type.opacity,"PSD round-trip lost type, mask, blend or opacity");
+        passed("Native PSD round-trip of editable Chinese text, group, clipping, unlinked mask and blend");
+    }
     addEmptyProject(false);QTest::qWait(30);require(grab().save(dir+"/welcome.png"),"Welcome capture failed");
     const auto demo=qEnvironmentVariable("COMPOSITOR_UI_DEMO");
     if(!demo.isEmpty()){

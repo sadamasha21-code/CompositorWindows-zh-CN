@@ -1,3 +1,4 @@
+#include "ui/ZhCn.h"
 #include "MainWindow.h"
 #include "LayerMergeJob.h"
 #include <QStatusBar>
@@ -12,7 +13,7 @@ void MainWindow::mergeLayers(){
     QPointer<NativeCanvas> token=owner->canvas;
     ui::LayerMergeJob::Host host;
     host.settled=[this,owner,token]{if(!token)return;owner->projectBusy=false;refresh(false,false);};
-    host.error=[this](const QString& error){statusBar()->showMessage(error);};
+    host.error=[this](const QString& error){statusBar()->showMessage(compositor::zh::text(error));};
     host.commit=[this,owner,token,before,beforeActive](layers::EditResult result){
         if(!token)return;
         if(owner->document!=before||owner->active!=beforeActive)

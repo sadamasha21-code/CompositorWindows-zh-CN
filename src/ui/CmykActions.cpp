@@ -15,7 +15,7 @@
 namespace compositor {
 namespace {
 QString nativeOpenProfilePath(HWND owner){
-    static const wchar_t filter[]=L"ICC profiles\0*.icc;*.icm\0All files\0*.*\0";
+    static const wchar_t filter[]=L"ICC 配置文件\0*.icc;*.icm\0所有文件\0*.*\0";
     std::wstring buffer(32768,L'\0');
     wchar_t system[MAX_PATH]{};
     std::wstring initial;
@@ -27,7 +27,7 @@ QString nativeOpenProfilePath(HWND owner){
     dialog.lpstrFile=buffer.data();
     dialog.nMaxFile=DWORD(buffer.size());
     dialog.lpstrInitialDir=initial.empty()?nullptr:initial.c_str();
-    dialog.lpstrTitle=L"Choose CMYK profile";
+    dialog.lpstrTitle=L"选择 CMYK 配置文件";
     dialog.Flags=OFN_EXPLORER|OFN_FILEMUSTEXIST|OFN_PATHMUSTEXIST|OFN_NOCHANGEDIR|OFN_HIDEREADONLY;
     if(!GetOpenFileNameW(&dialog))return {};
     return QDir::cleanPath(QString::fromWCharArray(buffer.c_str()));

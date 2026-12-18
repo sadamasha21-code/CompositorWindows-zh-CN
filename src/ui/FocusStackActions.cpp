@@ -1,3 +1,4 @@
+#include "ui/ZhCn.h"
 #include "MainWindow.h"
 #include "FocusStackJob.h"
 #include <QMessageBox>
@@ -34,7 +35,7 @@ FocusStackOutput chooseFocusStackOutput(QWidget* parent){
 }
 void MainWindow::focusStackSelectedImages(const QStringList& paths){
     if(paths.isEmpty())return;
-    if(ui::FocusStackJob::find(this)){statusBar()->showMessage("A focus stack is already running",5000);return;}
+    if(ui::FocusStackJob::find(this)){statusBar()->showMessage(compositor::zh::text("A focus stack is already running"),5000);return;}
     if(paths.size()<2){showFocusStackError(this,"Select at least two images to focus stack.");return;}
     std::vector<std::filesystem::path> files;for(const auto& path:paths)files.push_back(std::filesystem::path(path.toStdWString()));
     auto* owner=current();
@@ -48,7 +49,7 @@ void MainWindow::focusStackSelectedImages(const QStringList& paths){
         host.settled=[this]{refresh(false,false);};
         host.commit=[this](std::shared_ptr<const Raster> raster){
             Document document;document.id=newId();document.width=raster->width;document.height=raster->height;
-            Layer layer;layer.id=newId();layer.name="Focus Stack";layer.transform={0,0,double(raster->width),double(raster->height)};layer.raster=std::move(raster);
+            Layer layer;layer.id=newId();layer.name="焦点堆栈";layer.transform={0,0,double(raster->width),double(raster->height)};layer.raster=std::move(raster);
             document.layers.push_back(std::move(layer));
             auto& project=addProject(std::move(document),"Focus Stack",false);
             refresh();if(project.canvas)project.canvas->fit();
@@ -57,7 +58,7 @@ void MainWindow::focusStackSelectedImages(const QStringList& paths){
         return;
     }
     // The project can become busy (save, import) while the picker or output dialog is open.
-    if(owner->projectBusy||owner->importing){statusBar()->showMessage("The project is busy; focus stack it again when the current operation finishes",5000);return;}
+    if(owner->projectBusy||owner->importing){statusBar()->showMessage(compositor::zh::text("The project is busy; focus stack it again when the current operation finishes"),5000);return;}
     const auto before=owner->document;const auto beforeActive=owner->active;
     QPointer<NativeCanvas> token=owner->canvas;
     host.settled=[this,owner,token]{if(!token)return;owner->projectBusy=false;refresh(false,false);};
@@ -66,7 +67,7 @@ void MainWindow::focusStackSelectedImages(const QStringList& paths){
         if(owner->document!=before||owner->active!=beforeActive)
             throw std::runtime_error("The document changed while focus stacking; the result was not applied");
         auto document=*owner->document;
-        Layer layer;layer.id=newId();layer.name="Focus Stack";
+        Layer layer;layer.id=newId();layer.name="焦点堆栈";
         layer.transform={std::floor(document.width/2.-raster->width/2.),std::floor(document.height/2.-raster->height/2.),double(raster->width),double(raster->height)};
         layer.raster=std::move(raster);
         for(const auto& active:document.layers)if(active.id==owner->active){layer.parentId=active.group?active.id:active.parentId;break;}

@@ -1,3 +1,4 @@
+#include "ui/ZhCn.h"
 #include "MainWindow.h"
 #include <QDockWidget>
 #include <QHBoxLayout>
@@ -107,7 +108,7 @@ void MainWindow::setupGifTimeline() {
         stopGifPlayback(); auto* layer = active();
         if (!canEditLayers() || !layer || !layer->animation || !current() || !current()->document) return;
         if (!canDuplicateFrame(*current()->document, *layer)) {
-            statusBar()->showMessage("Duplicating this frame would exceed the project image limit.", 5000); return;
+            statusBar()->showMessage(compositor::zh::text("Duplicating this frame would exceed the project image limit."), 5000); return;
         }
         edit("Duplicate GIF Frame", [this](Document&) {
             auto* l = active(); auto& animation = *l->animation; const auto index = animation.selectedFrame;
@@ -170,7 +171,7 @@ void MainWindow::refreshGifTimeline() {
         QSignalBlocker block(gifFrames_); gifFrames_->clear();
         for (size_t i = 0; i < animation.frames.size(); ++i) {
             auto* item = new QListWidgetItem(frameIcon(animation.frames[i].raster), QString("%1\n%2 ms").arg(i + 1).arg(animation.frames[i].delayMs), gifFrames_);
-            item->setToolTip(QString("Frame %1 · %2 ms").arg(i + 1).arg(animation.frames[i].delayMs));
+            item->setToolTip(QString("第 %1 帧 · %2 毫秒").arg(i + 1).arg(animation.frames[i].delayMs));
         }
         gifShownLayer_ = layer->id; gifShownFrames_ = animation.frames;
     }

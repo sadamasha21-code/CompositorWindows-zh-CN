@@ -1,3 +1,4 @@
+#include "ui/ZhCn.h"
 // Command contracts from a19db9011282399785dc18efcfded904627bdcc2.
 // Source predicates deliberately remain separate from Qt focus/modal policy.
 #include "CommandRegistry.h"
@@ -103,6 +104,7 @@ const std::vector<CommandSpec>& commandCatalog(){
         add("file.export","File","Export Image…","Ctrl+Shift+E",C::Document,G::DocumentOperation,P::ProjectOperation,"Compositor/CompositorApp.swift:68");
         add("file.save","File","Save Project","Ctrl+S",C::Document,G::DocumentOperation,P::ProjectOperation,"Compositor/CompositorApp.swift:62");
         add("file.save_as","File","Save Project As…","Ctrl+Shift+S",C::Document,G::DocumentOperation,P::ProjectOperation,"Compositor/CompositorApp.swift:64");
+        add("file.save_psd","File","另存为分层 PSD…","Ctrl+Alt+S",C::Document,G::DocumentOperation,P::ProjectOperation,"Windows layered PSD export");
         add("file.close","File","Close Project","Ctrl+W",C::Workspace,G::WorkspaceSwitch,P::ProjectOperation,"Compositor/Document/ProjectWorkspace.swift:107");
         add("app.exit","File","Exit","Alt+F4",C::Application,G::WorkspaceSwitch,P::None,"Compositor/IO/CompositorApplicationDelegate.swift:39");
         add("app.about","Help","About Compositor","",C::Application,G::Always,P::None,"Native Windows application information");
@@ -347,7 +349,7 @@ std::vector<CommandListItem> CommandRegistry::listCommands()const{
     std::set<QString> seen;
     for(const auto&e:entries_){
         if(!e.action||!seen.insert(e.spec.id).second)continue;
-        result.push_back({e.spec.id,e.spec.menu,hinted(normalized(e.spec.label),defaults_.at(e.spec.id),shortcuts_.at(e.spec.id)),displayShortcut(*e.action),e.action->isEnabled(),e.action->isChecked()});
+        result.push_back({e.spec.id,zh::text(e.spec.menu),zh::text(hinted(normalized(e.spec.label),defaults_.at(e.spec.id),shortcuts_.at(e.spec.id))),displayShortcut(*e.action),e.action->isEnabled(),e.action->isChecked()});
     }
     return result;
 }
@@ -456,7 +458,7 @@ void CommandRegistry::refreshShortcutHints(){
         }
         // Remember every shipped text before changing any of them: an action change also resyncs its tool buttons.
         for(const auto& hint:hints)if(!hint.object->property(hint.name).isValid())hint.object->setProperty(hint.name,hint.get());
-        for(const auto& hint:hints){const auto text=hinted(hint.object->property(hint.name).toString(),defaults_[e.spec.id],shortcuts_[e.spec.id]);if(text!=hint.get())hint.set(text);}
+        for(const auto& hint:hints){const auto text=zh::text(hinted(hint.object->property(hint.name).toString(),defaults_[e.spec.id],shortcuts_[e.spec.id]));if(text!=hint.get())hint.set(text);}
     }
 }
 bool CommandRegistry::invokeShortcut(const QKeySequence& key){

@@ -1,3 +1,4 @@
+#include "ui/ZhCn.h"
 #include "MainWindow.h"
 #include "NumberScrub.h"
 #include "PropertyControls.h"
@@ -126,7 +127,11 @@ bool MainWindow::beginBrush(Point point,Qt::KeyboardModifiers modifiers,std::opt
     auto visible=layers::entries(*p->document);if(std::none_of(visible.begin(),visible.end(),[&](const auto&item){return item.id==l->id&&item.visible;}))return true;
     if(p->document->selection&&(!p->document->selection->coverage||!p->document->selection->coverage->hasCoverage()))return true;
     try{
-        if(!brushGpu_){auto shader=QDir(QApplication::applicationDirPath()).filePath("shaders/BrushCoverage.hlsl");if(!QFileInfo::exists(shader))shader=QStringLiteral(COMPOSITOR_SOURCE_ROOT)+"/shaders/BrushCoverage.hlsl";try{brushGpu_=std::make_shared<graphics::D3D11BrushCoverage>(std::filesystem::path(shader.toStdWString()),warp_);}catch(const std::exception&e){statusBar()->showMessage(QString("Using software brush: ")+e.what());}}
+        if(!brushGpu_){auto shader=QDir(QApplication::applicationDirPath()).filePath("shaders/BrushCoverage.hlsl");
+#ifndef COMPOSITOR_PORTABLE_RUNTIME
+    if(!QFileInfo::exists(shader))shader=QStringLiteral(COMPOSITOR_SOURCE_ROOT)+"/shaders/BrushCoverage.hlsl";
+#endif
+    try{brushGpu_=std::make_shared<graphics::D3D11BrushCoverage>(std::filesystem::path(shader.toStdWString()),warp_);}catch(const std::exception&e){statusBar()->showMessage(compositor::zh::text(QString("Using software brush: ")+e.what()));}}
         auto settings=brushSettings_;settings.color={uint8_t(foreground_.red()),uint8_t(foreground_.green()),uint8_t(foreground_.blue())};settings.opacity*=foreground_.alphaF();settings.erase=tool_==Tool::Eraser&&!strokeMask_;if(strokeMask_){auto v=uint8_t(maskPaintWhite_?255:0);settings.color={v,v,v};settings.opacity=brushSettings_.opacity;}
         if(auto* size=findChild<QToolButton*>(pressureSizeControl))settings.pressureSize=size->isChecked();
         if(auto* opacity=findChild<QToolButton*>(pressureOpacityControl))settings.pressureOpacity=opacity->isChecked();
@@ -164,7 +169,7 @@ bool MainWindow::beginBrush(Point point,Qt::KeyboardModifiers modifiers,std::opt
         blend_->setEnabled(false);if(!opacity_->isSliderDown())opacity_->setEnabled(false);refreshOpacityPercent();
         if(commands_)commands_->refresh();
         if(p->canvas)p->canvas->update();
-    }catch(const std::exception&e){if(stroke_||brushHistoryOpen_)pointerCancel();else{if(p){p->brushPreview.reset();p->brushLayerId.clear();}if(pointerOwner_==p)pointerOwner_=nullptr;}statusBar()->showMessage(e.what());}
+    }catch(const std::exception&e){if(stroke_||brushHistoryOpen_)pointerCancel();else{if(p){p->brushPreview.reset();p->brushLayerId.clear();}if(pointerOwner_==p)pointerOwner_=nullptr;}statusBar()->showMessage(compositor::zh::text(e.what()));}
     return true;
 }
 void MainWindow::publishBrush(std::shared_ptr<const graphics::GrowingBrushSnapshot> snapshot,bool finish){
@@ -199,9 +204,9 @@ void MainWindow::requestReduceNoise(EditorProject& project,const Document& docum
 }
 void MainWindow::applyReduceNoise(const void* owner,ui::ReduceNoiseJob::State state,const QString& error){
     const auto message=QStringLiteral("Reducing noise…");
-    if(state==ui::ReduceNoiseJob::State::Started){statusBar()->showMessage(message);return;}
-    if(statusBar()->currentMessage()==message)statusBar()->clearMessage();
-    if(state==ui::ReduceNoiseJob::State::Failed){statusBar()->showMessage(error);return;}
+    if(state==ui::ReduceNoiseJob::State::Started){statusBar()->showMessage(compositor::zh::text(message));return;}
+    if(statusBar()->currentMessage()==zh::text(message))statusBar()->clearMessage();
+    if(state==ui::ReduceNoiseJob::State::Failed){statusBar()->showMessage(compositor::zh::text(error));return;}
     if(state!=ui::ReduceNoiseJob::State::Finished)return;
     for(const auto& project:projects_)if(project.get()==owner&&project->canvas){
         project->canvas->invalidateComposite();project->canvas->update();project->canvas->scheduleNavigator();
@@ -256,8 +261,8 @@ bool MainWindow::updateBrush(Point point,bool finish,double pressure){
             opacityOwner_=project;
         }
         refresh();
-        if(reduced)statusBar()->showMessage("Stroke painted beyond the layer: the layer now uses the resolution it is displayed at. Undo restores the original.",8000);
-    }catch(const std::exception&e){pointerCancel();statusBar()->showMessage(e.what());}
+        if(reduced)statusBar()->showMessage(compositor::zh::text("Stroke painted beyond the layer: the layer now uses the resolution it is displayed at. Undo restores the original."),8000);
+    }catch(const std::exception&e){pointerCancel();statusBar()->showMessage(compositor::zh::text(e.what()));}
     return true;
 }
 void MainWindow::keyPressEvent(QKeyEvent*e){
@@ -279,7 +284,7 @@ void MainWindow::keyPressEvent(QKeyEvent*e){
     }
     const auto plainModifiers=(e->key()==Qt::Key_Return||e->key()==Qt::Key_Enter)?e->modifiers()&~Qt::KeypadModifier:e->modifiers();
     if(plainModifiers==Qt::NoModifier){switch(e->key()){
-        case Qt::Key_Tab:if(tool_==Tool::Wand){wandObjectMode_=!wandObjectMode_;refresh(false,false);statusBar()->showMessage(wandObjectMode_?"Object selection":"Magic wand");return;}break;
+        case Qt::Key_Tab:if(tool_==Tool::Wand){wandObjectMode_=!wandObjectMode_;refresh(false,false);statusBar()->showMessage(compositor::zh::text(wandObjectMode_?"Object selection":"Magic wand"));return;}break;
         case Qt::Key_Return:case Qt::Key_Enter:if(drawingOriginal_)applyGradient();else if(transformSession_)applyTransformSession();else if(tool_==Tool::Crop)applyCrop();else finishPolygon();return;
         case Qt::Key_Escape:pointerCancel();return;default:break;
     }}

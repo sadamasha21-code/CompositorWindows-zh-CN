@@ -346,6 +346,7 @@ private:
     void focusStackImages();
     void importWelcomeImage();
     void exportImage();
+    void saveLayeredPsd();
     // Each selected layer as its own PNG trimmed to its pixels; a layer with nothing visible is reported, not written.
     void exportLayers();
     void openProjectDialog();

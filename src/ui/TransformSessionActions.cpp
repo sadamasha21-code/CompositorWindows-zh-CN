@@ -1,3 +1,4 @@
+#include "ui/ZhCn.h"
 #include "MainWindow.h"
 #include "PropertyControls.h"
 #include "graphics/MaskSampling.h"
@@ -31,7 +32,7 @@ void MainWindow::changeTransformDraft(const std::function<void(Transform&)>& cha
         auto next=transformSession_->draft;change(next);
         if(!next.valid())return;
         transformSession_->draft=next;publishTransformSession(false);refresh(true,false);
-    }catch(const std::exception& error){cancelTransformSession();statusBar()->showMessage(error.what());}
+    }catch(const std::exception& error){cancelTransformSession();statusBar()->showMessage(compositor::zh::text(error.what()));}
 }
 void MainWindow::editTransformGeometry(int field,double value) {
     if(field<0||field>4||!std::isfinite(value)||((field==2||field==3)&&value<1))return;
@@ -188,7 +189,7 @@ void MainWindow::applyViewportComposite(ui::ViewportCompositeJob::Result result)
     if(!result.error.isEmpty()||!sameView||!result.owner->document||*result.owner->document!=result.document||!result.view.raster){
         canvas->setCompositeHeld(false);
         if(!sameView||!result.owner->document||*result.owner->document!=result.document)canvas->clearMovePreview();
-        if(!result.error.isEmpty())statusBar()->showMessage(result.error);
+        if(!result.error.isEmpty())statusBar()->showMessage(compositor::zh::text(result.error));
         canvas->update();
         return;
     }
@@ -199,7 +200,7 @@ void MainWindow::applyViewportComposite(ui::ViewportCompositeJob::Result result)
     if(!dragging){canvas->setCompositeHeld(false);canvas->setNavigatorDeferred(false);}
 }
 void MainWindow::applyMovePreview(ui::MovePreviewJob::Result result){
-    if(result.stale||result.gesture!=previewGesture_||previewSealed_||!result.base||!result.error.isEmpty()||(!result.sprite&&!result.plate)||result.layerId!=previewLayerId_){if(!result.error.isEmpty()&&result.gesture==previewGesture_&&!previewSealed_)statusBar()->showMessage(result.error);return;}
+    if(result.stale||result.gesture!=previewGesture_||previewSealed_||!result.base||!result.error.isEmpty()||(!result.sprite&&!result.plate)||result.layerId!=previewLayerId_){if(!result.error.isEmpty()&&result.gesture==previewGesture_&&!previewSealed_)statusBar()->showMessage(compositor::zh::text(result.error));return;}
     EditorProject* project=nullptr;
     if(transformOwner_&&std::any_of(projects_.begin(),projects_.end(),[&](const std::unique_ptr<EditorProject>& item){return item.get()==transformOwner_;}))project=transformOwner_;
     else project=current();
@@ -228,7 +229,7 @@ bool MainWindow::applyTransformSession() {
         transformSession_.reset();transformOwner_=nullptr;transformDrag_.reset();transformBefore_.reset();transformIds_.clear();
         if(owner->canvas&&owner->canvas->viewportBounds().valid){if(!retain)owner->canvas->setCompositeHeld(true);scheduleViewportComposite(*owner);refresh(false);}
         else{if(owner->canvas){owner->canvas->setCompositeHeld(false);owner->canvas->clearMovePreview();}refresh();}
-    } catch(const std::exception& error){cancelTransformSession();statusBar()->showMessage(error.what());return false;}
+    } catch(const std::exception& error){cancelTransformSession();statusBar()->showMessage(compositor::zh::text(error.what()));return false;}
     return true;
 }
 

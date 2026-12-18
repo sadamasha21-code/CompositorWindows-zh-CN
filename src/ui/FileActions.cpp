@@ -1,3 +1,4 @@
+#include "ui/ZhCn.h"
 #include "MainWindow.h"
 #include "imaging/cmyk.h"
 #include "AppLogging.h"
@@ -8,6 +9,7 @@
 #include "imaging/heif_codec.h"
 #include "imaging/gif_codec.h"
 #include "imaging/psd/PsdDocument.h"
+#include "imaging/psd/PsdWriter.h"
 #include <QSlider>
 #include "core/DocumentExport.h"
 #include "ImportActions.h"
@@ -89,7 +91,7 @@ namespace compositor {
 static std::filesystem::path nativePath(const QString&s){return std::filesystem::path(s.toStdWString());}
 static void reportPickerBusy(MainWindow* window){
     logging::trace("native picker ignored because another picker is active");
-    window->statusBar()->showMessage("A file picker is already open",5000);
+    window->statusBar()->showMessage(compositor::zh::text("A file picker is already open"),5000);
 }
 namespace {
 void showPdfImportError(QWidget* owner, const QString& title, const QString& error, const char* name = "pdfImportError") {
@@ -111,7 +113,7 @@ void showPdfImportError(QWidget* owner, const QString& title, const QString& err
     text->setStyleSheet("QTextEdit { background: transparent; border: none; }");
     text->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     text->setWordWrapMode(QTextOption::WrapAtWordBoundaryOrAnywhere);
-    text->setPlainText(error);
+    text->setPlainText(zh::text(error));
     text->ensurePolished();
     const auto available = owner->screen()->availableGeometry();
     const int textWidth = std::clamp(available.width() - 120, 1, 520);
@@ -141,8 +143,8 @@ QStringList nativeImportPaths(HWND owner,const QString& directory,bool includePd
     // loop away from Qt prevents qwindows/comdlg re-entry from corrupting
     // Qt's object tree.
     static constexpr wchar_t imageFilter[] =
-        L"Images\0*.png;*.jpg;*.jpeg;*.tif;*.tiff;*.gif;*.exr;*.hdr;*.heic;*.heif;*.psd;*.psb;*.svg;*.cr2;*.nef;*.arw;*.dng;*.raw";
-    static constexpr wchar_t allFilesFilter[] = L"\0All files\0*.*\0";
+        L"图像\0*.png;*.jpg;*.jpeg;*.tif;*.tiff;*.gif;*.exr;*.hdr;*.heic;*.heif;*.psd;*.psb;*.svg;*.cr2;*.nef;*.arw;*.dng;*.raw";
+    static constexpr wchar_t allFilesFilter[] = L"\0所有文件\0*.*\0";
     std::wstring filter(imageFilter, std::size(imageFilter) - 1);
     if (includePdfs) filter += L";*.pdf";
     filter.append(allFilesFilter, std::size(allFilesFilter) - 1);
@@ -155,7 +157,7 @@ QStringList nativeImportPaths(HWND owner,const QString& directory,bool includePd
     dialog.lpstrFile=buffer.data();
     dialog.nMaxFile=DWORD(buffer.size());
     dialog.lpstrInitialDir=initial.empty()?nullptr:initial.c_str();
-    dialog.lpstrTitle=L"Import Images";
+    dialog.lpstrTitle=L"导入图像";
     dialog.Flags=OFN_EXPLORER|OFN_FILEMUSTEXIST|OFN_PATHMUSTEXIST|OFN_ALLOWMULTISELECT|OFN_NOCHANGEDIR;
     logging::trace(QString("native picker entered owner=0x%1 directory=%2")
         .arg(quintptr(owner),0,16).arg(QDir::toNativeSeparators(directory)));
@@ -173,7 +175,7 @@ QStringList nativeImportPaths(HWND owner,const QString& directory,bool includePd
         .arg(paths.size()).arg(paths.join(" | ")));
     return paths;
 }
-QString nativeSavePath(HWND owner,const QString& directory,const QString& suggested,const wchar_t* filter,const wchar_t* title,const wchar_t* defExt){
+QString nativeSavePath(HWND owner,const QString& directory,const QString& suggested,const wchar_t* filter,const wchar_t* title,const wchar_t* defExt,bool confirmOverwrite){
     std::wstring buffer(32768,L'\0');
     const auto name=ui::saveFieldText(suggested).toStdWString();
     if(!name.empty()&&name.size()+1<buffer.size())std::copy(name.begin(),name.end(),buffer.begin());
@@ -187,7 +189,8 @@ QString nativeSavePath(HWND owner,const QString& directory,const QString& sugges
     dialog.lpstrInitialDir=initial.empty()?nullptr:initial.c_str();
     dialog.lpstrTitle=title;
     dialog.lpstrDefExt=defExt;
-    dialog.Flags=OFN_EXPLORER|OFN_PATHMUSTEXIST|OFN_OVERWRITEPROMPT|OFN_NOCHANGEDIR|OFN_HIDEREADONLY;
+    dialog.Flags=OFN_EXPLORER|OFN_PATHMUSTEXIST|OFN_NOCHANGEDIR|OFN_HIDEREADONLY;
+    if(confirmOverwrite)dialog.Flags|=OFN_OVERWRITEPROMPT;
     logging::trace(QString("native save picker entered owner=0x%1 directory=%2 title=%3")
         .arg(quintptr(owner),0,16).arg(QDir::toNativeSeparators(directory),QString::fromWCharArray(title)));
     if(!GetSaveFileNameW(&dialog)){
@@ -198,7 +201,7 @@ QString nativeSavePath(HWND owner,const QString& directory,const QString& sugges
     logging::trace(QString("native save picker returned %1").arg(QDir::toNativeSeparators(path)));
     return path;
 }
-QString chooseNativeSaveDestination(MainWindow* window,const QString& directory,const QString& suggested,const wchar_t* filter,const wchar_t* title,const wchar_t* defExt){
+QString chooseNativeSaveDestination(MainWindow* window,const QString& directory,const QString& suggested,const wchar_t* filter,const wchar_t* title,const wchar_t* defExt,bool confirmOverwrite=true){
     // Where the picker starts; tests read it, since they replace the picker.
     window->setProperty("lastNativeSaveSuggestion",QDir(directory).filePath(suggested));
     const auto override=window->property("testNativeSavePath").toString();
@@ -216,8 +219,8 @@ QString chooseNativeSaveDestination(MainWindow* window,const QString& directory,
     // GetSaveFileNameW still runs off the Qt GUI thread; ExcludeUserInputEvents
     // keeps the wait from dispatching close/deleteLater into this stack frame.
     try{
-        ui::runOnStaThread([path,owner,directory,suggested,filter,title,defExt]{
-            *path=nativeSavePath(owner,directory,suggested,filter,title,defExt);
+        ui::runOnStaThread([path,owner,directory,suggested,filter,title,defExt,confirmOverwrite]{
+            *path=nativeSavePath(owner,directory,suggested,filter,title,defExt,confirmOverwrite);
         });
     }catch(const std::runtime_error&){
         logging::trace("native save picker thread could not be created");
@@ -239,17 +242,17 @@ QString withExportSuffix(QString path,ExportKind kind){
     case ExportKind::Exr:if(suffix=="exr")return path;break;
     case ExportKind::Gif:if(suffix=="gif")return path;break;
     }
-    const auto stem=info.completeBaseName().isEmpty()?QStringLiteral("Untitled"):info.completeBaseName();
+    const auto stem=info.completeBaseName().isEmpty()?QStringLiteral("未命名"):info.completeBaseName();
     const char* extension=kind==ExportKind::Jpeg?".jpg":kind==ExportKind::Pdf?".pdf":kind==ExportKind::Tiff?".tif":kind==ExportKind::Exr?".exr":kind==ExportKind::Gif?".gif":".png";
     return QDir::cleanPath(QDir(info.path()).filePath(stem+extension));
 }
-QString chooseNativeExportDestination(MainWindow* window,ExportKind kind,const QString& suggested,const wchar_t* title=L"Export Image"){
-    static const wchar_t pngFilter[]=L"PNG\0*.png\0All files\0*.*\0";
-    static const wchar_t jpegFilter[]=L"JPEG\0*.jpg;*.jpeg\0All files\0*.*\0";
-    static const wchar_t pdfFilter[]=L"PDF\0*.pdf\0All files\0*.*\0";
-    static const wchar_t tiffFilter[]=L"TIFF\0*.tif;*.tiff\0All files\0*.*\0";
-    static const wchar_t exrFilter[]=L"OpenEXR image\0*.exr\0\0";
-    static const wchar_t gifFilter[]=L"GIF\0*.gif\0All files\0*.*\0";
+QString chooseNativeExportDestination(MainWindow* window,ExportKind kind,const QString& suggested,const wchar_t* title=L"导出图像"){
+    static const wchar_t pngFilter[]=L"PNG\0*.png\0所有文件\0*.*\0";
+    static const wchar_t jpegFilter[]=L"JPEG\0*.jpg;*.jpeg\0所有文件\0*.*\0";
+    static const wchar_t pdfFilter[]=L"PDF\0*.pdf\0所有文件\0*.*\0";
+    static const wchar_t tiffFilter[]=L"TIFF\0*.tif;*.tiff\0所有文件\0*.*\0";
+    static const wchar_t exrFilter[]=L"OpenEXR 图像\0*.exr\0\0";
+    static const wchar_t gifFilter[]=L"GIF\0*.gif\0所有文件\0*.*\0";
     const wchar_t* filter=kind==ExportKind::Gif?gifFilter:kind==ExportKind::Exr?exrFilter:kind==ExportKind::Jpeg?jpegFilter:kind==ExportKind::Pdf?pdfFilter:kind==ExportKind::Tiff?tiffFilter:pngFilter;
     const wchar_t* defaultExtension=kind==ExportKind::Jpeg?L"jpg":kind==ExportKind::Pdf?L"pdf":kind==ExportKind::Tiff?L"tif":kind==ExportKind::Exr?L"exr":kind==ExportKind::Gif?L"gif":L"png";
     auto path=chooseNativeSaveDestination(window,MainWindow::userDownloadsDirectory(),suggested,filter,title,defaultExtension);
@@ -257,12 +260,42 @@ QString chooseNativeExportDestination(MainWindow* window,ExportKind kind,const Q
     return withExportSuffix(path,kind);
 }
 QString chooseNativeProjectDestination(MainWindow* window,const QString& suggested,bool keepFolder){
-    static const wchar_t filter[]=L"Compositor project directory\0*.comp\0All files\0*.*\0";
-    QFileInfo info(suggested.isEmpty()?"Untitled.comp":suggested);
+    static const wchar_t filter[]=L"Compositor 工程目录\0*.comp\0所有文件\0*.*\0";
+    QFileInfo info(suggested.isEmpty()?"未命名.comp":suggested);
     QString directory=info.isAbsolute()&&QDir(info.absolutePath()).exists()?info.absolutePath():MainWindow::userDownloadsDirectory();
-    auto path=chooseNativeSaveDestination(window,directory,keepFolder?suggested:info.fileName().isEmpty()?QString("Untitled.comp"):info.fileName(),filter,L"Save Compositor Project",L"comp");
+    auto path=chooseNativeSaveDestination(window,directory,keepFolder?suggested:info.fileName().isEmpty()?QString("未命名.comp"):info.fileName(),filter,L"保存 Compositor 工程",L"comp");
     if(path.isEmpty())return {};
     if(!path.endsWith(".comp",Qt::CaseInsensitive))path+=".comp";
+    return path;
+}
+QString chooseLayeredPsdDestination(MainWindow* window,const EditorProject& project){
+    static const wchar_t filter[]=L"Photoshop 分层文档 (*.psd)\0*.psd\0";
+    const QFileInfo source(project.path.isEmpty()?project.sourceImage:project.path);
+    const auto folder=source.isAbsolute()&&source.dir().exists()?source.absolutePath():MainWindow::userDownloadsDirectory();
+    auto stem=source.completeBaseName();
+    if(stem.isEmpty())stem=project.defaultTitle.isEmpty()||project.defaultTitle=="Untitled"
+        ?QStringLiteral("未命名"):ui::layerExportStem(project.defaultTitle);
+    // Re-saving imported Photoshop documents can discard unsupported features, so offer a separate copy.
+    if(source.suffix().compare("psd",Qt::CaseInsensitive)==0)stem+=QStringLiteral(" 副本");
+    // The Win32 picker can return a different suffix. Confirm only the destination that we will actually write.
+    auto path=chooseNativeSaveDestination(window,folder,stem+".psd",filter,L"另存为分层 PSD",L"psd",false);
+    if(path.isEmpty())return {};
+    if(!path.endsWith(".psd",Qt::CaseInsensitive))path+=".psd";
+    const QFileInfo target(path);
+    if(target.isSymLink()||target.isDir()){
+        QMessageBox::warning(window,"另存为分层 PSD","目标是文件夹或符号链接。请选择其他文件名。");
+        return {};
+    }
+    if(target.exists()){
+        QMessageBox confirm(QMessageBox::Warning,"替换已有 PSD 文件？",{},QMessageBox::NoButton,window);
+        confirm.setObjectName("psdConfirmReplace");
+        confirm.setTextFormat(Qt::PlainText);
+        confirm.setText(QString("以下文件已存在。替换前请确认无需保留原文件。\n\n%1").arg(QDir::toNativeSeparators(path)));
+        auto* replace=confirm.addButton("替换",QMessageBox::AcceptRole);
+        auto* cancel=confirm.addButton("取消",QMessageBox::RejectRole);
+        confirm.setDefaultButton(cancel);confirm.setEscapeButton(cancel);confirm.exec();
+        if(confirm.clickedButton()!=replace)return {};
+    }
     return path;
 }
 // Where Save starts for a document opened from an image: beside it, or in Downloads once its folder is gone, under its
@@ -302,8 +335,8 @@ QString chooseNativeExportFolder(MainWindow* window){
             if(FAILED(CoCreateInstance(CLSID_FileOpenDialog,nullptr,CLSCTX_INPROC_SERVER,IID_PPV_ARGS(&dialog))))throw std::runtime_error("Cannot create the folder picker");
             FILEOPENDIALOGOPTIONS options{};
             if(FAILED(dialog->GetOptions(&options))||FAILED(dialog->SetOptions(options|FOS_PICKFOLDERS|FOS_FORCEFILESYSTEM|FOS_PATHMUSTEXIST)))throw std::runtime_error("Cannot configure the folder picker");
-            dialog->SetTitle(L"Export Layers as PNGs");
-            dialog->SetOkButtonLabel(L"Export");
+            dialog->SetTitle(L"将各图层导出为 PNG");
+            dialog->SetOkButtonLabel(L"导出");
             ComPtr<IShellItem> initial;
             if(SUCCEEDED(SHCreateItemFromParsingName(start.c_str(),nullptr,IID_PPV_ARGS(&initial))))dialog->SetFolder(initial.Get());
             const auto shown=dialog->Show(owner);
@@ -317,7 +350,7 @@ QString chooseNativeExportFolder(MainWindow* window){
         });
     }catch(const std::runtime_error& error){
         logging::trace(QString("native folder picker failed: %1").arg(QString::fromUtf8(error.what())));
-        if(guard)guard->statusBar()->showMessage("The folder picker could not be opened",5000);
+        if(guard)guard->statusBar()->showMessage(compositor::zh::text("The folder picker could not be opened"),5000);
         return {};
     }
     if(!guard)return {};
@@ -348,7 +381,7 @@ ui::ImportQueue* MainWindow::ensureImportQueue(){
         const bool first=ui::commitPreparedImport(*p,result);
         if(first&&!result.documentSource.empty())p->sourceImage=QFileInfo(QString::fromStdWString(result.documentSource.wstring())).absoluteFilePath();
         // Like Photoshop, a project still carrying its default name takes the name of the first image imported into it.
-        static const QRegularExpression untitled("^Untitled( \\d+)?$");
+        static const QRegularExpression untitled("^未命名( \\d+)?$");
         if(p->path.isEmpty()&&p->document&&untitled.match(p->defaultTitle).hasMatch()){
             const size_t prior=result.before.document?result.before.document->layers.size():size_t(result.addedBackground);
             if(p->document->layers.size()>prior&&!p->document->layers[prior].name.empty())p->defaultTitle=QString::fromStdString(p->document->layers[prior].name);
@@ -357,8 +390,8 @@ ui::ImportQueue* MainWindow::ensureImportQueue(){
     };
     host.completed=[this,project](QObject* target,const ui::ImportResult& result){
         if(target&&!result.errors.empty()){auto errors=target->property("imageImportErrors").toStringList();errors.append(result.errors);target->setProperty("imageImportErrors",errors);}
-        if(result.cancelled)statusBar()->showMessage("Image import cancelled",5000);
-        else if(result.imported)statusBar()->showMessage(QString("Imported %1 image(s)").arg(result.imported),5000);
+        if(result.cancelled)statusBar()->showMessage(compositor::zh::text("Image import cancelled"),5000);
+        else if(result.imported)statusBar()->showMessage(compositor::zh::text(QString("Imported %1 image(s)").arg(result.imported)),5000);
         QTimer::singleShot(0,this,[this]{if(!importQueue_||!importQueue_->idle())return;QStringList errors;for(const auto&p:projects_){errors.append(p->canvas->property("imageImportErrors").toStringList());p->canvas->setProperty("imageImportErrors",{});}if(errors.isEmpty())return;auto*message=new QMessageBox(QMessageBox::Warning,"Import Images","Some images could not be imported.",QMessageBox::Ok,this);message->setObjectName("imageImportErrors");message->setDetailedText(errors.join("\n\n"));message->setAttribute(Qt::WA_DeleteOnClose);message->setWindowModality(Qt::WindowModal);message->show();});
         if(workspaceDrops_)workspaceDrops_->imageFinished(target,result.cancelled);
         if(result.changed()&&!result.cameraRawLayer.empty()){
@@ -450,7 +483,7 @@ void MainWindow::queueImageImports(const QStringList& paths,EditorProject* targe
     cropDraft_.reset();cropDrag_.reset();cropSnap_.reset();refreshCropControls();
     if(transformSession_)applyTransformSession();
     if(!target)target=&addEmptyProject();
-    if(rawSettings.openCameraRaw&&editPanel_)statusBar()->showMessage("Finish or cancel the current edit to import the image and open Camera Raw.");
+    if(rawSettings.openCameraRaw&&editPanel_)statusBar()->showMessage(compositor::zh::text("Finish or cancel the current edit to import the image and open Camera Raw."));
     ensureImportQueue()->enqueue(target->canvas,std::move(batch));
 }
 namespace {
@@ -515,7 +548,7 @@ bool MainWindow::receiveLayerDrop(const QMimeData* mime,QPoint location,Qt::Keyb
     std::vector<std::string> roots=payload.ids;
     if(source==projects_.end()){
         auto loaded=ui::documentFromLayerTransfer(mime->data(ui::layerTransferMime));
-        if(!loaded){statusBar()->showMessage("The other window could not provide the dragged layers.");return false;}
+        if(!loaded){statusBar()->showMessage(compositor::zh::text("The other window could not provide the dragged layers."));return false;}
         roots=loaded->roots;
         external=std::make_shared<const ui::LayerTransfer>(std::move(*loaded));
     }
@@ -532,7 +565,7 @@ bool MainWindow::receiveLayerDrop(const QMimeData* mime,QPoint location,Qt::Keyb
         ui::LayerCopyWork work;work.source=*sourceDocument;work.root=id;work.point=point;work.target=target->canvas;work.before={target->document,target->active};
         if(placeInList){work.listPlacement=heldPlacement;for(const auto& root:roots){bool nested=false;for(const auto& other:roots)if(root!=other&&layers::descendants(*sourceDocument,other).contains(root)){nested=true;break;}if(!nested)work.listRoots.push_back(root);}}
         if(target->document)work.destination=*target->document;
-        else{work.destination.id=newId();work.destination.width=work.source.width;work.destination.height=work.source.height;Layer blank;blank.id=newId();blank.name="Layer 1";blank.transform={0,0,double(work.source.width),double(work.source.height)};work.destination.layers.push_back(std::move(blank));}
+        else{work.destination.id=newId();work.destination.width=work.source.width;work.destination.height=work.source.height;Layer blank;blank.id=newId();blank.name="图层 1";blank.transform={0,0,double(work.source.width),double(work.source.height)};work.destination.layers.push_back(std::move(blank));}
         target->projectBusy=true;try{refresh(false,false);}catch(...){target->projectBusy=false;throw;}return work;
     };
     host.commit=[this,project](const ui::LayerCopyWork& work,layers::CopyResult copy){
@@ -859,7 +892,7 @@ void MainWindow::focusStackImages(){
     if(injected.isValid()){focusStackSelectedImages(injected.toStringList());return;}
     pickNativeImages(this,userDownloadsDirectory(),false,[](MainWindow* window,QStringList paths){window->focusStackSelectedImages(paths);});
 }
-bool MainWindow::saveProject(bool saveAs){cropDraft_.reset();cropDrag_.reset();if(transformSession_&&transformSession_->persistent)applyTransformSession();auto*p=current();if(!p||!p->document||p->importing||p->projectBusy)return false;if(!p->saveJob.isNull()){statusBar()->showMessage("A save is already in progress",5000);return false;}auto path=p->path;if(path.isEmpty()||saveAs){const auto offered=!path.isEmpty()?path:p->sourceImage.isEmpty()?QString("Untitled.comp"):imageProjectSuggestion(p->sourceImage);path=chooseNativeProjectDestination(this,offered,path.isEmpty()&&QDir::isAbsolutePath(offered));if(path.isEmpty())return false;}for(const auto& other:projects_)if(!other->savePath.isEmpty()&&QDir::cleanPath(other->savePath).compare(QDir::cleanPath(path),Qt::CaseInsensitive)==0){statusBar()->showMessage("Another open project is already saving to this location",5000);return false;}startProjectSave(*p,path);return true;}
+bool MainWindow::saveProject(bool saveAs){cropDraft_.reset();cropDrag_.reset();if(transformSession_&&transformSession_->persistent)applyTransformSession();auto*p=current();if(!p||!p->document||p->importing||p->projectBusy)return false;if(!p->saveJob.isNull()){statusBar()->showMessage(compositor::zh::text("A save is already in progress"),5000);return false;}auto path=p->path;if(path.isEmpty()||saveAs){const auto offered=!path.isEmpty()?path:p->sourceImage.isEmpty()?QString("未命名.comp"):imageProjectSuggestion(p->sourceImage);path=chooseNativeProjectDestination(this,offered,path.isEmpty()&&QDir::isAbsolutePath(offered));if(path.isEmpty())return false;}for(const auto& other:projects_)if(!other->savePath.isEmpty()&&QDir::cleanPath(other->savePath).compare(QDir::cleanPath(path),Qt::CaseInsensitive)==0){statusBar()->showMessage(compositor::zh::text("Another open project is already saving to this location"),5000);return false;}startProjectSave(*p,path);return true;}
 void MainWindow::startProjectSave(EditorProject& project,const QString& path){
     // The snapshot is the document value and revision captured here on the UI thread. The
     // worker never reads the live project, and edits after this point stay unsaved.
@@ -899,6 +932,59 @@ bool MainWindow::waitForProjectSave(EditorProject& project){
     connect(project.saveJob.data(),&QObject::destroyed,&loop,&QEventLoop::quit);
     loop.exec();
     return project.saveError.isEmpty();
+}
+void MainWindow::saveLayeredPsd(){
+    auto* project=current();
+    if(!project||!project->document||project->importing||project->projectBusy)return;
+    project->projectBusy=true;
+    const auto restore=qScopeGuard([this,project]{project->projectBusy=false;refresh(false,false);});
+    refresh(false,false);
+    const auto destination=chooseLayeredPsdDestination(this,*project);
+    if(destination.isEmpty())return;
+
+    // Only the immutable snapshot goes to the worker. This copy never changes the .comp path or saved revision.
+    struct Outcome{QStringList warnings;QString error;bool cancelled{};};
+    ui::ExportProgressDialog progress(this,"另存为分层 PSD","正在保存分层 PSD…",1);
+    progress.setObjectName("psdSaveProgress");
+    progress.setProgress(0,QFileInfo(destination).fileName());
+    auto cancel=std::make_shared<std::atomic_bool>(false);
+    progress.setCancelHandler([cancel]{cancel->store(true);});
+    QFutureWatcher<Outcome> watcher;
+    connect(&watcher,&QFutureWatcher<Outcome>::finished,&progress,&QDialog::accept);
+    watcher.setFuture(QtConcurrent::run([snapshot=*project->document,destination,cancel]{
+        Outcome result;
+        try{
+            result.warnings=imaging::writeLayeredPsd(snapshot,destination,[cancel]{return cancel->load();});
+        }catch(const std::bad_alloc&){
+            result.error=QStringLiteral("内存不足。请缩小画布或减少图层后重试。");
+        }catch(const std::exception& error){
+            if(cancel->load())result.cancelled=true;
+            else{
+                result.error=QString::fromUtf8(error.what());
+                if(result.error.isEmpty())result.error=QStringLiteral("无法写入 PSD 文件。请检查保存位置。");
+            }
+        }
+        return result;
+    }));
+    progress.exec();watcher.waitForFinished();
+    const auto result=watcher.result();
+    if(result.cancelled){statusBar()->showMessage("已取消保存分层 PSD。",5000);return;}
+    if(!result.error.isEmpty()){
+        QMessageBox error(QMessageBox::Critical,"分层 PSD 保存失败",zh::text(result.error),QMessageBox::Ok,this);
+        error.setObjectName("psdSaveError");error.setTextFormat(Qt::PlainText);error.exec();return;
+    }
+    if(!result.warnings.isEmpty()){
+        QMessageBox notice(QMessageBox::Information,"已保存分层 PSD","部分内容在 Photoshop 中的显示或编辑方式可能不同。建议按 Ctrl+S 保存 .comp 工程，以保留原始编辑信息。",QMessageBox::Ok,this);
+        notice.setObjectName("psdSaveWarnings");notice.setTextFormat(Qt::PlainText);
+        auto summary=result.warnings.mid(0,4).join("\n");
+        if(result.warnings.size()>4){
+            summary+=QString("\n另有 %1 条提示，请查看详细信息。").arg(result.warnings.size()-4);
+            notice.setDetailedText(result.warnings.join("\n"));
+        }
+        notice.setInformativeText(summary);
+        notice.exec();
+    }
+    statusBar()->showMessage(QString("已保存分层 PSD  ·  %1").arg(QDir::toNativeSeparators(destination)),9000);
 }
 void MainWindow::exportImage(){
     auto*p=current();if(!p||!p->document||p->importing||p->projectBusy)return;
@@ -1100,7 +1186,7 @@ void MainWindow::exportImage(){
     const auto response=dialog.exec();closed=true;stopAnimation();debounce.stop();progress.stop();cancel->store(true);watcher.waitForFinished();
     if(response!=QDialog::Accepted||readyPath.isEmpty())return;
     const auto chosen=kind();
-    auto suggested=(p->path.isEmpty()?QString("Untitled"):QFileInfo(p->path).completeBaseName())+((chosen==ExportKind::Png||chosen==ExportKind::ChannelPack)?".png":chosen==ExportKind::Jpeg?".jpg":chosen==ExportKind::Tiff?".tif":chosen==ExportKind::Exr?".exr":chosen==ExportKind::Gif?".gif":".pdf");
+    auto suggested=(p->path.isEmpty()?QString("未命名"):QFileInfo(p->path).completeBaseName())+((chosen==ExportKind::Png||chosen==ExportKind::ChannelPack)?".png":chosen==ExportKind::Jpeg?".jpg":chosen==ExportKind::Tiff?".tif":chosen==ExportKind::Exr?".exr":chosen==ExportKind::Gif?".gif":".pdf");
     // A document opened from an image goes back beside it, under its name.
     if(!sourceImage.isEmpty()){suggested=withExportSuffix(sourceImage,chosen);if(!QFileInfo(suggested).dir().exists())suggested=QFileInfo(suggested).fileName();}
     const auto destination=chooseNativeExportDestination(this,chosen,suggested);if(destination.isEmpty())return;
@@ -1135,7 +1221,7 @@ void MainWindow::exportLayers(){
     }
     if(targets.empty())return;
     if(targets.size()==1){
-        targets[0].path=chooseNativeExportDestination(this,ExportKind::Png,targets[0].file,L"Export Layer as PNG");
+        targets[0].path=chooseNativeExportDestination(this,ExportKind::Png,targets[0].file,L"将图层导出为 PNG");
         if(targets[0].path.isEmpty())return;
     }else{
         const auto folder=chooseNativeExportFolder(this);if(folder.isEmpty())return;
@@ -1184,7 +1270,7 @@ void MainWindow::exportLayers(){
     if(outcome.cancelled||!outcome.failed.isEmpty()||!outcome.empty.isEmpty())lines.append(QString(outcome.cancelled?"Export cancelled. %1 of %2 PNG file(s) written.":"%1 of %2 PNG file(s) written.").arg(outcome.written).arg(total));
     if(!outcome.failed.isEmpty())lines.append("Could not write:\n"+outcome.failed.join('\n'));
     if(!outcome.empty.isEmpty())lines.append("Nothing to export, no visible pixels:\n"+outcome.empty.join('\n'));
-    if(lines.isEmpty()){statusBar()->showMessage(total==1?QString("Exported %1").arg(QDir::toNativeSeparators(targets[0].path)):QString("Exported %1 layers as PNG files").arg(outcome.written),8000);return;}
+    if(lines.isEmpty()){statusBar()->showMessage(compositor::zh::text(total==1?QString("Exported %1").arg(QDir::toNativeSeparators(targets[0].path)):QString("Exported %1 layers as PNG files").arg(outcome.written)),8000);return;}
     QMessageBox summary(outcome.cancelled||!outcome.failed.isEmpty()?QMessageBox::Warning:QMessageBox::Information,"Export Layers as PNGs",lines.join("\n\n"),QMessageBox::Ok,this);
     summary.setObjectName("layerExportSummary");summary.setProperty("studioChrome",true);summary.exec();
 }

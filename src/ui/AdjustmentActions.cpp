@@ -1,3 +1,4 @@
+#include "ui/ZhCn.h"
 #include "MainWindow.h"
 #include "AdjustmentDialog.h"
 #include "SubjectPanel.h"
@@ -97,7 +98,7 @@ void MainWindow::adjust(const QString&kind,bool live,bool existing){
     if(editPanel_)return;
     if(live&&!existing){
         if(p->document->layers.size()>=10000)return;
-        Layer added;added.id=newId();added.name=kind.toStdString();added.transform={0,0,double(p->document->width),double(p->document->height)};
+        Layer added;added.id=newId();added.name=zh::text(kind).toStdString();added.transform={0,0,double(p->document->width),double(p->document->height)};
         auto settings=QJsonDocument::fromJson(QByteArray::fromStdString(effects::defaultAdjustmentJson(kind.toStdString()))).object();
         if(kind=="Gradient Map"){
             auto color=[](const QColor& value){return QJsonObject{{"red",value.redF()},{"green",value.greenF()},{"blue",value.blueF()}};};
@@ -146,7 +147,9 @@ void MainWindow::removeBackground(){
     auto*p=current();auto*l=active();if(editPanel_||!p||!p->document||!l||!l->raster||l->group||!l->adjustmentJson.empty())return;
     const auto before=*p->document;const auto original=*l;
     auto model=QDir(QApplication::applicationDirPath()).filePath("models/birefnet-lite.onnx");
+#ifndef COMPOSITOR_PORTABLE_RUNTIME
     if(!QFileInfo::exists(model))model=QStringLiteral(COMPOSITOR_SOURCE_ROOT)+"/dependencies/imaging/model/birefnet-lite.onnx";
+#endif
     imaging::SubjectDialogOptions options;options.initial=p->toolState.filterSettings.background;
     options.onApply=[p](const imaging::MatteSettings& settings){p->toolState.filterSettings.background=settings;};
     auto host=makeEditPanelHost(*p,before,"Remove Background");

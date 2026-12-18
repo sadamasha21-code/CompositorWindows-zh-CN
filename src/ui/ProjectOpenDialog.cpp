@@ -51,7 +51,7 @@ private:
         HWND dialogWindow=owner_;
         ComPtr<IOleWindow> oleWindow;
         if(SUCCEEDED(dialog->QueryInterface(IID_PPV_ARGS(&oleWindow))))oleWindow->GetWindow(&dialogWindow);
-        MessageBoxW(dialogWindow,L"Select one or more Compositor project folders ending in .comp.",L"Open Compositor Projects",MB_OK|MB_ICONINFORMATION);
+        MessageBoxW(dialogWindow,L"请选择一个或多个以 .comp 结尾的 Compositor 工程文件夹。",L"打开 Compositor 工程",MB_OK|MB_ICONINFORMATION);
         return S_FALSE;
     }
     HWND owner_{};
@@ -107,8 +107,8 @@ bool canNavigateProjectItem(IShellItem* item){
 void configureProjectOpenDialog(IFileOpenDialog* dialog){
     FILEOPENDIALOGOPTIONS options{};checked(dialog->GetOptions(&options),"Read project picker options");
     checked(dialog->SetOptions(options|FOS_PICKFOLDERS|FOS_ALLOWMULTISELECT|FOS_FORCEFILESYSTEM),"Configure project picker");
-    checked(dialog->SetTitle(L"Open Compositor Projects"),"Set project picker title");checked(dialog->SetOkButtonLabel(L"Open"),"Set project picker action");
-    checked(dialog->SetFileNameLabel(L"Project folders"),"Set project picker field label");
+    checked(dialog->SetTitle(L"打开 Compositor 工程"),"Set project picker title");checked(dialog->SetOkButtonLabel(L"打开"),"Set project picker action");
+    checked(dialog->SetFileNameLabel(L"工程文件夹"),"Set project picker field label");
 }
 std::optional<QStringList> chooseProjectDirectories(QWidget* owner,const QString& initialDirectory){
     if(!owner)throw std::invalid_argument("A project picker owner is required");

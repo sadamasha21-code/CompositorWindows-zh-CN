@@ -210,7 +210,7 @@ void appendPdfPages(ImportResult& result, const PreparedPdf& pdf, const std::fil
         const double placedHeight = std::max(1., raster->height * scale);
         Layer layer;
         layer.id = newId();
-        layer.name = pdf.pages.size() == 1 ? name : "Page " + std::to_string(index);
+        layer.name = pdf.pages.size() == 1 ? name : "第 " + std::to_string(index) + " 页";
         layer.parentId = parentId;
         layer.raster = raster;
         layer.transform = {std::floor(center.x - placedWidth / 2.), std::floor(center.y - placedHeight / 2.),
@@ -334,7 +334,7 @@ ImportResult prepareImportBatch(ImportState state,const ImportBatch& batch,const
             if(!result.after.document){
                 Document document;document.cmykProfile=decoded.metadata.cmykProfile;document.id=newId();document.width=raster->width;document.height=raster->height;
                 if(batch.background){
-                    Layer under;under.id=newId();under.name="Background";under.raster=Raster::filled(document.width,document.height,*batch.background);under.transform={0,0,double(document.width),double(document.height)};
+                    Layer under;under.id=newId();under.name="背景";under.raster=Raster::filled(document.width,document.height,*batch.background);under.transform={0,0,double(document.width),double(document.height)};
                     document.layers.push_back(std::move(under));result.addedBackground=true;
                 }
                 result.after.document=std::move(document);result.documentSource=path;

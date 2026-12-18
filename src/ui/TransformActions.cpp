@@ -1,3 +1,4 @@
+#include "ui/ZhCn.h"
 #include "MainWindow.h"
 #include "NumberScrub.h"
 #include "LayerPanel.h"
@@ -96,7 +97,7 @@ bool MainWindow::beginTransform(Point point,Qt::KeyboardModifiers modifiers){
             state->draft=state->originalBox=state->pixels->originalFloatingTransform();
             finishOpacityEdit();p->history.begin(modifiers.testFlag(Qt::AltModifier)?"Duplicate Pixels":"Move Pixels",p->document,p->active);
             transformOwner_=p;transformSession_=std::move(state);beginPreviewGesture(p->canvas);transformDrag_=editing_transform::Drag{transformSession_->draft,point,{}};
-        }catch(const std::exception& error){cancelTransformSession();statusBar()->showMessage(error.what());}
+        }catch(const std::exception& error){cancelTransformSession();statusBar()->showMessage(compositor::zh::text(error.what()));}
         return true;
     }
     if(tool_!=Tool::Move)return false;
@@ -127,7 +128,7 @@ bool MainWindow::beginTransform(Point point,Qt::KeyboardModifiers modifiers){
         if(canvas())canvas()->setDistanceLines({});
         beginPreviewGesture(p->canvas);if(canvas())canvas()->setCompositeHeld(true);refresh(false,false);
         if(selectedOnCanvas)if(auto* controller=ui::LayerPanelController::find(layers_))controller->scrollSelectionToTop();
-    }catch(const std::exception& error){cancelTransformSession();statusBar()->showMessage(error.what());}
+    }catch(const std::exception& error){cancelTransformSession();statusBar()->showMessage(compositor::zh::text(error.what()));}
     return true;
 }
 void MainWindow::updateTransform(Point point,Qt::KeyboardModifiers modifiers,bool finish){
@@ -143,7 +144,7 @@ void MainWindow::updateTransform(Point point,Qt::KeyboardModifiers modifiers,boo
             if(state.duplicateOnDrag&&!state.duplicated&&point!=transformDrag_->start) {
                 auto source=std::find_if(state.original.layers.begin(),state.original.layers.end(),[&](const Layer& layer){return layer.id==state.target;});
                 if(source==state.original.layers.end())throw std::runtime_error("The duplicate target was removed");
-                Layer copy=*source;copy.id=newId();copy.name+=" Copy";state.target=copy.id;state.ids={copy.id};state.original.layers.insert(source+1,std::move(copy));state.duplicated=true;
+                Layer copy=*source;copy.id=newId();copy.name+=" 副本";state.target=copy.id;state.ids={copy.id};state.original.layers.insert(source+1,std::move(copy));state.duplicated=true;
             }
             const auto targets=snapLines(state.original,state.ids).value_or(editing_transform::SnapTargets{});
             // Windows Ctrl retains handle distortion and temporarily suppresses
@@ -197,7 +198,7 @@ void MainWindow::updateTransform(Point point,Qt::KeyboardModifiers modifiers,boo
         if(finish)transformDrag_.reset();
         if(canvas()&&canvas()->viewportBounds().valid){canvas()->setNavigatorDeferred(true);canvas()->setCompositeHeld(true);scheduleViewportComposite(*p);refresh(false);}
         else{if(canvas())canvas()->setCompositeHeld(false);refresh();}
-    }catch(const std::exception& error){cancelTransformSession();statusBar()->showMessage(error.what());}
+    }catch(const std::exception& error){cancelTransformSession();statusBar()->showMessage(compositor::zh::text(error.what()));}
 }
 bool MainWindow::canArrangeLayers(bool distribute){
     auto* project=current();if(!project||!project->document||transformDrag_||selectionGesture_.active()||!shapeDraftId_.empty())return false;
@@ -212,7 +213,7 @@ void MainWindow::arrangeLayers(editing_transform::Arrange command){
     if(!canArrangeLayers(distribute))return;
     finishOpacityEdit();auto* project=current();
     try{applyLayerEdit(editing_transform::arrange(*project->document,layerSelection(),command));}
-    catch(const std::exception& error){statusBar()->showMessage(error.what());}
+    catch(const std::exception& error){statusBar()->showMessage(compositor::zh::text(error.what()));}
 }
 void MainWindow::showGeometry(const double (&values)[5]){
     for(int i=0;i<5;++i){
@@ -232,7 +233,7 @@ void MainWindow::setupTransformActions(){
     auto*controls=ui::addOptionCheck(bar,"Show Controls","transformShowControls",true);connect(controls,&QCheckBox::toggled,this,[this](bool value){transformControls_=value;refresh(false,false);});
     auto gap=[bar]{auto*space=new QWidget;space->setFixedWidth(8);bar->addWidget(space);};
     // The bar repeats the geometry fields of the Transform dock; both edit the same transform and follow it through refresh().
-    const char* geometryCaptions[]{"X","Y","W","H"};const char* geometryNames[]{"X","Y","Width","Height"};const char* geometryLabels[]{"X position","Y position","Layer width","Layer height"};
+    const char* geometryCaptions[]{"X","Y","宽","高"};const char* geometryNames[]{"X","Y","Width","Height"};const char* geometryLabels[]{"X position","Y position","Layer width","Layer height"};
     auto geometryField=[&](int i,const char* name,const char* label){auto*spin=new ui::PropertyNumber;spin->releaseFocus=[this]{if(canvas())canvas()->setFocus();};spin->setCompactDisplay(true);spin->setDecimals(geometry_[i]->decimals());spin->setRange(geometry_[i]->minimum(),geometry_[i]->maximum());spin->setObjectName(name);spin->setAccessibleName(label);ui::styleAsNumberField(spin);spin->setFixedWidth(ui::layer_panel::numberFieldWidth+6);barGeometry_[size_t(i)]=spin;bar->addWidget(spin);connect(spin,&QDoubleSpinBox::valueChanged,this,[this,i](double value){if(!refreshing_)editTransformGeometry(i,value);});return spin;};
     gap();
     for(int i=0;i<4;++i){ui::addToolbarCaption(bar,geometryCaptions[i],QString("transformCaption%1").arg(geometryCaptions[i]).toUtf8().constData());geometryField(i,QString("transformGeometry%1").arg(geometryNames[i]).toUtf8().constData(),geometryLabels[i]);}
@@ -244,7 +245,7 @@ void MainWindow::setupTransformActions(){
     geometryField(4,"transformGeometryAngle","Rotation angle");ui::addToolbarCaption(bar,"°","transformAngleUnit");
     gap();
     ui::addToolbarCaption(bar,"Sampling","transformSamplingCaption");
-    auto*sampling=ui::addDropdown(bar,"transformSampling","Transform sampling",{"Nearest","Smooth","High quality"});sampling->useGlassPopup();sampling->setCurrentIndex(2);connect(sampling,&QComboBox::currentIndexChanged,this,[this](int i){if(i>=0&&i<=2)changeTransformDraft([&](Transform& draft){draft.sampling=Transform::Sampling(i);});});
+    auto*sampling=ui::addDropdown(bar,"transformSampling","Transform sampling",{"Nearest","Smooth","High quality"});sampling->setMinimumWidth(94);sampling->useGlassPopup();sampling->setCurrentIndex(2);connect(sampling,&QComboBox::currentIndexChanged,this,[this](int i){if(i>=0&&i<=2)changeTransformDraft([&](Transform& draft){draft.sampling=Transform::Sampling(i);});});
     for(bool horizontal:{true,false}){auto*flip=bar->addAction(horizontal?"Flip H":"Flip V");flip->setObjectName(horizontal?"transformFlipH":"transformFlipV");bindCommand(flip,"Transform Options",horizontal?"Flip H":"Flip V",[this,horizontal]{changeTransformDraft([&](Transform& draft){draft=editing_transform::flippedLocal(draft,horizontal);});});ui::markPillButton(bar,flip);}
     // Windows keeps snapping, alignment and the Apply/Cancel pair of a persistent session in this bar as well.
     bar->addSeparator();
