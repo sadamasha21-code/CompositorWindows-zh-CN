@@ -87,7 +87,48 @@ int main(int argc,char**argv){QCoreApplication app(argc,argv);try{check(argc==2,
     check(loaded.width==rotated.width&&loaded.height==rotated.height&&loaded.width==17&&loaded.height==19,"Rotated canvas size lost");check(loaded.guides==rotated.guides,"Rotated guides changed");check(loaded.layers[0].transform==rotated.layers[0].transform,"Rotated transform changed");check(loaded.layers[0].effects.dropShadow.angle==rotated.layers[0].effects.dropShadow.angle,"Rotated shadow angle changed");
     check(graphics::StackRenderer().render(loaded,0,0,loaded.width,loaded.height)->rgba()==graphics::StackRenderer().render(rotated,0,0,rotated.width,rotated.height)->rgba(),"Rendered rotated project changed after reopen");
  }
- else if(test=="guides_roundtrip"){d.guides.push_back({id(9),true,12.5});d.guides.push_back({id(10),false,4});store.save(p,d,id(2));auto loaded=store.load(p);check(loaded.readVersion==8&&loaded.document.guides.size()==2,"Guide save did not round-trip");check(loaded.document.guides[0]==Guide{id(9),true,12.5}&&loaded.document.guides[1]==Guide{id(10),false,4},"Guide orientation or position changed");auto manifest=json(p/L"manifest.json");auto guides=manifest["guides"].toArray();check(manifest["version"]==8&&guides.size()==2&&guides[0].toObject()["orientation"]=="horizontal"&&guides[1].toObject()["orientation"]=="vertical","Guide manifest shape changed");}
+ else if(test=="guides_roundtrip"){
+    d.guides={{id(9),true,12.5},{id(10),false,4}};
+    store.save(p,d,id(2));
+    auto manifest=json(p/L"manifest.json");
+    const auto guides=manifest["guides"].toArray();
+    check(manifest["version"]==8&&guides.size()==2,"Guides should still write format v8");
+    for(const char* key:{"axis","orientation"}){
+        check(guides[0].toObject()[key]=="horizontal"&&guides[1].toObject()[key]=="vertical","Wrong guide direction on disk");
+        // Simulate Mac (axis) and older Windows (orientation) projects with only one key.
+        QJsonArray singleKey;
+        for(const auto& value:guides){
+            auto guide=value.toObject();
+            guide.remove(key);
+            singleKey.append(guide);
+        }
+        manifest["version"]=singleKey[0].toObject().contains("axis")?24:8;
+        manifest["guides"]=singleKey;
+        json(p/L"manifest.json",manifest);
+        auto loaded=store.load(p);
+        check(loaded.readVersion==manifest["version"].toInt()&&loaded.document.guides==d.guides,"Single-key guides changed on load");
+        loaded.document.guides[0].position=5.25;
+        store.save(p,loaded.document,loaded.activeLayer);
+        auto reopened=store.load(p);
+        check(reopened.readVersion==8&&reopened.document.guides==loaded.document.guides,"Edited guides changed on reopen");
+        const auto saved=json(p/L"manifest.json")["guides"].toArray()[0].toObject();
+        check(saved["axis"]=="horizontal"&&saved["orientation"]=="horizontal","Edited guide lost a direction key");
+    }
+    auto invalid=[&](QJsonObject guide){
+        manifest["guides"]=QJsonArray{guide,guides.at(1)};
+        json(p/L"manifest.json",manifest);
+        rejects([&]{store.load(p);});
+    };
+    auto g=guides[0].toObject();
+    g["axis"]="vertical";invalid(g); // Conflicts with orientation.
+    g["axis"]=QJsonValue::Null;invalid(g);
+    g.remove("orientation");g["axis"]="diagonal";invalid(g);
+    g.remove("axis");invalid(g);
+    g["orientation"]=true;invalid(g);
+    invalid(guides[1].toObject()); // Duplicate UUID.
+    manifest["version"]=7;
+    invalid(guides[0].toObject());
+ }
   else if(test=="shape_stroke_roundtrip"){editing::ShapeStyle style{editing::ShapeKind::Rectangle,0,0,1,0};style.strokeEnabled=true;style.strokeWidth=3;style.strokeRed=1;style.strokeBlue=.5;Document shaped;shaped.id=id(1);shaped.width=20;shaped.height=20;shaped.resolution=72;auto layer=*editing::createShapeLayer({0,0,8,6},style,"Stroke");layer.id=id(2);shaped.layers.push_back(layer);store.save(p,shaped,id(2));auto loaded=store.load(p);check(loaded.readVersion==14&&loaded.document.layers.size()==1&&editing::decodeShapeStyle(loaded.document.layers[0].shapeJson)==style,"Stroked shape did not round-trip as format v14");auto manifest=json(p/L"manifest.json");check(manifest["version"]==14,"Stroked shape did not write format v14");manifest["version"]=13;json(p/L"manifest.json",manifest);rejects([&]{store.load(p);});}
   else if(test=="shape_line_roundtrip"){
     editing::ShapeStyle style{editing::ShapeKind::Line,1,0,0,0,4,.1,.5,.9,.5};style.lineStyle=editing::ShapeLineStyle::DashDot;style.lineCap=editing::ShapeLineCap::Square;
