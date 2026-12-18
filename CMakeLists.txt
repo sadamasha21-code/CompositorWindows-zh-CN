@@ -149,6 +149,7 @@ target_compile_definitions(compositor_platform PUBLIC NOMINMAX WIN32_LEAN_AND_ME
 target_compile_options(compositor_platform PRIVATE /W4 /WX /utf-8)
 target_link_libraries(compositor_platform PUBLIC d2d1 d3d11 dxgi dxguid mscms bcrypt gdi32 user32 advapi32 Qt6::Core)
 add_library(compositor_ui src/ui/NativeCanvas.cpp src/ui/MainWindow.cpp src/ui/FileActions.cpp src/ui/BrushActions.cpp)
+target_sources(compositor_ui PRIVATE src/imaging/psd/PsdWriter.cpp src/imaging/psd/PsdTypeWriter.cpp)
 target_sources(compositor_ui PRIVATE src/ui/EditorIcons.cpp)
 target_sources(compositor_ui PRIVATE src/ui/LayerPanelWidgets.cpp)
 qt_add_resources(compositor_ui layer_panel_icons PREFIX "/" FILES
@@ -168,7 +169,7 @@ target_sources(compositor_ui PRIVATE src/ui/WorkspaceDropQueue.cpp src/ui/LayerA
 target_sources(compositor_ui PRIVATE src/ui/VirtualImageDrop.cpp)
 target_sources(compositor_ui PRIVATE src/ui/ProjectLayerCopyJob.cpp src/ui/ProjectLayerDrag.cpp src/ui/LevelsPreviewHistogram.cpp)
 target_sources(compositor_ui PRIVATE src/ui/DocumentPreview.cpp)
-target_sources(compositor_ui PRIVATE src/AppLogging.cpp)
+target_sources(compositor_ui PRIVATE src/AppLogging.cpp src/ui/ZhCn.cpp)
 target_sources(compositor_ui PRIVATE src/ui/AppearanceActions.cpp)
 target_sources(compositor_ui PRIVATE src/ui/SubjectPanel.cpp)
 target_sources(compositor_ui PRIVATE src/ui/BrushAppearanceActions.cpp src/graphics/CloneCursorPreview.cpp)
@@ -212,7 +213,21 @@ target_compile_options(compositor_ui PRIVATE /W4 /permissive- /utf-8)
 target_compile_definitions(compositor_ui PRIVATE COMPOSITOR_SOURCE_ROOT="${CMAKE_SOURCE_DIR}")
 target_link_libraries(compositor_ui PUBLIC Qt6::Concurrent)
 add_executable(Compositor WIN32 src/main.cpp)
+option(COMPOSITOR_PORTABLE "Keep application settings and logs next to Compositor.exe" OFF)
+if(COMPOSITOR_PORTABLE)
+  target_compile_definitions(Compositor PRIVATE COMPOSITOR_PORTABLE)
+  # Never search the developer's build tree for assets in distributed binaries.
+  set_source_files_properties(src/ui/AdjustmentActions.cpp src/ui/BrushActions.cpp
+    src/ui/FilterActions.cpp src/ui/RetouchActions.cpp src/ui/WandActions.cpp
+    PROPERTIES COMPILE_DEFINITIONS COMPOSITOR_PORTABLE_RUNTIME)
+  if(MSVC)
+    set_source_files_properties(src/ui/NativeChecks.cpp PROPERTIES
+      COMPILE_OPTIONS "/d1trimfile:${CMAKE_SOURCE_DIR}/")
+  endif()
+endif()
 target_sources(Compositor PRIVATE src/resources.rc)
+target_compile_options(Compositor PRIVATE $<$<COMPILE_LANGUAGE:CXX>:/utf-8>)
+qt_add_resources(Compositor zh_CN PREFIX "/" FILES locales/zh_CN.tsv)
 target_include_directories(Compositor PRIVATE ${CMAKE_BINARY_DIR}/generated)
 target_link_options(Compositor PRIVATE "/MANIFESTINPUT:${CMAKE_SOURCE_DIR}/src/app.manifest")
 target_link_libraries(Compositor PRIVATE compositor_ui Qt6::Test)

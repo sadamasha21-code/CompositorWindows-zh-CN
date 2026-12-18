@@ -1,129 +1,87 @@
-# Compositor for Windows
+<h1 align="center">Compositor for Windows · 简体中文版</h1>
 
-A picture is a stack of decisions. Where the subject sits. What stays sharp. What disappears into the background.
+<p align="center">在中文界面里修图、排版、绘制蒙版，直接另存为分层 PSD，交给 Photoshop 继续编辑。</p>
 
-Compositor is the image editor [Robbie Tilton](https://robbietilton.com/compositor) built for the Mac. This is the Windows 11 version of that editor: layers, masks, selections, paint, adjustments, filters, and background removal that runs on your machine.
+<p align="center">
+  <strong><a href="https://github.com/sadamasha21-code/CompositorWindows-zh-CN/releases/download/v1.6.6-zh-CN.1/Compositor-1.6.6-Windows-x64-zh-CN-PSD-Portable.zip">下载 Windows x64 中文便携版</a></strong> ·
+  <a href="https://github.com/sadamasha21-code/CompositorWindows-zh-CN/releases/tag/v1.6.6-zh-CN.1">发行说明与校验文件</a> ·
+  <a href="https://github.com/sadamasha21-code/CompositorWindows-zh-CN/raw/main/demo/Tidal-Studies.psd">下载示例 PSD</a> ·
+  <a href="https://github.com/sadamasha21-code/CompositorWindows-zh-CN/raw/main/demo/Tidal-Studies.comp.zip">下载示例工程</a>
+</p>
 
-<img width="1024" alt="The Compositor editor on Windows, with the canvas, layers, and tool rail" src="docs/images/editor.png" />
+![Compositor 简体中文工作区，画布中打开《潮汐》海报，右侧为中文图层面板](docs/demo-workspace.png)
 
-We wanted the same compositing workflow on Windows, with the window, the file dialogs, and the shortcuts you already use. The canvas, the layer stack, and the project you save should still feel like Compositor.
+<p align="center"><em>《潮汐》工程截图 · 点击截图可放大查看中文菜单、工具和图层面板</em></p>
 
-Windows title bars and system buttons are the default. If you prefer the colored controls on the left, turn on **View → Appearance → Mac-style title bar**. That choice is saved. It changes the window frame, and the rest of the editor stays as it is.
+## 从一张海报开始
 
-## Open it and make something
+1. **解压并启动。** 下载页面顶部的便携版 ZIP（约 322 MiB），完整解压到可写目录，双击 `Compositor.exe`。适用于 Windows 11 x64，无需安装 Python 或单独配置运行库。
+2. **打开示例。** 按 `Ctrl+O`，选择便携包中 `示例\潮汐.comp` 文件夹。想用自己的素材，可以直接把图片拖进窗口，或按 `Ctrl+N` 新建画布。
+3. **试改标题。** 展开「排版 · 双击文字可编辑」，选择「主标题」，用文字工具 `T` 把「潮汐」改成「听海」。按 `Ctrl+Shift+S` 将工程另存为副本。
+4. **交给 Photoshop。** 选择「文件 → 另存为分层 PSD…」或按 `Ctrl+Alt+S`，取一个新文件名。也可以先打开包内的 `示例\潮汐.psd` 查看图层结构。
 
-**[Download the latest release](https://github.com/Cengokill/CompositorWindows/releases)** · **[User guide](docs/user-guide.md)** · **[Try the demo](demo/README.md)** · **[Report an issue](https://github.com/Cengokill/CompositorWindows/issues)**
+> [!TIP]
+> 找不到命令时按 `Ctrl+Shift+P`，输入「色阶」「新建图层」「导出图像」或「PSD」即可查找。
 
-Install the setup EXE or the x64 MSI, or extract the portable ZIP and run `Compositor.exe`. Then choose **File → New Canvas** or **File → Import Image**, or drop an image on the window. The [demo](demo/README.md) walks through a complete edit, from import to export.
+## 中文界面与功能
 
-<img width="1024" alt="The welcome screen with the New canvas panel: preset, print units, resolution and background" src="docs/images/new-canvas.png" />
+菜单、工具提示、编辑面板和应用内提示使用简体中文。原有工程中的文字、图层名和文件名保持原样。字体名称、RGB 等通用缩写沿用原文，系统对话框和部分第三方报错可能跟随系统语言。
 
-## Features
+<table>
+  <tr><th width="32%">文件与分层保存</th><th width="25%">滤镜菜单</th><th width="43%">色阶与取样</th></tr>
+  <tr>
+    <td valign="top"><img alt="文件菜单下方显示另存为分层 PSD 和快捷键 Ctrl+Alt+S" src="docs/menu-file.png"><br><br>保存工程、输出图片或另存为分层 PSD，三种操作各有独立快捷键。</td>
+    <td valign="top"><img alt="中文滤镜菜单，含高斯模糊、镜头校正、锐化与移除背景" src="docs/menu-filters.png"></td>
+    <td valign="top"><img alt="中文色阶面板，显示直方图、黑场、伽马值、白场和预览开关" src="docs/panel-Levels.png"><br><br>切换 RGB 通道，取样黑、灰、白点，勾选「预览」比较调整前后的效果。</td>
+  </tr>
+</table>
 
-The [user guide](docs/user-guide.md) describes each workflow and its limits.
+用 `B` 切换到画笔绘制蒙版，用 `V` 移动图层，按住空格键拖动画布。还可以从「滤镜」菜单尝试高斯模糊、镜头校正或移除背景。[查看中文启动界面](docs/windows-zh-CN.png) · [便携版使用说明](docs/Portable-zh-CN.txt)
 
-### Layers
+## 拆解《潮汐》的图层
 
-- Layers and folders, with opacity and blend modes. A folder's opacity dims everything inside it.
-- Layer masks, clipping stacks, and adjustment layers that stay editable, including Vignette, Tonal Contrast, Lens Effects, Sharpen, Reduce Noise, Progressive Blur, Bloom / Glow and RGB Split.
-- Layer effects: Drop Shadow, Inner Shadow, Outer Glow, Inner Glow, Stroke and Color Overlay.
-- Duplicate, rename, reorder and nest layers by drag and drop, with a drop indicator that shows where the layer lands. Search the list or show only the selected layers.
-- Merge, group, ungroup and duplicate layers, with Align and Distribute.
+[分层 PSD](https://github.com/sadamasha21-code/CompositorWindows-zh-CN/raw/main/demo/Tidal-Studies.psd) · [原生 .comp 工程压缩包](https://github.com/sadamasha21-code/CompositorWindows-zh-CN/raw/main/demo/Tidal-Studies.comp.zip) · [查看 PNG 大图](demo/Tidal-Studies.png)
 
-### Transform
+这张 1440 × 960 的海报包含 20 个图层条目，其中有 3 个组和 5 个文字图层。打开副本，试试下面几处改动。
 
-- Move, scale, rotate and flip layers without losing source pixels, with exact values for position, size, scale and angle.
-- Free distortion, with an Apply and Cancel step.
-- Snapping to the canvas, layer edges and centers, guides and a layout grid. Rulers and draggable guides.
-- Pixel distances (**View → Distances**) to nearby layers and the canvas edges while moving a layer, and to the layer under the pointer with Ctrl held.
-- Live sizes beside the pointer while dragging out a Marquee, a shape or a line, or resizing a layer with the Move tool.
-- Rotate the whole canvas by 90°, change the canvas or image size, and crop with ratios and a custom ratio.
+<table>
+<tr>
+<td width="52%" valign="top"><img alt="潮汐 Tidal Studies 海报成品" src="demo/Tidal-Studies.png"></td>
+<td valign="top">
+<strong>天光 · 蒙版与剪贴</strong><br>
+检查「日轮 · 圆形蒙版」的蒙版缩略图，再开关上方的「薄雾 · 剪贴」，观察日轮内的变化。<br><br>
+<strong>海面 · 前后层次</strong><br>
+依次隐藏「浪纹」和「潮线 05」，看看海浪怎样叠成远近不同的色块。<br><br>
+<strong>纸张颗粒 · 柔光</strong><br>
+调低不透明度，比较纸面纹理的强弱。标题仍可单独修改。
+</td>
+</tr>
+</table>
 
-### Selections
+## 该保存哪种文件
 
-- Rectangle and Ellipse Marquee, Freehand and Polygonal Lasso, Magic Wand and Object selection.
-- Add to or subtract from a selection. Expand, Contract and Feather it.
-- Move a selection outline, or move and duplicate the pixels inside it.
+| 用途 | 快捷键 | 保存结果 |
+| --- | --- | --- |
+| 下次回到 Compositor 继续工作 | `Ctrl+S` | 保存原生 `.comp` 工程。移动时请保留整个文件夹。 |
+| 在 Photoshop 中接着编辑 | `Ctrl+Alt+S` | 写出分层 `.psd` 副本，当前工程和未保存标记不变。 |
+| 分享成品或发布图片 | `Ctrl+Shift+E` | 导出 PNG、JPEG 等图片。 |
 
-### Painting and retouching
+**PSD 能保留什么？** 图层顺序、名称、分组、显隐、不透明度、24 种混合模式、独立灰度蒙版和常见剪贴关系。常规文字尽量写成可编辑文字图层，保留中英文内容、字体、字号和分段颜色。反相、曝光度和色阶尽量写为调整图层。
 
-- Brush and Eraser with size, hardness and opacity, and pen pressure for a graphics tablet.
-- Clone Stamp, Spot Healing, Liquify, Blur and Smudge.
-- Gradient, Shape and Line tools that stay editable.
-- Type tool with live, editable text, paragraph boxes, and mixed fonts and colors.
-- Eyedropper, foreground and background colors, and the Windows color dialog.
+**哪些地方需要复查？** 字体不会嵌入，缺少原字体或更换排版引擎可能改变换行和字距。复杂效果、矢量形状及部分调整会转为像素，跨组或非相邻剪贴会写入像素透明度。动画只保存当前帧。建议始终保留 `.comp` 原稿。
 
-### Adjustments and filters
+当前输出为 8 位 sRGB 标准 PSD，最长边 30,000 像素，最多一亿像素，文件小于 2 GB。暂不输出 PSB、16 位或 CMYK。已用 psd-tools 和 ag-psd 独立解析示例，尚未在桌面版 Photoshop 中逐项验证。
 
-- Levels, Curves, Hue/Saturation, Exposure, Gradient Map, Grain, Black & White, Color Balance and Invert, as destructive edits or as adjustment layers.
-- Camera Raw filter, Gaussian and Motion Blur, Progressive Blur, Sharpen, Reduce Noise, noise, Vignette, Bloom, Tonal Contrast, Lens Effects, Rim Light, Volumetric Light (with Extract Depth), Lens Correction, Dither and Scanlines.
-- Remove Background, which runs offline on your machine.
-- Live previews with Apply and Cancel. **Filters → Last Filter** (**Ctrl+Alt+F**) repeats the last filter with the same settings.
+## 便携运行与开发
 
-### Canvas and files
+- 首次运行会在程序旁创建 `Data`，用于保存本地设置、最近工程记录和日志。分享软件时请使用原始 ZIP。此版本未签名，Windows 可能提示发布者未知。
+- 自动检查更新默认关闭。应用内的手动检查指向上游 Windows 项目。获取后续中文版请看[本仓库的 Releases](https://github.com/sadamasha21-code/CompositorWindows-zh-CN/releases)。
+- [从源码构建和测试](BUILD-PORTABLE.md) · [简体中文翻译表](locales/zh_CN.tsv) · [PSD 读写实现](src/imaging/psd) · [英文操作手册](docs/user-guide.md) · [上游已知问题](KNOWN-ISSUES.md)
 
-- Several projects at once, each in its own tab.
-- A project is a `.comp` folder. Copy or back up the whole folder. **File → Open Project** can open several folders at a time.
-- Import PNG, JPEG, TIFF, HEIC, PDF (one layer per page), animated GIF, camera RAW with a development step, SVG, EXR and Radiance HDR, and Photoshop PSD and PSB.
-- Export PNG, JPEG, TIFF, PDF, animated GIF and OpenEXR, with a live preview of the size. Channel Pack writes layers into the red, green, blue and alpha channels of a PNG.
-- Focus Stack combines photos taken at different focus distances.
-- CMYK profiles, with Proof Colors and CMYK export.
-- Canvas-only full screen (**F11**), a navigator minimap when the view is zoomed, and a pixel grid at high zoom.
-- Keyboard shortcuts that you can remap in **Help → Keyboard Shortcuts**.
+## 项目来源与许可
 
-This build has [known limitations](KNOWN-ISSUES.md). A large soft brush can pause. Hair, fur, and transparent subjects can need a pass with the mask tools. Exchanging a project with the Mac app, and matching the Mac app pixel for pixel, are still unverified. Keep a copy of the complete `.comp` folder when you try that.
+本仓库 Fork 自 [Cengokill/CompositorWindows](https://github.com/Cengokill/CompositorWindows)，以 [Windows v1.6.6](https://github.com/Cengokill/CompositorWindows/releases/tag/v1.6.6) 为基础，加入简体中文界面、便携配置和分层 PSD 保存。原作是 Robbie Tilton 的 [Compositor for macOS](https://github.com/robbietilton/Compositor)。本版本由社区独立维护，尚未覆盖 macOS 版的所有功能。
 
-## Requirements
-
-- Windows 11 x64.
-- No account, no administrator rights, and no model download on first launch. The runtime libraries and the foreground-removal model are in the package.
-- The builds are unsigned, so Windows can show an unknown-publisher warning. Compositor checks GitHub for a newer stable release at startup and periodically while open, and links to its page for manual installation. You can turn the check off in **Help → Check for Updates…**.
-- To build from source: PowerShell 7, Visual Studio 2022 C++ tools, Windows SDK 10.0.26100.0, and Python 3.12 for the first model conversion.
-
-## Building
-
-Dependency inputs are pinned. For the locked codec binaries, keep an extracted copy of the matching portable download.
-
-```powershell
-. ./scripts/bootstrap.ps1 -Python C:\Python312\python.exe -RuntimeDirectory C:\Extracted\CompositorWindows
-cmake --preset windows-x64-release
-cmake --build --preset windows-x64-release --target Compositor --parallel 4
-```
-
-The [build instructions](docs/source-package.md) cover runtime assets and tests. The [documentation index](docs/README.md) groups the tutorial, the how-to guides, the reference, and the explanation. The same pages are for people and for coding agents. The code is the authority for how a behavior is implemented. The docs explain how to use it, and the decisions that need context.
-
-## Releasing
-
-Each release adds a `# Compositor Windows X.Y.Z` entry to [`docs/release-notes.md`](docs/release-notes.md), matching the version in `CMakeLists.txt`. The in-app **What's New** window shows that entry.
-
-`scripts/package.ps1` then builds the Release executable and writes a new `dist/CompositorWindows-<version>-<timestamp>` folder. It holds the setup EXE, the MSI, the portable ZIP, the source ZIP, the demo ZIP, the SHA256 sums, and a manifest that records the Git revision. `tests/packaging/run_checks.ps1` checks the package. The packages are unsigned and published by hand on the GitHub releases page. [Packaging](docs/packaging.md) has the full procedure and its requirements.
-
-## Robbie made Compositor
-
-The editing ideas, the design, and the original application came from Robbie. This port exists because he made Compositor and released the source. His work is the foundation, and it is still the reference we follow.
-
-**[Original source](https://github.com/robbietilton/Compositor)** · **[Compositor for Mac](https://robbietilton.com/compositor)** · **[Robbie on X](https://x.com/robbietilton)**
-
-The Windows effort was started and directed by **[IAmTheBlurr](https://github.com/IAmTheBlurr)**, and most of the implementation was done with agentic AI using Codex. We maintain it independently. Robbie has not endorsed this port. The original copyright and MIT notices stay in the tree.
-
-## Staying with the original
-
-We want this editor to stay in step with Robbie's Compositor: the core tools, the editing behavior, the design, and the project format. A Windows improvement is welcome when it fits that foundation.
-
-The dependency pin is Mac Compositor **1.0.4**, at [`a19db90`](https://github.com/robbietilton/Compositor/tree/a19db9011282399785dc18efcfded904627bdcc2). The port follows the observable behavior from that baseline through 1.4.5 where it applies on Windows, including later blend modes, folder opacity, guides, finishing adjustments and filters, CPU layer effects, DirectWrite text, line shapes, and PSD, SVG, and RAW import. The pin stays at `a19db90` until a project written by the Mac 1.4.5 tree has been read here. Windows version numbers are independent of the Mac app's.
-
-## Have at it
-
-Fork it. Fix the thing that annoyed you. Make something beautiful. Try the weird idea.
-
-Small fixes and large experiments both belong here. Open an issue, send a PR, or take a fork somewhere we did not expect. Tell us what changed and how you checked it. **PRs are welcome. Merging depends on fit.** The changes we are happiest to take are the ones that keep the core and make the Windows editor better. A useful discovery may also belong in the original project.
-
-The short version of working on the code is in [contributing](CONTRIBUTING.md).
-
-## License
-
-Application source is [MIT licensed](LICENSE), retaining **Copyright (c) 2026 Wonder Assembly LLC**. Qt, the image codecs, ONNX Runtime, the model weights, and the Inter font have their own licenses and notices in `dependencies/` and `assets/`. Downloads include the applicable notices and the corresponding sources. Demo artwork and photography have [separate credits](demo/README.md#image-permissions).
+应用源码采用 [MIT 许可](LICENSE)，保留 Copyright (c) 2026 Wonder Assembly LLC。Qt、图像编解码库、ONNX Runtime、模型和字体适用各自许可，见 [dependencies](dependencies)、[assets](assets) 和便携包内的 `licenses`。[上游示例素材署名](demo/README.md#image-permissions)
 
 This software is based in part on the work of the Independent JPEG Group.
-
-If a brush, a mask, or a project file does something you did not expect, [tell us](https://github.com/Cengokill/CompositorWindows/issues), with the version and the steps.
