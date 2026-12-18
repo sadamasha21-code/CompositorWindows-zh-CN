@@ -2,15 +2,17 @@
 
 ## New features
 
-- For a document opened from an image and not yet saved as a project, **Export Image** now starts with that image's name, folder and format (PNG, JPEG, TIFF, OpenEXR or GIF), and **Save Project** offers a `.comp` project of the same name beside it, such as **photo 2.comp** when **photo.comp** is already there. Once the project is saved, **Export Image** uses the project name. Exporting under the suggested name in the same format replaces the original file, after Windows asks you to confirm.
+- 便携定制版现提供简体中文界面。设置和日志保存在程序旁的 Data 文件夹中，自动检查更新默认关闭。
+- 从图片创建工程后，首次导出会优先使用原文件名、目录和可用格式。保存工程会在原图旁建议一个同名的 .comp 文件夹。确认覆盖同名图片时，请注意原图会被替换。
 
 ## Improvements
 
-- **Export Image** now opens on the format you last exported, also after restarting, when the document offers that format. A format already exported from the document comes first, then, until the project is saved, the format of the image it was opened from. **Channel Pack** is preselected only for the document that used it.
+- 导出窗口会记住上次使用的格式，已有导出记录的工程优先沿用该工程的设置。
 
 ## Fixes
 
-- Importing or dropping a Photoshop file together with images or PDFs when the welcome tab is the only one no longer loses those images and PDFs: they open in a tab of their own, beside the Photoshop file.
+- 欢迎页同时导入 Photoshop 文件和其他图片或 PDF 时，其他文件现在会在单独的标签页打开。
+- 兼容 Mac 和旧版 Windows 工程的参考线方向字段。
 
 # Compositor Windows 1.6.5
 
