@@ -1,0 +1,3152 @@
+%1 (HRESULT 0x%2)	%1（HRESULT 0x%2）
+%1 (Windows error %2)	%1（Windows 错误 %2）
+%1 could not be imported: a shape without fill is kept as pixels.	无法导入 %1，无填充的形状将保留为像素。
+%1 could not be imported: dashed strokes are kept as pixels.	无法导入 %1，虚线描边将保留为像素。
+%1 could not be imported: gradient fills are kept as pixels.	无法导入 %1，渐变填充将保留为像素。
+%1 could not be imported: only rectangle and ellipse shapes become editable.	无法导入 %1，只有矩形和椭圆可转换为可编辑的形状。
+%1 could not be imported: only solid colour fills become editable shapes.	无法导入 %1，只有纯色填充才能转换为可编辑的形状。
+%1 could not be imported: only solid colour strokes become editable.	无法导入 %1，仅纯色描边可继续编辑。
+%1 could not be imported: semi-transparent strokes are kept as pixels.	无法导入 %1，半透明描边将保留为像素。
+%1 could not be imported: the corner radii could not be read.	无法导入 %1，无法读取圆角半径。
+%1 could not be imported: the fill colour could not be read.	无法导入 %1，无法读取填充颜色。
+%1 could not be imported: the path does not match the ellipse bounds.	无法导入 %1，路径与椭圆边界不符。
+%1 could not be imported: the path does not match the rectangle bounds.	无法导入 %1，路径与矩形边界不符。
+%1 could not be imported: the path does not match the rounded rectangle.	无法导入 %1，路径与圆角矩形不符。
+%1 could not be imported: the path is not an axis-aligned rectangle.	无法导入 %1，路径不是与坐标轴平行的矩形。
+%1 could not be imported: the shape bounds could not be read.	无法导入 %1，无法读取形状边界。
+%1 could not be imported: the shape is empty.	无法导入 %1，形状为空。
+%1 could not be imported: the shape is too large to edit.	无法导入 %1，形状过大，无法编辑。
+%1 could not be imported: the stroke colour could not be read.	无法导入 %1，无法读取描边颜色。
+%1 could not be imported: the stroke width could not be read or is too wide.	无法导入 %1，无法读取描边宽度或描边过宽。
+%1 could not be imported: the vector path is compound, open, or truncated.	无法导入 %1，矢量路径为复合路径、未闭合或不完整。
+%1 could not be imported: unequal corner radii are kept as pixels.	无法导入 %1，半径不一致的圆角将保留为像素。
+%1 failed (0x%2)	%1失败（0x%2）
+%1 failed (HRESULT 0x%2)	%1 失败（HRESULT 0x%2）
+%1 failed (Win32 %2)	%1失败（Win32 错误 %2）
+%1 failed (Windows error %2)	%1失败（Windows 错误 %2）
+%1 guide %2	%1参考线 %2
+%1 has more than one key combination; use a single combination.	%1 包含多组按键，请只使用一组组合键。
+%1 has no embedded profile.	%1 未嵌入配置文件。
+%1 has no visible pixels within the supported limits and was skipped.	%1 在支持的范围内没有可见像素，已跳过。
+%1 import warning(s) in %2.	导入 %2 时出现 %1 条警告。
+%1 is assigned to %2.	%1 已分配给%2。
+%1 is assigned to more than one command:	%1 已分配给多个命令：
+%1 is outside the document canvas and was skipped.	%1 位于文档画布之外，已跳过。
+%1 is reserved for canvas editing.	%1 已保留用于画布编辑。
+%1 of %2 PNG file(s) written.	已写入 %1 个 PNG 文件，共 %2 个。
+%1 of %2 done	已完成 %1 / %2
+%1 of the files already exist in this folder:\n\n%2\n\nReplace them?	此文件夹中已有 %1 个同名文件：\n\n%2\n\n是否替换？
+%1 stays as pixels: a shape without fill is kept as pixels.	%1 将保留为像素，无填充的形状将保留为像素。
+%1 stays as pixels: dashed strokes are kept as pixels.	%1 将保留为像素，虚线描边将保留为像素。
+%1 stays as pixels: gradient fills are kept as pixels.	%1 将保留为像素，渐变填充将保留为像素。
+%1 stays as pixels: only rectangle and ellipse shapes become editable.	%1 将保留为像素，只有矩形和椭圆可转换为可编辑的形状。
+%1 stays as pixels: only solid colour fills become editable shapes.	%1 将保留为像素，只有纯色填充才能转换为可编辑的形状。
+%1 stays as pixels: only solid colour strokes become editable.	%1 将保留为像素，仅纯色描边可继续编辑。
+%1 stays as pixels: semi-transparent strokes are kept as pixels.	%1 将保留为像素，半透明描边将保留为像素。
+%1 stays as pixels: the corner radii could not be read.	%1 将保留为像素，无法读取圆角半径。
+%1 stays as pixels: the fill colour could not be read.	%1 将保留为像素，无法读取填充颜色。
+%1 stays as pixels: the path does not match the ellipse bounds.	%1 将保留为像素，路径与椭圆边界不符。
+%1 stays as pixels: the path does not match the rectangle bounds.	%1 将保留为像素，路径与矩形边界不符。
+%1 stays as pixels: the path does not match the rounded rectangle.	%1 将保留为像素，路径与圆角矩形不符。
+%1 stays as pixels: the path is not an axis-aligned rectangle.	%1 将保留为像素，路径不是与坐标轴平行的矩形。
+%1 stays as pixels: the shape bounds could not be read.	%1 将保留为像素，无法读取形状边界。
+%1 stays as pixels: the shape is empty.	%1 将保留为像素，形状为空。
+%1 stays as pixels: the shape is too large to edit.	%1 将保留为像素，形状过大，无法编辑。
+%1 stays as pixels: the stroke colour could not be read.	%1 将保留为像素，无法读取描边颜色。
+%1 stays as pixels: the stroke width could not be read or is too wide.	%1 将保留为像素，无法读取描边宽度或描边过宽。
+%1 stays as pixels: the vector path is compound, open, or truncated.	%1 将保留为像素，矢量路径为复合路径、未闭合或不完整。
+%1 stays as pixels: unequal corner radii are kept as pixels.	%1 将保留为像素，半径不一致的圆角将保留为像素。
+%1 × %2 in at %3 DPI (%4 × %5 px)	%1 × %2 英寸，%3 DPI（%4 × %5 像素）
+%1 × %2 px · sRGB	%1 × %2 像素 · sRGB
+%1: %2; every image must be %3x%4 like the first image	%1：%2，所有图像必须与第一张图像的尺寸（%3 × %4）相同
+%1: CMYK text/vector content remains rasterized.	%1：CMYK 文字和矢量内容将保留为栅格图像。
+%1: Editable Photoshop text becomes pixels and can't be retyped.	%1：Photoshop 可编辑文字将转为像素，无法再编辑文字内容。
+%1: Full justification was imported as left alignment.	%1：两端对齐的文字已按左对齐导入。
+%1: Text could not be made editable.	%1：无法将文字转换为可编辑文字。
+%1: The font "%2" isn't installed, so the text was drawn with Segoe UI.	%1：未安装字体“%2”，已改用 Segoe UI 显示文字。
+%1: Vertical Photoshop text was rasterized and can't be retyped.	%1：Photoshop 竖排文字已栅格化，无法再编辑文字内容。
+%1: a channel could not be decoded (%2).	%1：有通道无法解码（%2）。
+%1: folder blend mode becomes Normal.	%1：组的混合模式将改为“正常”。
+%1: size %2x%3 differs from the first image (%4x%5)	%1 的尺寸为 %2 × %3，与第一张图像的尺寸（%4 × %5）不同
+%1: the artboard background becomes transparent.	%1：画板背景将变为透明。
+%1; using sRGB presentation	%1，将使用 sRGB 显示
+%1\n%2 ms	%1\n%2 毫秒
+&Adjustments	调整
+&Canvas	画布
+&Clipboard	剪贴板
+&Edit	编辑(&E)
+&File	文件(&F)
+&Filters	滤镜(&T)
+&Help	帮助(&H)
+&Image	图像(&I)
+&Layer	图层(&L)
+&Select	选择(&S)
+&Transform	变换
+&View	视图(&V)
+(custom portable build)	（定制便携版）
+, Compositor Windows receives regular updates that follow Compositor's update history, with approximately one release per week. Full Mac equivalence and project exchange are unverified.	。Compositor Windows 跟随原版定期更新，通常每周发布一次。与 Mac 版的完整功能对等性及工程互通性尚未验证。
+. Rollback error:	。回滚错误：
+0 of %1 done	已完成 0 / %1
+16-bit channels were preserved.	已保留 16 位通道。
+16-bit channels were preserved.\n	已保留 16 位通道。\n
+16-bit interlaced PNG exceeds the 512 MiB encoder image budget for this canvas.	将此画布导出为 16 位交错式 PNG 会超出编码器的 512 MiB 图像容量上限。
+16-bit project images require format v13	16 位工程图像需要版本 13 或更高版本的工程格式
+3 by 3 Average	3 × 3 平均
+4 × 6 in · landscape	4 × 6 英寸 · 横向
+4 × 6 in · portrait	4 × 6 英寸 · 纵向
+4K UHD · 3840 × 2160	4K 超高清 · 3840 × 2160
+5 by 5 Average	5 × 5 平均
+5 × 7 in · landscape	5 × 7 英寸 · 横向
+5 × 7 in · portrait	5 × 7 英寸 · 纵向
+8 × 10 in · landscape	8 × 10 英寸 · 横向
+8 × 10 in · portrait	8 × 10 英寸 · 纵向
+: size	：尺寸
+; every image must be	，所有图像的尺寸必须为
+; using sRGB presentation	，改用 sRGB 显示
+< 0.01 Mb	小于 0.01 MB
+<br>Copyright Wonder Assembly LLC. MIT source.	<br>版权所有 © Wonder Assembly LLC。源码采用 MIT 许可证。
+A file import is already running	正在导入文件，请稍候
+A file picker is already open	已有文件选择窗口打开
+A focus stack is already running	正在进行焦点堆栈
+A little stronger than Version 1. The sliders below still fall well short of the current look.	比版本 1 略强。下方滑块的调整效果仍明显弱于当前版本。
+A project picker owner is required	工程选择窗口需要指定父窗口
+A save is already in progress	正在保存，请稍候
+A3 · 297 × 420 mm	A3 · 297 × 420 毫米
+A4 · 210 × 297 mm	A4 · 210 × 297 毫米
+Abort	中止
+About Compositor	关于 Compositor
+Activate update pointer	激活更新指针
+Active layer does not exist	活动图层不存在
+Actual Pixels	实际像素
+Add	添加
+Add Black Mask (Hide Selection)	添加黑色蒙版（隐藏选区）
+Add Black Mask (Reveal Selection)	添加黑色蒙版（显示选区）
+Add Guide	添加参考线
+Add Hide-All Mask	添加隐藏全部的蒙版
+Add Layer Mask	添加图层蒙版
+Add Mask	添加蒙版
+Add Mask from Selection	从选区添加蒙版
+Add Noise	添加杂色
+Add Noise…	添加杂色…
+Add Reveal-All Mask	添加显示全部的蒙版
+Add White Mask (Hide Selection)	添加白色蒙版（隐藏选区）
+Add White Mask (Reveal Selection)	添加白色蒙版（显示选区）
+Add a key to the modifiers.	请在修饰键之外再加上一个按键。
+Add color	添加颜色
+Add layer effect	添加图层效果
+Add layer mask	添加图层蒙版
+Add the focus-stacked result as a new layer in this document, or open it as a new document?	将焦点堆栈结果作为新图层添加到当前文档，还是在新文档中打开？
+Add to Custom Colors	添加到自定义颜色
+Adjustment	调整
+Adjustment JSON exceeds budget	调整设置的 JSON 数据超出容量上限
+Adjustment callback required for layer	该图层需要调整回调
+Adjustment callback returned invalid premultiplication	调整回调返回的预乘像素无效
+Adjustment callback returned invalid raster extent	调整回调返回的栅格尺寸无效
+Adjustment callback returned missing tile	调整回调返回的图块缺失
+Adjustment cancelled	已取消调整
+Adjustment export padding exceeds render budget	导出调整效果所需的边距超出渲染上限
+Adjustment has raster pixels	调整图层包含栅格像素
+Adjustment layer no longer exists	调整图层已不存在
+Adjustment layers render whole scaled tiles	调整图层需要渲染整个缩放后的图块
+Adjustment padding exceeds render budget	调整所需的边距超出渲染上限
+Adjustment preview; click to sample, drag for targeted hue adjustment	调整预览。单击取样，拖动调整目标色相。
+Adjustments	调整
+Advanced	高级
+Affine pixel transform not active	像素仿射变换尚未激活
+Align	对齐
+Align %1	对齐方式：%1
+Align Bottom Edges	底对齐
+Align Horizontal Centers	水平居中对齐
+Align Left Edges	左对齐
+Align Right Edges	右对齐
+Align Top Edges	顶对齐
+Align Vertical Centers	垂直居中对齐
+Align and distribute layers	对齐和分布图层
+Align center	居中对齐
+Align left	左对齐
+Align right	右对齐
+Aligned	对齐
+All	全选
+All Layers	所有图层
+All files	所有文件
+All-layer clone requires a frozen composite sample	仿制所有图层需要固定的合成取样
+Alpha	Alpha 通道
+Alpha channel:	Alpha 通道：
+Alpha source and destination overlap	Alpha 源区域和目标区域重叠
+Alt-click to set the source	按住 Alt 单击以设置取样点
+Alt-click to set the source · Drag to clone · Space to pan	按住 Alt 并单击设置仿制源 · 拖动仿制 · 空格键平移
+Alt-click where Clone Stamp should copy from first.	请先按住 Alt 单击，设置仿制图章的取样点。
+Alternate	备用
+Alternate shortcut	备用快捷键
+Amount	数量
+An independent Windows port of Compositor by Robbie Tilton.	这是 Robbie Tilton 开发的 Compositor 的独立 Windows 移植版。
+Anamorphic Flare	变形镜头光晕
+Anchor	定位
+Angle	角度
+Animated GIF layers are not supported by this version of CompositorWindows	当前版本的 Compositor Windows 不支持此类 GIF 动画图层
+Animated brush growth exceeds project pixel budget	动画图层上的画笔扩展超出工程像素上限
+Animated preview	动画预览
+Animated project PNG is unsupported	工程不支持动态 PNG
+Animation frame decode failed	动画帧解码失败
+Animation frame is absent or oversized	动画帧不存在或过大
+Animation frames must be 8-bit PNG	动画帧必须为 8 位 PNG 图像
+Another open project is already saving to this location	另一个已打开的工程正在保存到此位置
+Anti-alias	消除锯齿
+Appearance	外观
+Appearance requires format v3	外观属性需要版本 3 或更高版本的工程格式
+Application argument contains a NUL	应用程序参数包含空字符
+Application command line exceeds Windows limit	应用程序命令行超出 Windows 长度限制
+Apply	应用
+Apply Crop	应用裁剪
+Apply Gradient	应用渐变
+Apply Text Color	应用文字颜色
+Apply Transform	应用变换
+Apply outside this range instead	改为应用于此范围之外
+Applying adjustment…	正在应用调整…
+Applying filter…	正在应用滤镜…
+Applying mask…	正在应用蒙版…
+Applying the last filter	正在应用上次使用的滤镜
+Aquas	浅绿色
+Aquas Luminance	浅绿色明亮度
+Aquas Saturation	浅绿色饱和度
+Art & Illustration	艺术与插画
+Aspect	长宽比
+At startup and periodically while open, Compositor asks GitHub for the latest stable release. Installation stays manual.	Compositor 会在启动时及运行期间定期向 GitHub 查询最新稳定版。更新需手动安装。
+Atomic export replacement failed	无法以原子方式替换导出文件
+Attach project picker validation	设置工程选择验证
+Auto	自动
+Auto Select	自动选择
+Back	后退
+Background	背景
+Background Color	背景色
+Background color	背景色
+Background layer	背景图层
+Background removal could not be completed. Try a smaller image or reopen the app.	无法完成背景移除。请缩小图像或重新打开程序后再试。
+Background removal could not load its runtime. Repair or reinstall Compositor.	移除背景所需的运行库加载失败。请修复或重新安装 Compositor。
+Background removal is closed	移除背景面板已关闭
+Background removal preview	移除背景预览
+Background removal progress	移除背景的进度
+Background removal: %s	移除背景：%s
+Bake Appearance	固化外观
+Balance	平衡
+Basic	基础
+Basic colors	基本颜色
+Black	黑色
+Black & White	黑白
+Black & White…	黑白…
+Black && White	黑白
+Black and White	黑白
+Black and White…	黑白…
+Black · Hide	黑色 · 隐藏
+Blacks	黑色色阶
+Blend	混合
+Blend %1 became Normal.	混合模式“%1”已改为“正常”。
+Blending	混合
+Bloom	泛光
+Bloom / Glow	泛光/辉光
+Bloom / Glow…	泛光/辉光…
+Bloom…	泛光…
+Blue	蓝色
+Blue Hue	蓝原色色相
+Blue Saturation	蓝原色饱和度
+Blue:	蓝色：
+Blues	蓝色
+Blues Luminance	蓝色明亮度
+Blues Saturation	蓝色饱和度
+Blur	模糊
+Blur Mask	模糊蒙版
+Blur and noise adjustments require format v9	模糊和杂色调整需要版本 9 或更高版本的工程格式
+Blur and warp require image pixels	模糊和变形需要图像像素
+Bokeh	焦外光斑
+Bold	粗体
+Bold Italic	粗斜体
+Both ways	双向
+Bottom	底部
+Bottom Edges	底部对齐
+Bottom left	左下
+Bottom right	右下
+Brightness	亮度
+Brush	画笔
+Brush CPU worker limit must be0..16	画笔的 CPU 工作线程上限必须在 0 至 16 之间
+Brush Options	画笔选项
+Brush Tool	画笔工具
+Brush batch exceeds bounded tile count	批量处理的画笔图块数量超出上限
+Brush color	画笔颜色
+Brush cursor black	画笔光标黑线
+Brush cursor white	画笔光标白线
+Brush diameter	画笔直径
+Brush hardness	画笔硬度
+Brush hardness slider	画笔硬度滑块
+Brush mode	画笔模式
+Brush opacity	画笔不透明度
+Brush opacity slider	画笔不透明度滑块
+Brush selection must use document coordinates	画笔选区必须使用文档坐标
+Brush selection must use the document grid	画笔选区必须使用文档网格
+Brush session already started or finished	画笔操作已开始或已结束
+Brush session is not active	画笔操作尚未激活
+Brush stroke has no document	画笔描边没有对应的文档
+Brush tiles must be 1..256 pixels	画笔图块大小必须在 1 至 256 像素之间
+Bundled HEVC decoder is unavailable	随附的 HEVC 解码器不可用
+CMYK PSD exceeds the decode memory budget	CMYK PSD 解码所需内存超出限制
+CMYK PSD exceeds the project pixel budget	CMYK PSD 超出工程像素数限制
+CMYK Profile	CMYK 配置文件
+CMYK image has no usable embedded ICC profile	CMYK 图像没有可用的嵌入式 ICC 配置文件
+CMYK profile	CMYK 配置文件
+CMYK profile checksum mismatch	CMYK 配置文件校验和不匹配
+CMYK profile does not support RGB conversion in both directions	此 CMYK 配置文件不支持与 RGB 双向转换
+CMYK profile is missing or exceeds 16 MiB	CMYK 配置文件缺失或大于 16 MiB
+CMYK profiles require format v15	CMYK 配置文件需要版本 15 或更高版本的工程格式
+CMYK proof exceeds the presentation memory budget	CMYK 校样超出显示内存上限
+CMYK proof failed (HRESULT 0x%1)	CMYK 校样失败（HRESULT 0x%1）
+CMYK proof preparation cancelled	已取消 CMYK 校样准备
+CMYK proof unavailable:	CMYK 校样不可用：
+CMYK proof unavailable: %1	CMYK 校样不可用：%1
+CMYK source profile	CMYK 源配置文件
+CMYK to RGB conversion failed	CMYK 转 RGB 失败
+Calibration	校准
+Camera Raw Filter	Camera Raw 滤镜
+Camera Raw Filter…	Camera Raw 滤镜…
+Camera Raw guide	Camera Raw 参考线
+Camera Raw guide outline	Camera Raw 参考线轮廓
+Camera Raw is already selected for another image in this batch. You can import this image normally.	此批次已有其他图像选用 Camera Raw。仍可正常导入此图像。
+Camera Raw selection must match the source grid	Camera Raw 选区必须与源图像网格一致
+Camera Raw source grid changed	Camera Raw 的源图像网格已更改
+Camera Raw…	Camera Raw…
+Cancel	取消
+Cancel Crop	取消裁剪
+Cancel Gradient	取消渐变
+Cancel Transform	取消变换
+Cancelling PDF import…	正在取消导入 PDF…
+Cancelling the update operation…	正在取消更新操作…
+Cancelling…	正在取消…
+Cannot Extract Depth	无法提取深度
+Cannot Split to Layers	无法拆分为图层
+Cannot allocate CMYK proof viewport	无法为 CMYK 校样分配视口内存
+Cannot capture graphics floating-point environment	无法获取图形处理的浮点环境
+Cannot close JPEG output	无法关闭 JPEG 输出文件
+Cannot commit project metadata	无法提交工程元数据
+Cannot commit project metadata (Win32 %1)	无法提交工程元数据（Win32 错误 %1）
+Cannot configure the folder picker	无法设置文件夹选择窗口
+Cannot copy dropped image data	无法复制拖放的图像数据
+Cannot create CMYK proof effect	无法创建 CMYK 校样效果
+Cannot create GIF preview	无法创建 GIF 预览
+Cannot create STA worker thread	无法创建 STA 工作线程
+Cannot create animated GIF preview	无法创建 GIF 动画预览
+Cannot create copied virtual image	无法创建虚拟图像副本
+Cannot create dropped-image temporary storage	无法为拖放的图像创建临时存储空间
+Cannot create image export storage	无法创建图像导出所需的存储空间
+Cannot create project coordination mutex	无法创建工程同步互斥锁
+Cannot create temporary export beside destination	无法在目标文件所在目录中创建临时导出文件
+Cannot create the folder picker	无法创建文件夹选择窗口
+Cannot create the settings folder for --ui-test	无法创建 --ui-test 的设置文件夹
+Cannot create update directory	无法创建更新目录
+Cannot create virtual image temporary storage	无法为虚拟图像创建临时存储空间
+Cannot display export preview	无法显示导出预览
+Cannot encode JPEG scanline	无法编码 JPEG 扫描行
+Cannot flush EXR image	无法将 EXR 图像写入磁盘
+Cannot flush JPEG output	无法将 JPEG 输出写入磁盘
+Cannot flush exported image	无法将导出的图像写入磁盘
+Cannot flush the PDF export	无法将导出的 PDF 写入磁盘
+Cannot hash display profile	无法计算显示器配置文件的哈希值
+Cannot identify display monitor; using sRGB presentation	无法识别显示器，将使用 sRGB 显示
+Cannot initialize profile SHA256	无法初始化配置文件的 SHA-256 计算
+Cannot initialize virtual image worker apartment	无法初始化虚拟图像工作线程的 COM 单元
+Cannot load Windows sRGB profile	无法加载 Windows sRGB 配置文件
+Cannot locate Compositor installation	找不到 Compositor 安装位置
+Cannot locate Windows color profiles	找不到 Windows 颜色配置文件
+Cannot locate Windows sRGB profile	找不到 Windows sRGB 配置文件
+Cannot locate sRGB profile	找不到 sRGB 配置文件
+Cannot locate the update installation root	找不到更新安装根目录
+Cannot lock virtual file storage	无法锁定虚拟文件存储空间
+Cannot lock virtual image contents	无法锁定虚拟图像内容
+Cannot marshal virtual image provider	无法封送虚拟图像提供程序
+Cannot name temporary export	无法为临时导出文件命名
+Cannot open GIF export	无法打开 GIF 导出文件
+Cannot open HDR image	无法打开 HDR 图像
+Cannot open PSD	无法打开 PSD
+Cannot open Radiance HDR image	无法打开 Radiance HDR 图像
+Cannot open SVG	无法打开 SVG
+Cannot open Windows sRGB profile	无法打开 Windows sRGB 配置文件
+Cannot open encoded image for export	无法打开待导出的编码图像
+Cannot open image	无法打开图像
+Cannot open temporary JPEG	无法打开临时 JPEG 文件
+Cannot open temporary PDF export	无法打开 PDF 临时导出文件
+Cannot read CMYK profile	无法读取 CMYK 配置文件
+Cannot read HEIC file	无法读取 HEIC 文件
+Cannot read RAW file	无法读取 RAW 文件
+Cannot read Windows sRGB profile	无法读取 Windows sRGB 配置文件
+Cannot read complete display ICC	无法完整读取显示器 ICC 配置文件
+Cannot read display device context; using sRGB presentation	无法读取显示设备上下文，将使用 sRGB 显示
+Cannot read embedded PNG header	无法读取内嵌 PNG 文件头
+Cannot read encoded image	无法读取已编码的图像
+Cannot read launcher arguments	无法读取启动器参数
+Cannot read project file	无法读取工程文件
+Cannot read the bounded update configuration	无法在大小限制内读取更新配置
+Cannot read the chosen folder	无法读取所选文件夹
+Cannot read the encoded PDF image	无法读取已编码的 PDF 图像
+Cannot read virtual file descriptors	无法读取虚拟文件描述符
+Cannot read virtual image contents	无法读取虚拟图像内容
+Cannot read virtual image stream	无法读取虚拟图像流
+Cannot retrieve display profile; using sRGB presentation	无法获取显示器配置文件，将使用 sRGB 显示
+Cannot roll back unrelated package	无法回滚无关的工程包
+Cannot save CMYK profile	无法保存 CMYK 配置文件
+Cannot seek EXR output	无法定位 EXR 输出位置
+Cannot set CMYK proof alpha mode	无法设置 CMYK 校样的 Alpha 模式
+Cannot set CMYK proof lookup	无法设置 CMYK 校样查找表
+Cannot set graphics worker floating-point environment	无法设置图形处理线程的浮点环境
+Cannot show the folder picker	无法显示文件夹选择窗口
+Cannot start asynchronous virtual image extraction	无法启动虚拟图像异步提取
+Cannot tell EXR output position	无法获取 EXR 输出位置
+Cannot tell EXR position	无法获取 EXR 文件中的当前位置
+Cannot unmarshal virtual image provider	无法解封送虚拟图像提供程序
+Cannot upload CMYK proof lookup	无法上传 CMYK 校样查找表
+Cannot write EXR image	无法写入 EXR 图像
+Cannot write EXR pixels	无法写入 EXR 像素
+Cannot write copied virtual image	无法写入虚拟图像副本
+Cannot write encoded image	无法写入已编码的图像
+Cannot write portable settings in %1. Extract the entire folder to a writable location and try again.	无法将便携版设置写入 %1。请将整个文件夹解压到有写入权限的位置后重试。
+Cannot write save transaction marker	无法写入保存事务标记
+Cannot write the PDF export	无法写入 PDF 导出文件
+Canvas	画布
+Canvas Extension	画布扩展
+Canvas Size	画布大小
+Canvas Size…	画布大小…
+Canvas capture buffer	画布捕获缓冲区
+Canvas capture readback	读取画布捕获内容
+Canvas draw	绘制画布
+Canvas extension color	画布扩展颜色
+Canvas extension exceeds project budget	扩展画布会超出工程容量上限
+Canvas present	显示画布
+Canvas presentation	画布显示
+Canvas preset	画布预设
+Canvas render target	画布渲染目标
+Canvas resize	调整画布大小
+Canvas staging capture	画布捕获暂存区
+Canvas surface	画布表面
+Canvas swap chain	画布交换链
+Canvas text factory	画布文字工厂
+Canvas tile upload	上传画布图块
+Canvas translation exceeds mask transform limits	画布平移量超出蒙版变换范围
+Canvas translation exceeds transform limits	画布平移量超出变换范围
+Canvas units	画布单位
+Canvas-Only Full Screen	全屏显示画布
+Cap	端点
+Cat's Eye	猫眼形
+Center	居中
+Centimeters	厘米
+Channel	通道
+Channel Pack	通道打包
+Channel source layer is missing	找不到通道的源图层
+Check again	重新检查
+Check for New Release	检查新版本
+Check for Updates	检查更新
+Check for Updates…	检查更新…
+Check for new stable releases automatically	自动检查新的稳定版
+Checker bitmap	棋盘格位图
+Checker brush	棋盘格画笔
+Checking for a new stable release…	正在检查新的稳定版…
+Checking for a signed update…	正在检查已签名的更新…
+Choose	选择
+Choose CMYK profile	选择 CMYK 配置文件
+Choose CMYK profile…	选择 CMYK 配置文件…
+Choose PDF image pixel format	选择 PDF 图像像素格式
+Choose PNG, JPEG, TIFF or bundled HEIC	请选择 PNG、JPEG、TIFF 或支持内置解码的 HEIC 文件
+Choose a CMYK output profile	选择 CMYK 输出配置文件
+Choose a color	选择颜色
+Choose a valid CMYK output ICC profile (up to 16 MiB)	请选择有效的 CMYK 输出 ICC 配置文件（最大 16 MiB）
+Choose adaptive PNG filtering	选择自适应 PNG 滤波
+Choose bounded JPEG decode format	选择受限的 JPEG 解码格式
+Choose bounded JPEG decode size	选择受限的 JPEG 解码尺寸
+Choose export pixel format	选择导出像素格式
+Choose the profile used to create this image.	请选择创建此图像时使用的配置文件。
+Clarity	清晰度
+Clear	清除
+Clear Guides	清除参考线
+Clear Menu	清空列表
+Clear Menu is not in the command catalog	命令列表中没有“清空菜单”
+Click an object to select its outline · Tab for Wand ·	单击对象选择其轮廓 · Tab 切换到魔棒 ·
+Click an object to select its outline · Tab for Wand · Shift add · Alt subtract · Drag inside to move · Delete clears · Ctrl+D deselect	单击对象选择其轮廓 · Tab 切换到魔棒 · Shift 添加 · Alt 减去 · 在选区内拖动以移动 · Delete 清除 · Ctrl+D 取消选择
+Click corners · Click the start point or press Enter to close · Backspace removes a corner	单击添加顶点 · 单击起点或按 Enter 闭合 · Backspace 删除顶点
+Click or drag on the canvas to move the light	在画布上单击或拖动以移动光源
+Click the canvas to sample	单击画布取样
+Click to add a point. Drag to adjust.	单击添加控制点，拖动进行调整。
+Click to sample a color	单击吸取颜色
+Click to select similar colors · Tab for Object ·	单击选择相近颜色 · Tab 切换到对象选择 ·
+Click to select similar colors · Tab for Object · Shift add · Alt subtract · Drag inside to move · Delete clears · Ctrl+D deselect	单击选择相近颜色 · Tab 切换到对象选择 · Shift 添加 · Alt 减去 · 在选区内拖动以移动 · Delete 清除 · Ctrl+D 取消选择
+Click to zoom in · Space to pan	单击放大 · 空格键平移
+Clipboard	剪贴板
+Clipped to	剪贴到
+Clipped to %1	剪贴到 %1
+Clone	仿制图章
+Clone (S)	仿制 (S)
+Clone Stamp	仿制图章
+Clone Stamp (S)	仿制图章 (S)
+Clone cursor bitmap	仿制图章光标位图
+Clone cursor clip	仿制图章光标裁剪区域
+Clone source layers	仿制源图层
+Clone source must be set before painting	请先设置仿制源，再开始绘制
+Clone source: %1, %2	仿制源：%1，%2
+Close	关闭
+Close %1	关闭 %1
+Close All	全部关闭
+Close Feasibility	关闭测试工程
+Close Project	关闭工程
+Close Tab	关闭标签页
+Close Untitled	关闭未命名工程
+Close layer search	关闭图层搜索
+Close tab	关闭标签页
+Close the filter and add the depth the haze uses as a new layer: white is near, black is far	关闭滤镜，将雾气使用的深度图添加为新图层。白色表示近处，黑色表示远处。
+Close to the current process, with slightly softer primary and shadow shifts.	接近当前处理版本，原色和阴影的调整效果稍柔和。
+Close window	关闭窗口
+Closes the dock widget	关闭停靠面板
+Color	颜色
+Color + neutral midtones	颜色和中性中间调
+Color Balance	色彩平衡
+Color Balance…	色彩平衡…
+Color Burn	颜色加深
+Color Detail	颜色细节
+Color Dodge	颜色减淡
+Color Grading	颜色分级
+Color Levels:	色阶：
+Color Noise	颜色杂色
+Color Overlay	颜色叠加
+Color Picker	拾色器
+Color Picker (Background Color)	拾色器（背景色）
+Color Picker (Foreground Color)	拾色器（前景色）
+Color Priority	颜色优先
+Color Range	色彩范围
+Color Range…	色彩范围…
+Color Smoothness	颜色平滑度
+Color and Neutral Midtones	颜色和中性灰
+Color mode	颜色模式
+Color profiles	颜色配置文件
+Color range needs a canvas-sized layer	使用色彩范围需要与画布大小相同的图层
+Color runs require format v10	分段文字颜色需要版本 10 或更高版本的工程格式
+Colorize	着色
+Command	命令
+Command Palette…	命令面板…
+Commands and shortcuts	命令和快捷键
+Commit PDF image container	提交 PDF 图像容器
+Commit PDF image frame	提交 PDF 图像帧
+Commit export container	提交导出容器
+Commit export frame	提交导出帧
+Commit streaming image container	提交流式图像容器
+Commit streaming image frame	提交流式图像帧
+Completed filter target is missing	找不到已完成处理的滤镜目标
+Compose images with layers, masks, selections, painting, adjustments, filters, and background removal. Import and develop RAW images, combine photos with focus stacking, and save editable .comp projects.	利用图层、蒙版、选区、画笔、调整、滤镜及背景移除功能合成图像。支持导入和处理 RAW 图像、通过焦点堆栈合成照片，以及保存可继续编辑的 .comp 工程。
+Compositor %1 is available.	Compositor %1 已发布。
+Compositor %1 is available. You are running %2.\n\nInstallation stays manual: download the new MSI or portable package from the release page. Compositor does not verify the download itself.	Compositor %1 已发布，当前版本为 %2。\n\n请从发布页面下载新版 MSI 安装包或便携包并手动安装。Compositor 不会自动验证下载的文件。
+Compositor %1 is up to date.	Compositor %1 已是最新版本。
+Compositor Portable	Compositor 便携版
+Compositor Windows %1 (custom portable build)	Compositor Windows %1（简体中文便携版）
+Compositor checks GitHub for new stable releases and links to their download page. To update, install the new MSI or extract the new portable download.	Compositor 会在 GitHub 上检查新的稳定版，并提供下载页面链接。请安装新版 MSI 或解压新的便携包进行更新。
+Compositor project directory	Compositor 工程目录
+Configure project picker	配置工程选择窗口
+Conflicting guide directions	参考线方向冲突
+Constrain Crop	约束裁剪
+Content-Aware	内容识别
+Content-Aware Fill	内容识别填充
+Content-Aware Fill needs a selection	内容识别填充需要选区
+Content-Aware Fill…	内容识别填充…
+Contiguous	连续
+Continue	继续
+Contract	收缩
+Contract Selection	收缩选区
+Contract…	收缩…
+Contrast	对比度
+Convert CMYK import to sRGB	将导入的 CMYK 图像转换为 sRGB
+Convert GIF frame	转换 GIF 帧
+Convert HDR to 16-Bit	将 HDR 转换为 16 位
+Convert HDR to 16-Bit before baking this mask	请先将 HDR 图像转换为 16 位，再应用此蒙版
+Convert HDR to 16-Bit before retouching	请先将 HDR 图像转换为 16 位，再进行修饰
+Convert HDR to 16-Bit before spatial Camera Raw corrections	在 Camera Raw 中进行空间校正前，请将 HDR 转换为 16 位
+Convert HDR to 16-Bit before transforming selected pixels	变换所选像素前，请将 HDR 转换为 16 位
+Convert HDR to 16-Bit…	将 HDR 转换为 16 位…
+Convert JPEG preview to RGBA	将 JPEG 预览转换为 RGBA
+Convert pixel format	转换像素格式
+Convert the HDR layer to SDR before this spatial filter	使用此空间滤镜前，请将 HDR 图层转换为 SDR
+Convert this 16-bit layer to 8-bit before Rim Light	使用轮廓光前，请将此 16 位图层转换为 8 位
+Convert this 16-bit layer to 8-bit before Spot Healing	请先将此 16 位图层转换为 8 位，再进行污点修复
+Convert this 16-bit layer to 8-bit before Volumetric Light	使用体积光前，请将此 16 位图层转换为 8 位
+Convert this 16-bit layer to 8-bit before retouching a canvas this large	修饰这么大的画布时，请先将此 16 位图层转换为 8 位
+Convert this 16-bit layer to 8-bit before sampling all layers with Clone Stamp	使用仿制图章对所有图层取样前，请先将此 16 位图层转换为 8 位
+Convert this 16-bit layer to 8-bit before spatial Camera Raw corrections	在 Camera Raw 中进行空间校正前，请将此 16 位图层转换为 8 位
+Convert this 16-bit layer to 8-bit before this spatial filter	使用此空间滤镜前，请将此 16 位图层转换为 8 位
+Convert to 16-Bit	转换为 16 位
+Convert to 8-Bit	转换为 8 位
+Converting HDR pixels…	正在转换 HDR 像素…
+Converting the layer…	正在转换图层…
+Converting these blank layers would exceed the project pixel budget	转换这些空白图层会超出工程的像素限额
+Copied layers exceed the project budget	复制的图层超出工程容量限制
+Copied layers exceed the working memory budget	复制的图层所需的工作内存超出限额
+Copies	副本数
+Copy	复制
+Copy Layer Mask	复制图层蒙版
+Copy Layer to Project	将图层复制到工程
+Copy Layer to Project…	复制图层到工程…
+Copy Layers from Project	从工程复制图层
+Copy Merged	合并拷贝
+Copy destination control is unavailable	目标工程选择控件不可用
+Copy display color tile	复制显示颜色图块
+Copy image	复制图像
+Copy layer does not exist	要复制的图层不存在
+Copy merged cannot target an owned mask	无法对图层自身的蒙版执行合并拷贝
+Copy renderer returned an invalid region	拷贝渲染器返回的区域无效
+Corner radius	圆角半径
+Could not allocate Camera Raw working buffers	无法为 Camera Raw 分配工作缓冲区
+Could not check for updates:	无法检查更新：
+Could not check for updates: %1	无法检查更新：%1
+Could not inspect project path (Win32 %1)	无法检查工程路径（Win32 错误 %1）
+Could not open %1.\n\n%2	无法打开 %1。\n\n%2
+Could not read or render the PDF:	无法读取或渲染 PDF：
+Could not read or render the PDF: %1	无法读取或渲染 PDF：%1
+Could not render GIF frame	无法渲染 GIF 帧
+Could not save the What's New version preference	无法保存“更新内容”的版本偏好设置
+Could not write:	无法写入：
+Could not write:\n	无法写入：\n
+Count GIF frames	统计 GIF 帧数
+Count selected project folders	统计所选工程文件夹的数量
+Create / Release Clipping Mask	创建或释放剪贴蒙版
+Create 8-Bit Channels	创建 8 位通道
+Create 8-bit channel layers from this 16-bit source? The source keeps its 16-bit pixels.	要从此 16 位源图层创建 8 位通道图层吗？源图层将保留 16 位像素。
+Create CMYK context	创建 CMYK 上下文
+Create CMYK export context	创建 CMYK 导出上下文
+Create CMYK import transform	创建 CMYK 导入转换
+Create CMYK source context	创建 CMYK 源颜色上下文
+Create Clipping Mask	创建剪贴蒙版
+Create GIF frame converter	创建 GIF 帧转换器
+Create GIF palette	创建 GIF 调色板
+Create ICC context	创建 ICC 上下文
+Create ICC source bitmap	创建 ICC 源位图
+Create ICC transform	创建 ICC 转换
+Create JPEG preview converter	创建 JPEG 预览转换器
+Create JPEG preview profile transform	创建 JPEG 预览配置文件转换
+Create JPEG preview scaler	创建 JPEG 预览缩放器
+Create PDF image encoder	创建 PDF 图像编码器
+Create PDF image frame	创建 PDF 图像帧
+Create PDF image stream	创建 PDF 图像流
+Create PDF scaler	创建 PDF 缩放器
+Create PDF source canvas	创建 PDF 源画布
+Create Texture	创建纹理
+Create WIC factory	创建 WIC 工厂
+Create a canvas or import a file.	请新建画布或导入图像。
+Create canonical sRGB context	创建标准 sRGB 上下文
+Create canvas	创建画布
+Create color readback tile	创建颜色回读图块
+Create color source tile	创建源颜色图块
+Create color target tile	创建目标颜色图块
+Create color transform	创建颜色转换
+Create converter	创建转换器
+Create display D2D device	创建显示器 D2D 设备
+Create display color context	创建显示器颜色上下文
+Create display color device	创建显示颜色设备
+Create display color factory	创建显示颜色工厂
+Create display color management effect	创建显示颜色管理效果
+Create display profile notification event	创建显示器配置文件通知事件
+Create embedded color context	创建嵌入的颜色上下文
+Create encoded JPEG profile context	创建已编码的 JPEG 配置文件上下文
+Create encoder	创建编码器
+Create export bitmap	创建导出位图
+Create export color context	创建导出颜色上下文
+Create export frame	创建导出帧
+Create export imaging factory	创建导出图像处理组件
+Create export profile	创建导出配置文件
+Create export stream	创建导出数据流
+Create graphics CPU batch	创建图形 CPU 批处理任务
+Create graphics CPU pool	创建图形处理 CPU 线程池
+Create hidden grayscale layers from the original Red, Green, Blue and Alpha channels.	根据原始红、绿、蓝及 Alpha 通道创建隐藏的灰度图层。
+Create monitor ICC context	创建显示器 ICC 上下文
+Create output identifier	创建输出标识符
+Create presentation color effect	创建显示颜色效果
+Create presentation monitor context	创建显示器上下文
+Create presentation sRGB context	创建 sRGB 显示上下文
+Create preview sRGB context	创建预览 sRGB 上下文
+Create project picker	创建工程选择窗口
+Create sRGB context	创建 sRGB 上下文
+Create sRGB presentation surface	创建 sRGB 显示表面
+Create small JPEG preview bitmap	创建 JPEG 预览缩略图
+Create staged payload	创建暂存更新文件
+Create staging buffer	创建暂存缓冲区
+Create streaming export file	创建流式导出文件
+Create streaming export frame	创建流式导出帧
+Create streaming image encoder	创建流式图像编码器
+Create temporary export identifier	创建临时导出标识符
+Create update file	创建更新文件
+Crop	裁剪
+Crop Tool	裁剪工具
+Crop handles	裁剪控制点
+Crop outline	裁剪轮廓
+Crop ratio	裁剪比例
+Crop shade	裁剪遮罩
+Crop shade close	关闭裁剪遮罩路径
+Crop shade geometry	裁剪遮罩几何图形
+Crop shade sink	裁剪遮罩接收器
+Crop thirds	裁剪三等分线
+Crop viewport exceeds bounded sampling range	裁剪视口超出允许的采样范围
+Current	当前
+Current Color	当前颜色
+Current color	当前颜色
+Current default. The calibration sliders below apply at full strength.	当前默认版本。下方的校准滑块以完整强度生效。
+Curve	曲线
+Curve Channel	曲线通道
+Curve Mode	曲线模式
+Curve Preset	曲线预设
+Curve Target	曲线目标调整
+Curve abscissae invalid	曲线控制点的横坐标无效
+Curve handles are too close for this drag	曲线控制柄间距过小，无法继续拖动
+Curve point count invalid	曲线控制点数量无效
+Curves	曲线
+Curves input and output graph	曲线输入与输出图
+Curves needs four channels	曲线需要四个通道
+Curves requires four channels	曲线调整需要四个通道
+Curves…	曲线…
+Custom	自定义
+Custom colors	自定义颜色
+Custom ratio	自定比例
+Custom…	自定…
+Cut	剪切
+Cyan	青色
+Cyan-Red	青色-红色
+Cyan-Red value	青色-红色数值
+Cyans	青色
+D2D context	D2D 上下文
+D2D device	D2D 设备
+D2D factory	D2D 工厂
+D3D11 device	D3D11 设备
+D3D11 device status	D3D11 设备状态
+DXGI adapter	DXGI 适配器
+DXGI device	DXGI 设备
+DXGI factory	DXGI 工厂
+Darken	变暗
+Darks	暗调
+Dash Dot	点划线
+Dashed	虚线
+Decode GIF pixels	解码 GIF 像素
+Decode bounded encoded JPEG pixels	按指定尺寸解码 JPEG 像素
+Decode first frame	解码首帧
+Deep and multipart EXR images are not supported	不支持深度 EXR 图像和多部分 EXR 图像
+Deep image conversion cancelled	已取消高位深图像转换
+Deep image decode failed	高位深图像解码失败
+Deep image exceeds raster budget	高位深图像超出栅格容量上限
+Deep merge exceeds working memory budget	高位深合并所需的工作内存超出限额
+Deep paint exceeds working memory budget	高位深绘画所需内存超出上限
+Deep pixel edit exceeds working memory budget	编辑高位深像素所需内存超出上限
+Deep resize exceeds working memory budget	缩放高位深图像所需内存超出上限
+Deep retouch exceeds working memory budget	高位深修饰所需的工作内存超出限额
+Default	默认
+Default (D)	默认 (D)
+Default colors	默认颜色
+Default colors (D)	默认颜色 (D)
+Defringe	去边
+Dehaze	去朦胧
+Delete	删除
+Delete GIF Frame	删除 GIF 帧
+Delete Layer	删除图层
+Delete Layer Mask	删除图层蒙版
+Delete Layers	删除图层
+Delete Mask	删除蒙版
+Delete Selected Layers	删除所选图层
+Delete layer mask	删除图层蒙版
+Delete selected GIF frame	删除所选 GIF 帧
+Delete selected layer	删除所选图层
+Delete selected layers	删除所选图层
+Depth	深度
+Depth Contrast	深度对比度
+Depth inference returned an unexpected output shape	深度估计输出的形状不符合预期
+Depth inference returned non-finite values	深度估计返回了非有限值
+Depth model hash does not match pinned conversion	深度估计模型的哈希值与指定版本不符
+Depth model unavailable (%1); the haze follows the height in the frame.	深度模型不可用（%1），将根据画面中的高度分布雾气。
+Deselect	取消选择
+Destination project	目标工程
+Detail	细节
+Developing RAW image…	正在处理 RAW 图像…
+Development update signing key requires explicit opt-in	使用开发版更新签名密钥须明确选择启用
+Development updates require schema 1, a testFeed, and explicit allowTestKey: true	开发版更新需要使用架构版本 1，提供 testFeed 并显式设置 allowTestKey 为 true
+Difference	差值
+Diffusion	扩散
+Direct2D CMYK lookup support is unavailable	当前不支持 Direct2D 的 CMYK 查找表
+Direct2D selection operation failed:	Direct2D 选区操作失败：
+Disable Layer Mask	停用图层蒙版
+Disable Mask	停用蒙版
+Disable update redirects	禁止更新重定向
+Discard	不保存
+Display ICC bytes no longer match the validated profile hash	显示器 ICC 数据与已验证的配置文件哈希值不再匹配
+Display ICC is missing or exceeds the 16 MiB profile budget	显示器 ICC 配置文件缺失或超过 16 MiB 大小限制
+Display ICC size is invalid	显示器 ICC 配置文件大小无效
+Display ICC tag lies outside the profile	显示器 ICC 标签超出配置文件范围
+Display ICC tag table or connection space is invalid	显示器 ICC 标签表或连接空间无效
+Display conversion exceeds its viewport output budget	显示转换超出视口输出限额
+Display profile must be a complete RGB monitor ICC	显示器配置文件必须是完整的 RGB 显示器 ICC 配置文件
+Display profile registry target validation	验证显示器配置文件注册表目标
+Display profile watcher must be used on its owning thread	必须在所属线程中使用显示器配置文件监视器
+Display profile watcher requires 1 to 8 targets	显示器配置文件监视器需要 1 至 8 个目标
+Distance	距离
+Distance label	距离标签
+Distance label layout	距离标签布局
+Distance label size	距离标签大小
+Distance line	距离线
+Distance text format	距离文字格式
+Distances	距离
+Distort	扭曲
+Distort Layer Mask	扭曲图层蒙版
+Distort Layers	扭曲图层
+Distortion	扭曲
+Distortion bounds exceed pixel budget	扭曲范围超出像素上限
+Distortion is finished	扭曲操作已结束
+Distortion requires image pixels	扭曲需要图像像素
+Distribute	分布
+Distribute Horizontal Centers	水平居中分布
+Distribute Horizontal Spacing	水平等间距分布
+Distribute Vertical Centers	垂直居中分布
+Distribute Vertical Spacing	垂直等间距分布
+Dither	抖动
+Dither…	抖动…
+Divide	划分
+Document Center	文档中心
+Document Edges	文档边缘
+Don't Save	不保存
+Done	完成
+Dotted	点线
+Down	向下
+Download update payload	下载更新文件
+Downloaded payload exceeds signed size	下载的更新文件超出签名指定的大小
+Downloaded payload hash/signature rejected	下载的更新文件未通过哈希或签名验证
+Download…	下载…
+Downsample budget must be positive	降采样容量上限必须为正数
+Drag a rectangle ·	拖动绘制矩形 ·
+Drag a rectangle · Shift add · Alt subtract · Drag inside to move · Delete clears · Ctrl+D deselect	拖动绘制矩形 · Shift 添加 · Alt 减去 · 在选区内拖动以移动 · Delete 清除 · Ctrl+D 取消选择
+Drag a text box · Click text to edit	拖出文本框 · 单击文字进行编辑
+Drag an ellipse ·	拖动绘制椭圆 ·
+Drag an ellipse · Shift add · Alt subtract · Drag inside to move · Delete clears · Ctrl+D deselect	拖动绘制椭圆 · Shift 添加 · Alt 减去 · 在选区内拖动以移动 · Delete 清除 · Ctrl+D 取消选择
+Drag over blemishes to heal · Space to pan	在瑕疵处拖动修复 · 空格键平移
+Drag size fill	拖动尺寸背景
+Drag size layout	拖动尺寸布局
+Drag size metrics	拖动尺寸测量
+Drag size text	拖动尺寸文字
+Drag to crop · Space to pan	拖动裁剪 · 空格键平移
+Drag to draw a shape on a new layer · Escape cancel · Space to pan	拖动在新图层上绘制形状 · Esc 取消 · 空格键平移
+Drag to draw · Drag ends to adjust · Escape cancel	拖动绘制 · 拖动端点调整 · Esc 取消
+Drag to erase · Space to pan	拖动擦除 · 空格键平移
+Drag to move · Handles to resize · Space to pan	拖动移动 · 拖动控制柄调整大小 · 空格键平移
+Drag to paint · Space to pan	拖动绘画 · 空格键平移
+Drag to pan	拖动平移
+Drag to push pixels · Space to pan	拖动推动像素 · 空格键平移
+Drag to resize the panel	拖动可调整面板大小
+Drag to select ·	拖动选择 ·
+Drag to select · Shift add · Alt subtract · Drag inside to move · Delete clears · Ctrl+D deselect	拖动选择 · Shift 添加 · Alt 减去 · 在选区内拖动以移动 · Delete 清除 · Ctrl+D 取消选择
+Drag to smudge · Space to pan	拖动涂抹 · 空格键平移
+Drag to soften · Space to pan	拖动柔化 · 空格键平移
+Dragged layer no longer exists	拖动的图层已不存在
+Draw Guides	绘制参考线
+Drawing Options	绘制选项
+Drive-relative image filenames are ambiguous	相对于驱动器的图像文件名存在歧义
+Drop Shadow	投影
+Drop target is not a group	拖放目标不是组
+Drop target is not a sibling	拖放目标与所选图层不在同一级
+Drop target no longer exists	拖放目标已不存在
+Dropped Image.png	拖放的图像.png
+Duplicate	复制
+Duplicate CMYK PSD channel	CMYK PSD 通道重复
+Duplicate GIF Frame	复制 GIF 帧
+Duplicate Layer	复制图层
+Duplicate Layers	复制图层
+Duplicate PSD ICC profile	PSD 的 ICC 配置文件重复
+Duplicate Pixels	复制像素
+Duplicate brush batch tile	批量处理的画笔图块重复
+Duplicate cannot be placed there	无法将副本放到该位置
+Duplicate guide UUID	参考线 UUID 重复
+Duplicate layer UUID	图层 UUID 重复
+Duplicate payload path	更新文件路径重复
+Duplicate selected GIF frame	复制所选 GIF 帧
+Duplicating this frame would exceed the project image limit.	复制此帧会超出工程的图像数量上限。
+EXR adjustment halo exceeds export buffer budget	调整效果所需的边缘区域超出 EXR 导出缓冲区容量
+EXR chromaticities must be linear sRGB/Rec.709	EXR 色度坐标必须符合线性 sRGB/Rec.709 标准
+EXR contains non-finite samples	EXR 中存在非有限采样值
+EXR export buffer budget is too small	EXR 导出缓冲区容量不足
+EXR image requires R, G and B channels	EXR 图像必须包含 R、G、B 通道
+EXR image requires un-subsampled HALF or FLOAT RGB(A) channels	EXR 图像需要未经子采样的 HALF 或 FLOAT 类型 RGB(A) 通道
+EXR row source is missing	缺少 EXR 行数据源
+Earliest response. Hue, saturation, and shadow tint move about half as far as Version 6.	最早的处理版本。色相、饱和度和阴影色调的调整幅度约为版本 6 的一半。
+Edit	编辑
+Edit %1 Adjustment	编辑“%1”调整图层
+Edit Add Noise Adjustment	编辑“添加杂色”调整图层
+Edit Adjustment Layer…	编辑调整图层…
+Edit Black & White Adjustment	编辑“黑白”调整图层
+Edit Black and White Adjustment	编辑“黑白”调整图层
+Edit Bloom / Glow Adjustment	编辑“泛光/辉光”调整图层
+Edit Color Balance Adjustment	编辑“色彩平衡”调整图层
+Edit Curves Adjustment	编辑“曲线”调整图层
+Edit Exposure Adjustment	编辑“曝光度”调整图层
+Edit Gaussian Blur Adjustment	编辑“高斯模糊”调整图层
+Edit Gradient Map Adjustment	编辑“渐变映射”调整图层
+Edit Grain Adjustment	编辑“颗粒”调整图层
+Edit Hue/Saturation Adjustment	编辑“色相/饱和度”调整图层
+Edit Image	编辑图像
+Edit Invert Adjustment	编辑“反相”调整图层
+Edit Lens Effects Adjustment	编辑“镜头效果”调整图层
+Edit Levels Adjustment	编辑“色阶”调整图层
+Edit Mask	编辑蒙版
+Edit Motion Blur Adjustment	编辑“动感模糊”调整图层
+Edit Progressive Blur Adjustment	编辑“渐进模糊”调整图层
+Edit RGB Split Adjustment	编辑“RGB 分离”调整图层
+Edit Reduce Noise Adjustment	编辑“减少杂色”调整图层
+Edit Sharpen Adjustment	编辑“锐化”调整图层
+Edit Text	编辑文字
+Edit Tonal Contrast Adjustment	编辑“色调对比度”调整图层
+Edit Vignette Adjustment	编辑“暗角”调整图层
+Edit image	编辑图像
+Edit mask	编辑蒙版
+Editable Photoshop text becomes pixels and can't be retyped.	Photoshop 可编辑文字已转换为像素，无法再编辑文字内容。
+Edited transform exceeds project limits	编辑后的变换超出工程限制
+Editing target	编辑目标
+Effect	效果
+Effect Color	效果颜色
+Effect color	效果颜色
+Effects	效果
+Ellipse	椭圆
+Ellipse Marquee	椭圆选框
+Elliptical Marquee	椭圆选框
+Embed CMYK output profile	嵌入 CMYK 输出配置文件
+Embed export sRGB profile	嵌入导出 sRGB 配置文件
+Embedded CMYK profile	嵌入的 CMYK 配置文件
+Embedded asset is not a PNG with IHDR	嵌入的资源不是带有 IHDR 数据块的 PNG 文件
+Embedded image is absent or oversized	嵌入的图像不存在或过大
+Enable / Disable Mask	启用或停用蒙版
+Enable Layer Mask	启用图层蒙版
+Enable Lens Profile	启用镜头配置文件
+Enable Mask	启用蒙版
+Enabled	启用
+Encode PDF image rows	编码 PDF 图像像素行
+Encode image scanlines	编码图像扫描行
+Encode pixels	编码像素
+Encoded JPEG is missing its color profile	已编码的 JPEG 缺少颜色配置文件
+Encoded animation frame missing or too large	找不到编码后的动画帧或动画帧过大
+Encoded image missing or too large	找不到编码后的图像或图像过大
+Encoded mask missing or too large	找不到编码后的蒙版或蒙版过大
+Encoded size	编码后大小
+Encoder cannot preserve 16-bit RGBA	编码器无法保留 16 位 RGBA 格式
+Encoder cannot preserve gray8	编码器无法保留 8 位灰度格式
+Encoder changed the required PDF image pixel format	编码器更改了所需的 PDF 图像像素格式
+Encoder changed the required export pixel format	编码器更改了所需的导出像素格式
+Encoding %1%	正在编码 %1%
+Enter a positive ratio within the document size limits.	请输入不超过文档尺寸限制的正数比例。
+Entry	条目
+Enum dictionary must contain key/value pairs	枚举字典必须由键值对组成
+Erase	擦除
+Eraser	橡皮擦
+Eraser (E)	橡皮擦 (E)
+Exclusion	排除
+Existing layers exceed the retouch pixel budget	现有图层超出修饰操作的像素预算
+Existing mask dimensions differ	现有蒙版的尺寸不匹配
+Existing version differs from signed release	现有版本与已签名的发布版本不同
+Exit	退出
+Expand	扩展
+Expand Selection	扩展选区
+Expanded filter transform exceeds document limits	滤镜扩展后的变换超出文档限制
+Expanded working grid exceeds source limit	扩展后的工作网格超出源图像限制
+Expand…	扩展…
+Expected package directory	需要一个工程包目录
+Export	导出
+Export Image	导出图像
+Export Image…	导出图像…
+Export Layer as PNG	将图层导出为 PNG
+Export Layer as PNG…	将图层导出为 PNG…
+Export Layers as PNGs	将图层导出为 PNG
+Export Layers as PNGs…	将多个图层导出为 PNG…
+Export background	导出背景
+Export background color	导出背景色
+Export cancelled. %1 of %2 PNG file(s) written.	导出已取消。已写入 %1 个 PNG 文件，共 %2 个。
+Export rows contain invalid premultiplied pixels	导出的像素行包含无效的预乘像素
+Exported %1	已导出 %1
+Exported %1 layers as PNG files	已将 %1 个图层导出为 PNG 文件
+Exporting layer %1 of %2	正在导出第 %1 个图层，共 %2 个
+Exporting layer 1 of %1	正在导出第 1 个图层，共 %1 个
+Exporting layer n of N	正在导出第 n 个图层，共 N 个
+Exposure	曝光度
+Exposure…	曝光度…
+Extract Depth	提取深度
+Extract Depth exceeds transient allocation budget	提取深度所需的临时内存超出上限
+Extract Depth needs the depth model	提取深度需要深度模型
+Extracting depth…	正在提取深度…
+Eye Dropper	吸管
+Eyedropper	吸管
+Eyedropper Options	吸管选项
+Failed writing GIF export	写入 GIF 导出文件失败
+Fault injection requires test trust opt-in	故障注入需要明确启用测试信任
+Feasibility	测试工程
+Feather	羽化
+Feather Selection	羽化选区
+Feather radius	羽化半径
+Feather…	羽化…
+Fetch loopback test update	获取本地回环测试更新
+File	文件
+File is not a GIF image	此文件不是 GIF 图像
+File name:	文件名：
+Files of type:	文件类型：
+Fill	填充
+Fill Mask	填充蒙版
+Fill canvas extension	填充画布扩展区域
+Fill color	填充颜色
+Fills	填充
+Fill…	填充…
+Film & Video	影片与视频
+Filter adjustment layers require format v16	滤镜调整图层需要版本 16 或更高版本的工程格式
+Filter cancelled	已取消滤镜操作
+Filter exceeds the 100-megapixel or 30000-pixel-side budget	滤镜处理范围超过 1 亿像素，或单边超过 30,000 像素
+Filter exceeds transient allocation budget	滤镜所需的临时内存超出上限
+Filter needs a valid image layer	请先选择有效的图像图层，再使用此滤镜
+Filter selection dimensions differ	滤镜选区尺寸不一致
+Filters	滤镜
+Finding foreground…	正在识别前景…
+Finish or cancel the current edit to import the image and open Camera Raw.	请先完成或取消当前编辑，再导入图像并打开 Camera Raw。
+Firmer color than Version 2. Primary shifts stay gentler than the current process.	比版本 2 的色彩更浓。原色的调整幅度仍小于当前版本。
+Fit Canvas	适合窗口
+Fixes	修复
+Flip Canvas Horizontal	水平翻转画布
+Flip Canvas Horizontally	水平翻转画布
+Flip Canvas Vertical	垂直翻转画布
+Flip Canvas Vertically	垂直翻转画布
+Flip H	水平翻转
+Flip Horizontal	水平翻转
+Flip Layer Horizontally	水平翻转图层
+Flip Layer Vertically	垂直翻转图层
+Flip V	垂直翻转
+Flip Vertical	垂直翻转
+Float	浮动
+Floating Selection	浮动选区
+Floating preview requires an active affine selection	浮动预览需要活动的仿射变换选区
+Flush staged payload	将暂存更新文件写入磁盘
+Flush update metadata	将更新元数据写入磁盘
+Focus Stack	焦点堆栈
+Focus Stack Images…	焦点堆栈…
+Focus stack cancelled	已取消焦点堆栈
+Focus stack exceeds the working memory budget	焦点堆叠所需内存超出上限
+Focus stack frames must have identical dimensions	焦点堆叠中的所有帧尺寸必须一致
+Focus stack images must all have the same dimensions	焦点堆叠中的所有图像尺寸必须一致
+Focus stacking accepts at most 16 images	焦点堆栈最多支持 16 张图像
+Focus stacking images…	正在进行焦点堆栈…
+Focus stacking needs at least two images	焦点堆叠至少需要两张图像
+Folder	图层组
+Folder cannot carry effects	文件夹不能包含效果
+Folder cannot carry image pixels	文件夹不能包含图像像素
+Folder cannot carry text	文件夹不能包含文本
+Folder duplication is not supported by this source operation	当前操作不支持复制图层组
+Folder nesting exceeds limit	文件夹嵌套层数超出限制
+Folder nesting too deep	图层组嵌套过深
+Folder opacity requires format v8	文件夹不透明度需要版本 8 或更高版本的工程格式
+Font runs require format v11	分段文字字体需要版本 11 或更高版本的工程格式
+Font style requires format v12	字体样式需要版本 12 或更高版本的工程格式
+Foreground	前景
+Foreground and background colors	前景色和背景色
+Foreground color	前景色
+Foreground inference returned an unexpected output shape	前景分割输出的形状不符合预期
+Foreground inference returned non-finite mask	前景分割返回的蒙版含有非有限值
+Foreground model hash does not match pinned conversion	前景分割模型的哈希值与指定版本不符
+Foreground preprocessing exceeds working buffer budget	前景预处理所需的缓冲区超出限制
+Foreground to Background	前景色到背景色
+Foreground to Transparent	前景色到透明
+Format	格式
+Forward	前进
+Foundation geometry requires two-number arrays	几何数据必须使用包含两个数字的数组
+Frame %1 · %2 ms	第 %1 帧 · %2 毫秒
+Frame delay:	帧延迟：
+Free	自由
+Free Transform	自由变换
+Freehand	自由手绘
+Freehand Lasso	自由套索
+From	起点
+Full HD · 1920 × 1080	全高清 · 1920 × 1080
+Full justification was imported as left alignment.	两端对齐的文字已按左对齐导入。
+Full justification was imported as left alignment.\n	两端对齐的文字已按左对齐导入。\n
+GIF Frame Delay	GIF 帧延迟
+GIF dimensions exceed format limit	GIF 尺寸超出格式限制
+GIF exceeds cumulative export budget	GIF 累计导出数据量超出限制
+GIF exceeds cumulative frame budget	GIF 各帧累计数据量超出限制
+GIF export exceeds the frame or pixel budget	导出 GIF 所需的帧数或像素数超过上限
+GIF frame dimensions differ	GIF 各帧尺寸不一致
+GIF frame exceeds decoder buffer limit	GIF 帧超出解码缓冲区限制
+GIF frame exceeds logical screen	GIF 帧超出逻辑屏幕范围
+GIF frame is not premultiplied	GIF 帧未进行 Alpha 预乘
+GIF frames	GIF 帧
+GIF frames exceed the import allocation budget	GIF 各帧超出导入操作的内存限额
+GIF frames exceed the remaining project pixel budget	GIF 各帧的总像素数超过工程剩余的像素限额
+GIF has no frames	GIF 不包含任何帧
+Gamma	伽马值
+Gaussian	高斯分布
+Gaussian Blur	高斯模糊
+Gaussian Blur…	高斯模糊…
+Geometry	几何
+Get PNG export metadata	获取 PNG 导出元数据
+Get PNG metadata	获取 PNG 元数据
+Get adapter	获取适配器
+Get adapter description	获取适配器描述
+Get frame source	获取帧来源
+Get normalized source	获取转换后的源图像
+Global	全局
+Global Luminance	全局明亮度
+Glow	辉光
+Glow Range	辉光范围
+Glow Spread	辉光扩散
+Glow Style	辉光样式
+Glow Warmth	辉光暖度
+Gradient	渐变
+Gradient (G)	渐变 (G)
+Gradient Map	渐变映射
+Gradient Map…	渐变映射…
+Gradient Mask	渐变蒙版
+Gradient colors	渐变颜色
+Gradient exceeds allocated pixel budget	渐变超出可分配的像素上限
+Gradient line	渐变线
+Gradient opacity	渐变不透明度
+Gradient opacity slider	渐变不透明度滑块
+Gradient outline	渐变轮廓
+Gradient preview	渐变预览
+Gradient requires an owned mask	应用渐变需要图层自身的蒙版
+Gradient requires editable image pixels	应用渐变需要可编辑的图像像素
+Gradient result transform exceeds limits	渐变结果的变换超出范围
+Gradient selection must match canvas	渐变选区必须与画布尺寸一致
+Gradient shape	渐变类型
+Gradient table overlaps pixels	渐变表与像素区域重叠
+Gradient virtual extent exceeds source limit	渐变的虚拟范围超出源图像限制
+Grain	颗粒
+Grain Roughness	颗粒粗糙度
+Grain Size	颗粒大小
+Grain amount	颗粒数量
+Grain origin	颗粒原点
+Grain roughness	颗粒粗糙度
+Grain scale	颗粒缩放比例
+Grain seed must be UInt32	颗粒随机种子必须是 32 位无符号整数
+Grain size	颗粒大小
+Grain…	颗粒…
+Graphics CPU worker limit must be0..16	图形处理的 CPU 工作线程上限必须在 0 至 16 之间
+Graphics batch count overflows worker cursor	图形批次数超出工作线程可处理的范围
+Gray	灰色
+Green	绿色
+Green Amount	绿色数量
+Green Hue	绿原色色相
+Green Hue High	绿色色相上限
+Green Hue Low	绿色色相下限
+Green Saturation	绿原色饱和度
+Green:	绿色：
+Greens	绿色
+Greens Luminance	绿色明亮度
+Greens Saturation	绿色饱和度
+Grid	网格
+Grid Color	网格颜色
+Grid Settings	网格设置
+Grid Settings…	网格设置…
+Grid brush	网格画笔
+Grid color	网格颜色
+Grid opacity	网格不透明度
+Grid path	网格路径
+Grid path close	关闭网格路径
+Grid path sink	网格路径接收器
+Grid spacing	网格间距
+Grid subdivisions	网格细分
+Group	组
+Group %1	组 %1
+Group Layers	图层编组
+Group Selected	将所选图层编组
+Group selected layers (Ctrl+G)	将所选图层编组 (Ctrl+G)
+Groups require format v2	图层组需要版本 2 或更高版本的工程格式
+Growing brush exceeds allocated bounds budget	画笔扩展范围超出分配上限
+Growing brush produced invalid layer geometry	画笔扩展后的图层几何信息无效
+Growing brush viewport source extent too large	画笔扩展视口的源范围过大
+Growing brush virtual extent exceeds source limit	画笔扩展的虚拟范围超出源图像限制
+Growing stroke already started	扩展描边已开始
+Growing stroke is finished	扩展描边已结束
+Growing stroke is not active	扩展描边尚未激活
+Guide brush	参考线画笔
+Guide count exceeds limit	参考线数量超出上限
+Guide label	参考线标签
+Guide label text	参考线标签文字
+Guide preview	参考线预览
+Guided	引导
+Guided filter epsilon must be positive	引导滤波器的正则化参数必须为正数
+Guided matte exceeds transient memory budget	引导抠图所需的临时内存超出限制
+Guides	参考线
+Guides require format v8	参考线需要版本 8 或更高版本的工程格式
+HD · 1280 × 720	高清 · 1280 × 720
+HDR adjustment callback required for layer	图层需要 HDR 调整回调
+HDR adjustment cancelled	已取消 HDR 调整
+HDR adjustment changed region size	HDR 调整改变了区域大小
+HDR alpha must be between zero and one	HDR 的 Alpha 值必须在 0 到 1 之间
+HDR color operation exceeds working memory budget	HDR 颜色处理所需内存超出上限
+HDR conversion cancelled	已取消 HDR 转换
+HDR conversion exceeds working memory budget	HDR 转换所需内存超出上限
+HDR decode exceeds working memory budget	HDR 解码所需内存超出可用额度
+HDR filter source grid changed	HDR 滤镜的源图像网格已更改
+HDR gradient exceeds working memory budget	HDR 渐变所需内存超出上限
+HDR image	HDR 图像
+HDR import grid is invalid	HDR 导入网格无效
+HDR operation cancelled	已取消 HDR 操作
+HDR pixels require EXR storage	HDR 像素必须以 EXR 格式存储
+HDR render cancelled	已取消 HDR 渲染
+HDR render exceeds working memory budget	HDR 渲染所需内存超出可用额度
+HDR sample is not finite or exceeds half-float range	HDR 采样值不是有限数或超出半精度浮点数范围
+HDR scale grid changed	HDR 缩放网格已更改
+HDR selection must match source grid	HDR 选区必须与源图像网格一致
+HEIC ICC profile too large	HEIC 的 ICC 配置文件过大
+HEIC decoding failed	HEIC 解码失败
+HEIC file exceeds encoded input budget	HEIC 文件超出编码输入大小限制
+HEIC transient pixel budget exceeded	HEIC 解码临时像素数超出限制
+HTML:	HTML：
+Halation	光晕
+Hand	抓手
+Hand (H)	抓手 (H)
+Hand Tool	抓手工具
+Hard Light	强光
+Hard Mix	实色混合
+Hardness	硬度
+Hardness black dash	硬度指示黑色虚线
+Hardness white dash	硬度指示白色虚线
+Haze	雾气
+Heal	修复画笔
+Heal (J)	修复 (J)
+Healing mode	修复模式
+Healing opacity	修复不透明度
+Height	高度
+Height in %1	高度（%1）
+Height in centimeters	高度（厘米）
+Height in inches	高度（英寸）
+Height in millimeters	高度（毫米）
+Height in pixels	高度（像素）
+Help	帮助
+Hex color	十六进制颜色
+Hexagon	六边形
+Hide	隐藏
+Hide %1	隐藏%1
+Hide All	隐藏全部
+Hide Details...	隐藏详情…
+Hide Layer	隐藏图层
+Hide Layers	隐藏图层
+High quality	高质量
+Highlight Priority	高光优先
+Highlight clipping	高光溢出
+Highlights	高光
+Highlights Color	高光颜色
+Highlights Luminance	高光明亮度
+Highlights color	高光颜色
+Histogram	直方图
+Histogram cancelled	已取消直方图计算
+Histogram weighted by opacity and selection	按不透明度和选区加权的直方图
+History nesting limit exceeded	历史记录的嵌套层级超出上限
+Home	主页
+Horizontal	水平
+Horizontal Centers	水平居中对齐
+Horizontal Spacing	水平分布间距
+Horizontal guide %1	水平参考线 %1
+How big the light is	控制光源大小
+How bright the beams are	控制光束亮度
+How far from the light the beams reach	控制光束从光源延伸的距离
+How far into the scene the haze begins: low reaches up to the camera, high leaves all but the farthest parts clear	控制雾气开始出现的距离。值越低，雾气越靠近相机；值越高，雾气越集中在远处。
+How much the beams break up into separate shafts	控制光线分散为独立光束的程度
+How thick the air is: haze lit by the light, thinner in front of the subject	控制光线照亮的雾气浓度，主体前方的雾气较淡。
+Hue	色相
+Hue Shift	色相偏移
+Hue adjustment exceeds source limits	色相调整超出源图像限制
+Hue band handle angles	色带滑块角度
+Hue dictionary must use Swift enum-key array form	色相字典必须采用 Swift 枚举键数组格式
+Hue range before and after spectrum with four band handles	调整前后的色相范围与四个色带滑块
+Hue/Saturation	色相/饱和度
+Hue/Saturation…	色相/饱和度…
+Hue:	色相：
+ICC profiles	ICC 配置文件
+Ignore	忽略
+Image	图像
+Image Size	图像大小
+Image Size…	图像大小…
+Image canvas	图像画布
+Image codec health check failed	图像编解码器自检失败
+Image decode failed	图像解码失败
+Image decoder is required	需要图像解码器
+Image exceeds dimensions, pixel, or allocation budget	图像超出尺寸、像素数或内存分配限制
+Image exceeds the remaining import allocation budget	图像超出导入操作的剩余内存限额
+Image exceeds transient allocation budget	图像超出临时内存分配限制
+Image export cancelled	已取消图像导出
+Image export requires a regular file	图像必须导出到常规文件
+Image export supports canvases up to 100 megapixels and 30,000 pixels per side.	图像导出支持最多 1 亿像素的画布，单边最长 30,000 像素。
+Image filename cannot be made absolute	无法将图像文件名转换为绝对路径
+Image filename component is empty, too long, or ends with a dot/space	图像路径中有名称为空、过长或以句点或空格结尾
+Image filename contains reserved characters or an alternate data stream	图像文件名包含保留字符或备用数据流
+Image filename exceeds the extended Win32 length limit	图像文件名超出 Win32 扩展路径的长度上限
+Image filename is empty or contains NUL	图像文件名为空或含有空字符
+Image filename must include a file component	图像路径必须包含文件名
+Image filename uses a reserved DOS device name	图像文件名使用了保留的 DOS 设备名
+Image filenames cannot address a device namespace	图像文件名不能指向设备命名空间
+Image import cancelled	已取消导入图像
+Image operation cancelled	已取消图像操作
+Image path leaves its drive or UNC share	图像路径超出其所在驱动器或 UNC 共享目录
+Image/mask size mismatch	图像与蒙版的大小不符
+Images	图像
+Import	导入
+Import HDR Image	导入 HDR 图像
+Import Image	导入图像
+Import Images	导入图像
+Import Images…	导入图像…
+Import Image…	导入图像…
+Import PDF	导入 PDF
+Import PSD	导入 PSD
+Import RAW Image	导入 RAW 图像
+Import a file or add a blank layer.	导入文件或添加空白图层。
+Import image	导入图像
+Import, then open the Camera Raw Filter	导入后打开 Camera Raw 滤镜
+Imported	已导入
+Imported %1 image(s)	已导入 %1 张图像
+Imported %1 layer(s).	已导入 %1 个图层。
+Imported the merged image.	已导入合并图像。
+Imported the merged image.\n	已导入合并图像。\n
+Importing images…	正在导入图像…
+Improvements	改进
+Inches	英寸
+Incomplete 16-bit CMYK PSD channels	16 位 CMYK PSD 通道不完整
+Incomplete CMYK PSD channels	CMYK PSD 通道不完整
+Incomplete focus stack host	焦点堆栈组件不完整
+Incomplete import host	导入组件不完整
+Incomplete last-filter job	上次使用的滤镜任务不完整
+Incomplete layer-copy host	图层复制组件不完整
+Incomplete merge host	合并操作的运行环境不完整
+Incomplete update metadata	更新元数据不完整
+Incomplete workspace drop host	工作区拖放组件不完整
+Initialize COM	初始化 COM
+Initialize PDF image encoder	初始化 PDF 图像编码器
+Initialize PDF image frame	初始化 PDF 图像帧
+Initialize STA apartment (HRESULT 0x	初始化 STA 单元（HRESULT 0x
+Initialize encoder	初始化编码器
+Initialize export COM apartment	初始化导出操作的 COM 单元
+Initialize frame	初始化帧
+Initialize preview sRGB context	初始化预览 sRGB 上下文
+Initialize sRGB context	初始化 sRGB 上下文
+Initialize scanline encoder without image cache	初始化不使用图像缓存的扫描行编码器
+Initialize streaming export frame	初始化流式导出帧
+Inner Glow	内发光
+Inner Shadow	内阴影
+Input %1  |  Output %2	输入 %1  |  输出 %2
+Input black	输入黑场
+Input white	输入白场
+Inside	内部
+Inspect install directory	检查安装目录
+Inspect staged payload	检查暂存的更新文件
+Inspect update file	检查更新文件
+Inspect update lock	检查更新锁
+Install Update	安装更新
+Install paths must be ordinary directories, without reparse points	安装路径必须是普通目录，不能包含重解析点
+Install root must be a local app directory	安装根目录必须是本地应用程序目录
+Installed application health check failed	已安装的应用程序自检失败
+Installed font faces	已安装的字体
+Installed payload exceeds signed size	已安装的更新文件超出签名指定的大小
+Installed payload signature/hash verification failed	已安装的更新文件未通过签名或哈希验证
+Installing and verifying the signed update…	正在安装并验证已签名的更新…
+Integer expected	需要整数
+Intensity	强度
+Interlaced	交错
+Invalid 16-bit image	16 位图像无效
+Invalid 16-bit layer pixels	16 位图层像素无效
+Invalid Auto Levels mode	自动色阶模式无效
+Invalid CMYK ICC tag bounds	CMYK ICC 标签范围无效
+Invalid CMYK ICC tag table	CMYK ICC 标签表无效
+Invalid CMYK PSD channel length	CMYK PSD 通道长度无效
+Invalid CMYK conversion buffers	CMYK 转换缓冲区无效
+Invalid CMYK export buffers	CMYK 导出缓冲区无效
+Invalid CMYK layer info length	CMYK 图层信息长度无效
+Invalid CMYK preview buffers	CMYK 预览缓冲区无效
+Invalid CMYK profile asset	CMYK 配置文件资源无效
+Invalid CMYK profile hash	CMYK 配置文件的哈希值无效
+Invalid CMYK profile name	CMYK 配置文件名称无效
+Invalid Camera Raw scope source	Camera Raw 示波器数据源无效
+Invalid Camera Raw shadow image	Camera Raw 阴影图像无效
+Invalid Camera Raw source	Camera Raw 源图像无效
+Invalid Curves channels	曲线通道无效
+Invalid EXR alpha	EXR 的 Alpha 值无效
+Invalid EXR color	EXR 颜色值无效
+Invalid EXR file offset	EXR 文件偏移量无效
+Invalid EXR image windows	EXR 图像窗口无效
+Invalid EXR output offset	EXR 输出偏移量无效
+Invalid Extract Depth size	提取深度的尺寸无效
+Invalid GIF frame buffer	GIF 帧缓冲区无效
+Invalid GIF frame count	GIF 帧数无效
+Invalid GIF frame dimensions or duration	GIF 帧尺寸或时长无效
+Invalid GIF metadata type	GIF 元数据类型无效
+Invalid GIF palette	GIF 调色板无效
+Invalid GIF restore state	GIF 恢复状态无效
+Invalid HDR filter source	HDR 滤镜源图像无效
+Invalid HDR image storage	HDR 图像存储格式无效
+Invalid HDR merge tile	HDR 合并图块无效
+Invalid HDR render region	HDR 渲染区域无效
+Invalid HDR source	HDR 源图像无效
+Invalid ICC conversion input	ICC 转换的输入无效
+Invalid JPEG mode	JPEG 模式无效
+Invalid JPEG output profile	JPEG 输出配置文件无效
+Invalid JSON metadata	JSON 元数据无效
+Invalid JSON object	JSON 对象无效
+Invalid Levels channel	色阶通道无效
+Invalid Levels handle	色阶控制柄无效
+Invalid Levels histogram	色阶直方图无效
+Invalid Levels preview source	色阶预览源无效
+Invalid Levels range	色阶范围无效
+Invalid Levels sample mode	色阶取样模式无效
+Invalid Levels sampling geometry	色阶取样几何信息无效
+Invalid Levels settings	色阶设置无效
+Invalid Levels source raster	色阶源栅格无效
+Invalid PDF export scale	PDF 导出缩放比例无效
+Invalid PDF export settings	PDF 导出设置无效
+Invalid PDF page placement	PDF 页面放置位置无效
+Invalid PDF rasterization resolution	PDF 栅格化分辨率无效
+Invalid PSD ICC profile	PSD 的 ICC 配置文件无效
+Invalid PSD PackBits row	PSD PackBits 行无效
+Invalid PSD blend signature	PSD 混合模式签名无效
+Invalid PSD channel length	PSD 通道长度无效
+Invalid PSD resource bounds	PSD 资源范围无效
+Invalid PSD resource section	PSD 资源段无效
+Invalid PSD resource signature	PSD 资源签名无效
+Invalid Photoshop artboard descriptor	Photoshop 画板描述符无效
+Invalid Photoshop folder hierarchy	Photoshop 图层组层级无效
+Invalid Photoshop header	Photoshop 文件头无效
+Invalid RAW development settings	RAW 显影设置无效
+Invalid RGB conversion buffers	RGB 转换缓冲区无效
+Invalid RGBA buffer	RGBA 缓冲区无效
+Invalid RGBA buffer stride or storage	RGBA 缓冲区的行跨度或存储无效
+Invalid RSA3072 update signature size	RSA-3072 更新签名大小无效
+Invalid Radiance HDR header	Radiance HDR 文件头无效
+Invalid Rim Light image or subject mask	轮廓光图像或主体蒙版无效
+Invalid UUID	UUID 无效
+Invalid Volumetric Light depth map	体积光的深度图无效
+Invalid Volumetric Light depth size	体积光的深度图尺寸无效
+Invalid Volumetric Light image	体积光图像无效
+Invalid Volumetric Light position	体积光位置无效
+Invalid Volumetric Light subject mask	体积光的主体蒙版无效
+Invalid WIC selection stride	WIC 选区行跨度无效
+Invalid adjustment JSON	调整设置的 JSON 数据无效
+Invalid adjustment layer	调整图层无效
+Invalid adjustment preview size	调整预览尺寸无效
+Invalid adjustment region	调整区域无效
+Invalid animated GIF layer	GIF 动画图层无效
+Invalid animated layer	动画图层无效
+Invalid animation frame	动画帧无效
+Invalid animation frame count	动画帧数无效
+Invalid animation frame filename	动画帧文件名无效
+Invalid animation frame tiles	动画帧的图块无效
+Invalid base64 metadata	Base64 元数据无效
+Invalid bounded cursor region	光标区域超出有效范围
+Invalid bounded non-adjustment render patch	非调整图层的局部渲染区域无效
+Invalid brush canvas	画笔画布无效
+Invalid brush layer transform	画笔图层变换无效
+Invalid brush mapping	画笔映射无效
+Invalid brush mask	画笔蒙版无效
+Invalid brush segment	画笔描边分段无效
+Invalid brush segment dynamics	画笔描边分段的动态参数无效
+Invalid brush settings	画笔设置无效
+Invalid brush source tiles	画笔源图块无效
+Invalid brush tile storage	画笔图块数据无效
+Invalid canvas dimensions or anchor	画布尺寸或定位点无效
+Invalid canvas offset	画布偏移量无效
+Invalid canvas size	画布大小无效
+Invalid canvas unit	画布单位无效
+Invalid channel source	通道来源无效
+Invalid clipping dependency	剪贴蒙版的依赖关系无效
+Invalid clipping graph	剪贴蒙版的依赖关系无效
+Invalid clipping source	剪贴蒙版来源无效
+Invalid clone cursor bitmap extent	仿制图章光标位图尺寸无效
+Invalid clone cursor preview	仿制图章光标预览无效
+Invalid color range	颜色范围无效
+Invalid copy position	复制位置无效
+Invalid corner radius	圆角半径无效
+Invalid crop aspect ratio	裁剪宽高比无效
+Invalid crop rectangle	裁剪矩形无效
+Invalid crop resize handle	裁剪缩放控制柄无效
+Invalid crop snap handle	裁剪吸附控制柄无效
+Invalid crop viewport	无效的裁剪视口
+Invalid curve	曲线无效
+Invalid curve channel	曲线通道无效
+Invalid curve control point	曲线控制点无效
+Invalid curve point	曲线控制点无效
+Invalid curve point index	曲线控制点索引无效
+Invalid curve points	曲线控制点集合无效
+Invalid curve settings	曲线设置无效
+Invalid decoded HEIC stride	HEIC 解码后的行跨度无效
+Invalid deep adjustment source	高位深调整源无效
+Invalid deep image alpha	高位深图像的 Alpha 值无效
+Invalid deletion choice	删除选项无效
+Invalid depth input image	深度估计输入图像无效
+Invalid distortion geometry	扭曲几何信息无效
+Invalid distortion mask	扭曲蒙版无效
+Invalid distortion raster	扭曲栅格无效
+Invalid distortion target	扭曲目标无效
+Invalid document CMYK profile	文档的 CMYK 配置文件无效
+Invalid document dimensions or resolution	文档尺寸或分辨率无效
+Invalid document point	文档坐标点无效
+Invalid document resolution	文档分辨率无效
+Invalid document thumbnail dimensions	文档缩略图尺寸无效
+Invalid downsample device scale	降采样的设备缩放比例无效
+Invalid downsample source extent	降采样源范围无效
+Invalid downsample tile storage	降采样图块数据无效
+Invalid embedded CMYK profile size	嵌入的 CMYK 配置文件大小无效
+Invalid existing document pixel budget	当前文档的像素上限无效
+Invalid existing raster extent	现有栅格图像尺寸无效
+Invalid export settings	导出设置无效
+Invalid feather radius	羽化半径无效
+Invalid filter placement	滤镜位置无效
+Invalid filter preview scale	滤镜预览比例无效
+Invalid focus stack shift range	焦点堆叠的偏移范围无效
+Invalid folder hierarchy	图层组层级无效
+Invalid folder properties	文件夹属性无效
+Invalid font	字体无效
+Invalid font run	字体区段无效
+Invalid font style	字体样式无效
+Invalid geometry coordinate	几何坐标无效
+Invalid gradient endpoint	渐变端点无效
+Invalid gradient gray input	渐变灰度输入无效
+Invalid gradient image input	渐变图像输入无效
+Invalid gradient selection	渐变选区无效
+Invalid gradient settings	渐变设置无效
+Invalid gradient source dimensions	渐变源尺寸无效
+Invalid gray coverage storage	灰度覆盖数据无效
+Invalid gray downsample storage	灰度降采样数据无效
+Invalid growing brush settings	画笔扩展设置无效
+Invalid growing brush source grid	画笔扩展的源网格无效
+Invalid growing brush target	画笔扩展目标无效
+Invalid growing brush viewport	画笔扩展视口无效
+Invalid guide	参考线无效
+Invalid guided filter shape or radius	引导滤波器的形状或半径无效
+Invalid histogram weight	直方图权重无效
+Invalid hue band handle	色带控制柄无效
+Invalid hue coordinate	色相坐标无效
+Invalid hue dictionary	色相字典无效
+Invalid hue dictionary value	色相字典中的值无效
+Invalid hue range	色相范围无效
+Invalid hue range name	色相范围名称无效
+Invalid hue sample mode	色相取样模式无效
+Invalid hue settings	色相设置无效
+Invalid image dimensions or resolution	图像尺寸或分辨率无效
+Invalid image drop point	图像拖放位置无效
+Invalid image filename	图像文件名无效
+Invalid immutable sampling source	只读采样源无效
+Invalid immutable tile storage	只读图块数据无效
+Invalid install state	安装状态无效
+Invalid layer list move	图层列表中的移动位置无效
+Invalid layer metadata	图层元数据无效
+Invalid layer name	图层名称无效
+Invalid layer opacity	图层不透明度无效
+Invalid layer render preview	图层渲染预览无效
+Invalid layer transform	图层变换无效
+Invalid line cap	线端样式无效
+Invalid line endpoint	直线端点无效
+Invalid line shape	直线形状无效
+Invalid line style	线型无效
+Invalid line style or cap	线型或线端样式无效
+Invalid live-mask chain	动态蒙版链无效
+Invalid live-mask endpoint	动态蒙版端点无效
+Invalid mask	蒙版无效
+Invalid mask filename or version	蒙版文件名或版本无效
+Invalid mask pixels	蒙版像素无效
+Invalid mask storage	蒙版数据无效
+Invalid mask stride or storage	蒙版行跨度或存储无效
+Invalid mirror transform	镜像变换无效
+Invalid or truncated Radiance HDR pixels	Radiance HDR 像素无效或不完整
+Invalid original brush raster	原始画笔栅格无效
+Invalid original canvas dimensions	原始画布尺寸无效
+Invalid palette RGB	调色板的 RGB 值无效
+Invalid payload SHA256	更新文件的 SHA-256 值无效
+Invalid payload entry	更新文件条目无效
+Invalid permanent brush pressure cap	已提交的画笔压力上限无效
+Invalid permanent brush state	已提交的画笔状态无效
+Invalid perspective corners	透视角点无效
+Invalid picker HSB	拾色器的 HSB 值无效
+Invalid pixel edit geometry	像素编辑的几何信息无效
+Invalid pixel edit grid	像素编辑网格无效
+Invalid premultiplied export pixels	导出的预乘像素无效
+Invalid print unit	打印单位无效
+Invalid prism copies	棱镜副本数无效
+Invalid project destination	工程的目标位置无效
+Invalid project format	工程格式无效
+Invalid raster patch	栅格补丁无效
+Invalid raster stride or extent overflow	栅格行跨度无效或范围溢出
+Invalid raster tile storage	栅格图块数据无效
+Invalid reduction cache budget	缩小缓存容量上限无效
+Invalid reduction grid	缩小网格无效
+Invalid render region	渲染区域无效
+Invalid retained blur margin	保留的模糊边距无效
+Invalid retouch canvas dimensions	修饰画布尺寸无效
+Invalid retouch mask storage	修饰蒙版存储无效
+Invalid retouch mode	修饰模式无效
+Invalid retouch tile array	修饰图块数组无效
+Invalid retouch tip	修饰笔尖无效
+Invalid retouch transform	修饰变换无效
+Invalid sample ring position	取样环位置无效
+Invalid sampled composite	合成图像的取样值无效
+Invalid sampled coverage	采样覆盖范围无效
+Invalid scaled render region	缩放后的渲染区域无效
+Invalid scaled tile offset	缩放后的图块偏移量无效
+Invalid selected layer mask	所选图层的蒙版无效
+Invalid selected pixel storage	所选像素的数据无效
+Invalid selection affine matrix	选区仿射矩阵无效
+Invalid selection coordinate	选区坐标无效
+Invalid selection coverage	选区覆盖范围无效
+Invalid selection cursor scale	选区光标缩放比例无效
+Invalid selection dimensions	选区尺寸无效
+Invalid selection expansion	选区扩展量无效
+Invalid selection mapping	选区映射无效
+Invalid selection mirror axis	选区镜像轴无效
+Invalid selection outline transform	选区轮廓变换无效
+Invalid selection rectangle	选区矩形无效
+Invalid selection view transform	选区视图变换无效
+Invalid shape color	形状颜色无效
+Invalid shape kind	形状类型无效
+Invalid shape placement	形状位置无效
+Invalid shape preview transform	形状预览变换无效
+Invalid shape radius	形状半径无效
+Invalid shape rectangle	形状矩形无效
+Invalid shape smoothing	形状平滑度无效
+Invalid shape stroke	形状描边无效
+Invalid shape stroke field:	形状描边字段无效：
+Invalid shape stroke field: %1	形状描边字段无效：%1
+Invalid shape style JSON	形状样式的 JSON 数据无效
+Invalid shape transform	形状变换无效
+Invalid sharpness radius	锐度半径无效
+Invalid source raster	源栅格无效
+Invalid source selection storage	源选区数据无效
+Invalid sparse pixel coordinate	稀疏像素坐标无效
+Invalid sparse row-copy coordinates	稀疏行拷贝坐标无效
+Invalid sparse sample origin	稀疏采样起点无效
+Invalid star points	星芒数量无效
+Invalid straight RGB sample	未预乘的 RGB 采样值无效
+Invalid streaming image export settings	流式图像导出设置无效
+Invalid styled line	线条样式无效
+Invalid test cancellation option	测试取消选项无效
+Invalid text	无效的文字
+Invalid text alpha	文本的 Alpha 值无效
+Invalid text layer	文本图层无效
+Invalid thumbnail box	缩略图显示区域无效
+Invalid traced selection	描摹选区无效
+Invalid traced selection loop	描摹选区的闭合路径无效
+Invalid transform	变换无效
+Invalid transform overlay	变换叠加层无效
+Invalid update envelope size	更新包封装大小无效
+Invalid viewport or tile budget	视口或图块容量上限无效
+Invalid viewport render preview	视口渲染预览无效
+Invalid vignette frame	暗角边框无效
+Invalid virtual image transfer limits	虚拟图像传输限制无效
+Inverse	反向选择
+Invert	反相
+Invert…	反相…
+Italic	斜体
+Item %1: %2	第 %1 项：%2
+JPEG codec does not support bounded native preview downscaling	JPEG 编解码器不支持在指定尺寸内缩小预览
+JPEG decoder cannot provide bounded CMYK preview pixels	JPEG 解码器无法提供指定尺寸内的 CMYK 预览像素
+JPEG encoding mode	JPEG 编码模式
+JPEG mode	JPEG 模式
+JPEG optimized and progressive modes exceed the 512 MiB coefficient budget for this canvas.	对于此画布，JPEG 优化和渐进模式所需的系数存储空间超过 512 MiB 限制。
+JPEG preview exceeds the bounded decode budget	JPEG 预览超出解码限制
+JPEG quality	JPEG 品质
+Journal target does not match	保存日志中的目标不匹配
+Keep Subject Clear	保持主体清晰
+Keep the subject clear of the haze; off, it is hazed by its own distance, so a figure far off is misted	让主体免受雾气影响。关闭后，主体会随距离增加而逐渐隐入雾中。
+Keyboard Shortcuts	键盘快捷键
+Keyboard Shortcuts…	键盘快捷键…
+Lasso	套索
+Lasso (L)	套索 (L)
+Lasso kind	套索类型
+Last Filter	上次使用的滤镜
+Last Filter:	上次使用的滤镜：
+Last Filter: %1	上次使用的滤镜：%1
+Last Filter: Add Noise	上次使用的滤镜：添加杂色
+Last Filter: Bloom	上次使用的滤镜：泛光
+Last Filter: Camera Raw Filter	上次使用的滤镜：Camera Raw 滤镜
+Last Filter: Content-Aware Fill	上次使用的滤镜：内容识别填充
+Last Filter: Dither	上次使用的滤镜：抖动
+Last Filter: Gaussian Blur	上次使用的滤镜：高斯模糊
+Last Filter: Lens Correction	上次使用的滤镜：镜头校正
+Last Filter: Lens Effects	上次使用的滤镜：镜头效果
+Last Filter: Motion Blur	上次使用的滤镜：动感模糊
+Last Filter: Progressive Blur	上次使用的滤镜：渐进模糊
+Last Filter: RGB Split	上次使用的滤镜：RGB 分离
+Last Filter: Reduce Noise	上次使用的滤镜：减少杂色
+Last Filter: Rim Light	上次使用的滤镜：轮廓光
+Last Filter: Scanlines	上次使用的滤镜：扫描线
+Last Filter: Sharpen	上次使用的滤镜：锐化
+Last Filter: Tonal Contrast	上次使用的滤镜：色调对比度
+Last Filter: Vignette	上次使用的滤镜：暗角
+Last Filter: Volumetric Light	上次使用的滤镜：体积光
+Later	稍后
+Launch installed application	启动已安装的应用程序
+Layer	图层
+Layer %1	图层 %1
+Layer 1	图层 1
+Layer Blend Mode	图层混合模式
+Layer Centers	图层中心
+Layer Edges	图层边缘
+Layer Mask	图层蒙版
+Layer Opacity	图层不透明度
+Layer Visibility	图层可见性
+Layer baking exceeds retained memory budget	应用图层效果所需的保留内存超出限额
+Layer blend mode	图层混合模式
+Layer cannot be dropped here	无法将图层放在此处
+Layer cannot be placed there	无法将图层放到该位置
+Layer count exceeds limit	图层数量超出限制
+Layer editing target	图层编辑目标
+Layer height	图层高度
+Layer is no longer a live shape	图层已不再是可编辑形状
+Layer list	图层列表
+Layer opacity	图层不透明度
+Layer operation cancelled	已取消图层操作
+Layer operation exceeds raster dimensions	图层操作超出栅格尺寸限制
+Layer operation exceeds working memory budget	图层操作所需的工作内存超出限额
+Layer records could not be imported; only the merged image may be available:	无法导入图层记录，可能只有合并图像可用：
+Layer records could not be imported; only the merged image may be available: %1	无法导入图层记录，可能只有合并图像可用：%1
+Layer records were skipped:	已跳过图层记录：
+Layer records were skipped: %1	已跳过图层记录：%1
+Layer to export is missing	找不到要导出的图层
+Layer via Copy	通过拷贝新建图层
+Layer width	图层宽度
+Layers	图层
+Layers panel icon %s is missing	未找到图层面板图标 %s
+Layers panel icon %s uses unsupported SVG element <%s>	图层面板图标 %s 使用了不支持的 SVG 元素 <%s>
+Layout Grid	布局网格
+Layout grid brush	布局网格画笔
+Layout grid minor brush	布局网格次线画笔
+Leading	行距
+Left	左
+Left Edges	左对齐
+Left and Right change saturation. Up and Down change brightness. Hold Shift for ten percent.	按左右方向键调整饱和度，上下方向键调整亮度。按住 Shift 时每次调整 10%。
+Legal · 8.5 × 14 in	美式法律用纸 · 8.5 × 14 英寸
+Length	长度
+Lens Correction	镜头校正
+Lens Correction…	镜头校正…
+Lens Effects	镜头效果
+Lens Effects adjustments require format v22	“镜头效果”调整需要版本 22 或更高版本的工程格式
+Lens Effects full-image preview exceeds working memory budget	“镜头效果”全图预览所需的工作内存超出限额
+Lens Effects full-image render exceeds working memory budget	“镜头效果”全图渲染所需的工作内存超出限额
+Lens Effects settings required	缺少“镜头效果”设置
+Lens Effects…	镜头效果…
+Lens Vignette	镜头暗角
+Lens Vignette Midpoint	镜头暗角中点
+Lens coefficient outside [-1,1]	镜头系数超出 −1 至 1 的范围
+Lens correction	镜头校正
+Lens correction is unavailable: the LibRaw decoder used here applies no lens profile.	镜头校正不可用，当前 LibRaw 解码器未应用镜头配置文件。
+Lens source and destination overlap	镜头校正源区域和目标区域重叠
+Lens source/destination strides differ	镜头校正源区域和目标区域的行跨度不一致
+Letter · 8.5 × 11 in	美式信纸 · 8.5 × 11 英寸
+Levels	色阶
+Levels histogram selection must match source grid	色阶直方图选区必须与源图像网格一致
+Levels needs four ranges	色阶需要四个范围
+Levels requires four channels	色阶调整需要四个通道
+Levels table outside [0,1]	色阶表中的值超出 0 至 1 的范围
+Levels table overlaps pixels	色阶表与像素区域重叠
+Levels…	色阶…
+Light	光照
+Light %1	光源 %1
+Light %1 angle	光源 %1 角度
+Light %1 choke	光源 %1 阻塞
+Light %1 color	光源 %1 颜色
+Light %1 strength	光源 %1 强度
+Light %1 width	光源 %1 宽度
+Light 1	光源 1
+Light 1 angle	光源 1 角度
+Light 1 choke	光源 1 阻塞
+Light 1 color	光源 1 颜色
+Light 1 strength	光源 1 强度
+Light 1 width	光源 1 宽度
+Light 2	光源 2
+Light 2 angle	光源 2 角度
+Light 2 choke	光源 2 阻塞
+Light 2 color	光源 2 颜色
+Light 2 strength	光源 2 强度
+Light 2 width	光源 2 宽度
+Light 3	光源 3
+Light 3 angle	光源 3 角度
+Light 3 choke	光源 3 阻塞
+Light 3 color	光源 3 颜色
+Light 3 strength	光源 3 强度
+Light 3 width	光源 3 宽度
+Light Italic	细斜体
+Light color	光源颜色
+Lighten	变亮
+Lightness	明度
+Lights	光源数量
+Limited to the selection	仅限选区
+Line	直线
+Line %1 px	直线 %1 px
+Line %1 × %2 px	直线 %1 × %2 px
+Line cap	线端
+Line draft stroke	直线预览描边
+Line shapes cannot carry a stroke	线条形状不能带有描边
+Line style	线型
+Line width	线宽
+Linear	线性
+Linear Burn	线性加深
+Linear Dodge	线性减淡
+Linear Dodge (Add)	线性减淡（添加）
+Linear Light	线性光
+Linear histogram with automatic vertical scaling. Tall spikes may extend beyond the graph; all tones from 0 to 255 remain included.	线性直方图会自动缩放纵轴。较高的峰值可能超出图表范围，但仍包含 0 到 255 的所有色调。
+Linear runs along the line; Radial spreads out from the start point	线性渐变沿直线过渡，径向渐变从起点向外扩散
+Link	链接
+Link / Unlink Mask	链接或取消链接蒙版
+Link Layer Mask	链接图层蒙版
+Link Mask	链接蒙版
+Link mask	链接蒙版
+Link mask:	链接蒙版：
+Link mask: %1	链接蒙版：%1
+Liquify	液化
+Live layer preview requires a Layer-based retouch session	实时图层预览需要基于图层的修饰操作
+Live masks require format v5	动态蒙版需要版本 5 或更高版本的工程格式
+Load Layer Selection	载入图层选区
+Load Mask Selection	载入蒙版选区
+Load Profile…	载入配置文件…
+Load Windows sRGB profile	加载 Windows sRGB 配置文件
+Loading histogram...	正在加载直方图…
+Loading histogram…	正在加载直方图…
+Local depth model is missing	缺少本地深度估计模型
+Local foreground model is missing	缺少本地前景分割模型
+Lock PDF source canvas	锁定 PDF 源画布
+Lock aspect ratio	锁定宽高比
+Lock update installation	锁定更新安装
+Long Dash	长虚线
+Long Dash Dot	长点划线
+Look in:	查找范围：
+Lorem Ipsum	示例文字
+Lower Layer	图层下移
+Luminance	明亮度
+Luminance Contrast	明度对比度
+Luminance Detail	明度细节
+Luminance Noise	明度杂色
+Luminance Shift	明亮度偏移
+Luminosity	明度
+Mac-style title bar	Mac 风格标题栏
+Magenta	洋红
+Magenta-Green	洋红-绿色
+Magenta-Green value	洋红-绿色数值
+Magentas	洋红
+Magentas Luminance	洋红明亮度
+Magentas Saturation	洋红饱和度
+Magic	魔棒
+Magic Wand	魔棒
+Magic wand	魔棒
+Maintained by	维护者为
+Major spacing	主网格间距
+Malformed PNG end	PNG 结尾格式错误
+Malformed RAW file (memory image: %1)	RAW 文件格式错误（读取内存图像时出错：%1）
+Malformed RAW file (open: %1)	RAW 文件格式错误（打开时出错：%1）
+Malformed RAW file (process: %1)	RAW 文件格式错误（处理时出错：%1）
+Malformed RAW file (unpack: %1)	RAW 文件格式错误（解包时出错：%1）
+Malformed or unsupported adjustment settings	调整设置格式错误或不受支持
+Map staging buffer	映射暂存缓冲区
+Marquee	选框
+Marquee (M)	选框 (M)
+Marquee shape	选框形状
+Mask	蒙版
+Mask PNG has transparency	蒙版 PNG 含有透明度信息
+Mask and guide dimensions differ	蒙版与引导图像的尺寸不符
+Mask background	蒙版背景色
+Mask decode failed	蒙版解码失败
+Mask enabled flag without mask	蒙版已标记为启用，但找不到蒙版
+Mask exceeds image limits	蒙版超出图像限制
+Mask foreground	蒙版前景色
+Mask placement without mask	已设置蒙版位置，但找不到蒙版
+Mask stride or data invalid	蒙版行跨度或数据无效
+Masking	蒙版
+Master	全图
+Materializing a full warp canvas exceeds the raster budget; use livePreview	生成完整的变形画布超出栅格限额，请使用实时预览
+Maximize	最大化
+Maximize or restore window	最大化或还原窗口
+Mb	MB
+Medium	中等
+Medium Contrast	中等对比度
+Menu	菜单
+Merge Down	向下合并
+Merge Group	合并组
+Merge Layers	合并图层
+Merge renderer returned invalid dimensions	合并渲染器返回的尺寸无效
+Merged image transparency could not be read.	无法读取合并图像的透明度信息。
+Merged image transparency could not be read.\n	无法读取合并图像的透明度信息。\n
+Merged image was skipped:	已跳过合并图像：
+Merged image was skipped: %1	已跳过合并图像：%1
+Merging layers…	正在合并图层…
+Metadata integer outside limits	元数据整数超出范围
+Metadata integer required	元数据需要整数
+Metadata string required	元数据需要字符串
+Midpoint	中点
+Midtones	中间调
+Midtones Luminance	中间调明亮度
+Millimeters	毫米
+Minimize	最小化
+Minimize window	最小化窗口
+Mirrored transform exceeds project limits	镜像变换超出工程限制
+Missing	缺失
+Missing 16-bit retouch source	缺少 16 位修饰源
+Missing CMYK profile asset	缺少 CMYK 配置文件
+Missing Curves settings	缺少曲线设置
+Missing Levels settings	缺少色阶设置
+Missing animation frame	缺少动画帧
+Missing brush batch tile	缺少批量处理的画笔图块
+Missing curve coordinates	缺少曲线坐标
+Missing distortion tile	缺少扭曲图块
+Missing downsample image	缺少降采样图像
+Missing downsample mask	缺少降采样蒙版
+Missing graphics batch callback	缺少图形批处理回调
+Missing hue settings boolean	色相设置缺少布尔值
+Missing hue settings number	色相设置缺少数值
+Missing mask coverage	缺少蒙版覆盖数据
+Missing mask raster	缺少蒙版栅格数据
+Missing or duplicate brush batch tile	批量处理的画笔图块缺失或重复
+Missing or invalid Levels value	色阶数值缺失或无效
+Missing or invalid shape field:	形状字段缺失或无效：
+Missing or invalid shape field: %1	形状字段缺失或无效：%1
+Missing original brush tile	缺少原始画笔图块
+Missing retouch mask	缺少修饰蒙版
+Missing retouch raster	缺少修饰栅格数据
+Missing retouch tile	缺少修饰图块
+Missing selected pixel tile	缺少所选像素的图块
+Missing selection geometry sink	缺少选区几何数据接收器
+Missing selection projection	缺少选区投影
+Missing tile compositor	缺少图块合成器
+Mist	薄雾
+Mist strength	薄雾强度
+Mixer	混色器
+Mixer Channel	混色器通道
+Mixer Page	混色器页面
+Mixer Target	混色器目标调整
+Mixer, color grading, effects, detail and optics run in 8-bit. Convert this 16-bit layer to 8-bit before applying? Cancel leaves the document unchanged.	混色器、颜色分级、效果、细节和光学模块使用 8 位处理。是否在应用前将此 16 位图层转换为 8 位？取消将保留文档原状。
+Model hash failed	计算模型哈希值失败
+Model hash finalization failed	无法完成模型哈希值计算
+Model read failed	读取模型失败
+Monitor presentation exceeds its viewport memory budget	显示所需的内存超过视口内存预算
+Monitor presentation failed (HRESULT 0x%1); using sRGB presentation	显示器渲染失败（HRESULT 0x%1），改用 sRGB 显示
+Monochromatic	单色
+Motion Blur	动感模糊
+Motion Blur…	动感模糊…
+Move	移动
+Move (V)	移动 (V)
+Move Guide	移动参考线
+Move Layer	移动图层
+Move Layers	移动图层
+Move Out of Group	移出图层组
+Move Pixels	移动像素
+Move Selection	移动选区
+Move preview job requires a receiver	移动预览任务需要指定接收对象
+Move preview tile	移动预览图块
+Multiple	多种
+Multiply	正片叠底
+Name	名称
+Navigator bitmap	导航器位图
+Navigator border	导航器边框
+Navigator shade	导航器遮罩
+Navigator viewport	导航器视口
+Nearest	最近邻
+Negotiate encoded pixel format	确定编码像素格式
+Nested Photoshop artboards are unsupported	不支持嵌套的 Photoshop 画板
+Neutral	中性
+New	新建
+New %1 Adjustment	新建“%1”调整图层
+New Add Noise Adjustment	新建“添加杂色”调整图层
+New Adjustment Layer	新建调整图层
+New Black & White Adjustment	新建“黑白”调整图层
+New Black and White Adjustment	新建“黑白”调整图层
+New Blank Layer	新建空白图层
+New Bloom / Glow Adjustment	新建“泛光/辉光”调整图层
+New Canvas	新建画布
+New Canvas…	新建画布…
+New Color	新颜色
+New Color Balance Adjustment	新建“色彩平衡”调整图层
+New Curves Adjustment	新建“曲线”调整图层
+New Document	新建文档
+New Exposure Adjustment	新建“曝光度”调整图层
+New Folder	新建文件夹
+New Gaussian Blur Adjustment	新建“高斯模糊”调整图层
+New Gradient Map Adjustment	新建“渐变映射”调整图层
+New Grain Adjustment	新建“颗粒”调整图层
+New Group	新建图层组
+New Hue/Saturation Adjustment	新建“色相/饱和度”调整图层
+New Invert Adjustment	新建“反相”调整图层
+New Layer	新建图层
+New Lens Effects Adjustment	新建“镜头效果”调整图层
+New Levels Adjustment	新建“色阶”调整图层
+New Motion Blur Adjustment	新建“动感模糊”调整图层
+New Progressive Blur Adjustment	新建“渐进模糊”调整图层
+New Project	新建工程
+New RGB Split Adjustment	新建“RGB 分离”调整图层
+New Reduce Noise Adjustment	新建“减少杂色”调整图层
+New Sharpen Adjustment	新建“锐化”调整图层
+New Text Layer	新建文字图层
+New Tonal Contrast Adjustment	新建“色调对比度”调整图层
+New Vignette Adjustment	新建“暗角”调整图层
+New adjustment layer	新建调整图层
+New blank layer	新建空白图层
+New blank layer (Ctrl+Shift+N)	新建空白图层 (Ctrl+Shift+N)
+New canvas	新建画布
+New canvas · Drop images or layers here for new projects	新建画布 · 将图像或图层拖放到此处即可新建工程
+New canvas; drop into a new project	新建画布，拖放到此处即可新建工程
+New color	新颜色
+New features	新功能
+New filter layer	新建滤镜图层
+No	否
+No GIF frames to export	没有可导出的 GIF 帧
+No active retouch target	没有可修饰的目标
+No active warp document preview	当前没有活动的变形文档预览
+No canvas graphics device	找不到画布图形设备
+No foreground	未找到前景
+No foreground subject was detected	未检测到前景主体
+No foreground subject was detected. Try an image with a more distinct subject.	没有检测到前景主体。请尝试主体更清晰的图像。
+No layers to copy	没有可复制的图层
+No layers yet	暂无图层
+No matching fonts	没有匹配的字体
+No monitor ICC provided; using sRGB presentation	未提供显示器 ICC 配置文件，将使用 sRGB 显示
+No newer update is available.	目前没有更新的版本。
+No project folders were selected	尚未选择工程文件夹
+No supported Photoshop artboards	没有可导入的 Photoshop 画板
+No to All	全部否
+No writable temporary directory	没有可写的临时目录
+Noise amount outside [0,400]	杂色数量超出 0 至 400 的范围
+Noise reduction	降噪
+Noise seed must be UInt32	杂色随机种子必须是 32 位无符号整数
+Non-finite Camera Raw scope sample	Camera Raw 示波器采样值不是有限数
+Non-finite deep image sample	高位深图像的采样值不是有限数
+Nonfinite or excessive brush coordinate	画笔坐标不是有限数或超出范围
+Normal	正常
+Normalize HEIC ICC to sRGB	根据 HEIC 的 ICC 配置转换为 sRGB
+Normalize embedded profile to sRGB	将嵌入的颜色配置统一转换为 sRGB
+Normalize encoded JPEG preview profile	规范化已编码的 JPEG 预览配置文件
+Not a PSD	此文件不是 PSD
+Not an SVG document	此文件不是 SVG 文档
+Not enough memory to convert these layers. Select fewer layers and try again.	没有足够的内存来转换这些图层。请减少选中的图层数量后重试。
+Not enough unselected opaque pixels to synthesize a fill	选区外没有足够的不透明像素用于生成填充内容
+Nothing to export, no visible pixels:	以下图层没有可见像素，无法导出：
+Nothing to export, no visible pixels:\n	以下图层没有可见像素，无法导出：\n
+Nothing to trim	没有可修剪的区域
+Numeric setting outside supported range	数值设置超出支持范围
+OK	确定
+ONNX Runtime API %1 is unavailable; loaded %2 from %3	无法使用 ONNX Runtime API %1，已从 %3 加载 %2
+Object	对象
+Object Selection	对象选择
+Object selection	对象选择
+Off	关闭
+Offset	偏移
+Offset X	X 偏移
+Offset Y	Y 偏移
+Ok	确定
+Only 8-bit or 16-bit RGB/CMYK PSD files are supported	仅支持 8 位或 16 位的 RGB/CMYK PSD 文件
+Only Blur supports mask retouch	只有模糊工具支持修饰蒙版
+Only drive and UNC image filenames support the extended namespace	只有使用盘符或 UNC 路径的图像文件名支持扩展命名空间
+Only lines have a line style	仅直线可以设置线型
+Only one image per batch can open Camera Raw. An earlier image was already selected.	每批只能选择一张图像打开 Camera Raw，此前已选择其他图像。
+Only rectangles can have smooth corners	只有矩形可以使用平滑圆角
+Opacity	不透明度
+Opacity percent	不透明度百分比
+Open	打开
+Open &Recent	打开最近的工程(&R)
+Open Compositor Project	打开 Compositor 工程
+Open Compositor Projects	打开 Compositor 工程
+Open GIF	打开 GIF
+Open PDF image stream	打开 PDF 图像流
+Open Project	打开工程
+Open Project…	打开工程…
+Open Recent	打开最近的工程
+Open display profile notification key	打开显示器配置文件通知注册表项
+Open encoded JPEG preview	打开已编码的 JPEG 预览
+Open gray PNG temporary export	打开灰度 PNG 临时导出文件
+Open image	打开图像
+Open install directory	打开安装目录
+Open project	打开工程
+Open streaming export file	打开流式导出文件
+Open temporary export	打开临时导出文件
+Open update file	打开更新文件
+OpenEXR image	OpenEXR 图像
+OpenEXR requires the HDR document exporter	OpenEXR 需要使用 HDR 文档导出器
+Optics	光学
+Optimized	优化
+Options	选项
+Oranges	橙色
+Oranges Luminance	橙色明亮度
+Oranges Saturation	橙色饱和度
+Original %1 histogram and Levels handles	原始 %1 直方图和色阶滑块
+Original Blue histogram and Levels handles	原始蓝色直方图和色阶滑块
+Original Compositor project	Compositor 原项目
+Original Green histogram and Levels handles	原始绿色直方图和色阶滑块
+Original RGB histogram and Levels handles	原始 RGB 直方图和色阶滑块
+Original Red histogram and Levels handles	原始红色直方图和色阶滑块
+Original image	原始图像
+Original package is missing during recovery; preserving stage and journal	恢复时找不到原工程包，已保留临时目录和保存日志
+Other layers use the selected layers as clipping sources.	其他图层正以所选图层为剪贴蒙版的基底。
+Outer Glow	外发光
+Output black	输出黑场
+Output white	输出白场
+Outside	外部
+Oval	椭圆形
+Overlay	叠加
+PDF page count exceeds the supported layer limits	PDF 页数超出支持的图层数限制
+PDF page exceeds the supported dimensions at this resolution	在此分辨率下，PDF 页面超出了支持的尺寸范围
+PDF page stream exceeds the import allocation budget	导入 PDF 页面数据流所需的内存超出限制
+PDF pages exceed the import allocation budget	导入 PDF 页面所需的内存超出限制
+PDF pages exceed the remaining project layer limit	PDF 页数超过工程可用的剩余图层数
+PNG chunk exceeds file	PNG 数据块超出文件范围
+PNG does not support CMYK output	PNG 不支持 CMYK 输出
+PNG encoder did not produce an interlaced image	PNG 编码器未生成交错图像
+PNG end chunk missing	缺少 PNG 结束块
+PSD channel count exceeds 56	PSD 通道数超过 56
+PSD channel dimensions overflow	PSD 通道尺寸溢出
+PSD channel is shorter than its dimensions	PSD 通道数据短于尺寸要求的长度
+PSD channel overrun	PSD 通道数据越界
+PSD channel row exceeds channel data	PSD 通道行超出通道数据范围
+PSD channel row table is truncated	PSD 通道行表不完整
+PSD contains no supported image	PSD 中没有支持的图像
+PSD ended early	PSD 文件意外结束
+PSD exceeds the canvas limit	PSD 超出画布限制
+PSD resource exceeds file bounds	PSD 资源超出文件范围
+Packaged model or shader is missing	缺少随程序提供的模型或着色器
+Page	页面
+Page %1	第 %1 页
+Paint	绘制
+Paint Overlay	绘画叠加
+Paint mask white	将蒙版涂白
+Palette	调色板
+Paragraph text requires format v12	段落文本需要版本 12 或更高版本的工程格式
+Parametric	参数
+Parent Directory	上级目录
+Paste	粘贴
+Pause	暂停
+Pen pressure for brush opacity	用压感控制画笔不透明度
+Pen pressure for brush size	用压感控制画笔大小
+Pending update has no rollback version	待处理的更新没有可回滚的版本
+Percent	百分比
+Perspective	透视
+Photo	照片
+Photoshop artboard contains an unsupported clipping or group mask	Photoshop 画板中含有不支持的剪贴蒙版或图层组蒙版
+Photoshop artboard layer has missing color channels	Photoshop 画板图层缺少颜色通道
+Pick Screen Color	拾取屏幕颜色
+Pin Light	点光
+Pixel Grid	像素网格
+Pixel edit exceeds raster budget	像素编辑超出栅格容量上限
+Pixel edit requires an owned mask	像素编辑需要图层自身的蒙版
+Pixel transform already started or finished	像素变换已开始或已结束
+Pixel transform not active	像素变换尚未激活
+Pixels	像素
+Pixels have no print scale	像素单位不支持打印比例
+Play	播放
+Play or pause GIF	播放或暂停 GIF
+Point	点
+Point %1	取样点 %1
+Point Color	点颜色
+Point Sample	取样点
+Points	点数
+Polygon	多边形
+Polygonal	多边形
+Polygonal Lasso	多边形套索
+Position	位置
+Postcard · 4 × 6 in	明信片 · 4 × 6 英寸
+Poster · 18 × 24 in	海报 · 18 × 24 英寸
+Prepared image is missing	找不到已准备好的图像
+Preparing CMYK proof…	正在准备 CMYK 校样…
+Preparing depth…	正在生成深度图…
+Preparing update check…	正在准备检查更新…
+Present captured canvas	显示已捕获的画布
+Present gradient selection has no coverage	当前渐变选区为空
+Present selection has no coverage	当前选区为空
+Present selection must have coverage	当前选区不能为空
+Presentation budget cannot exceed 128 MiB	显示内存预算不能超过 128 MiB
+Preserve Details	保留细节
+Preserve transparency	保留透明度
+Preset	预设
+Pressure	压感
+Preview	预览
+Preview (reduced to fit memory)	预览（已根据可用内存缩小）
+Preview zoom	预览缩放
+Print	印刷
+Prism	棱镜
+Prism angle	棱镜角度
+Prism strength	棱镜强度
+Process	处理版本
+Profile	配置文件
+Profile Distortion	配置文件畸变
+Profile Vignetting	配置文件暗角
+Profile:	配置文件：
+Profile: %1	配置文件：%1
+Profile: none	配置文件：无
+Progressive	渐进
+Progressive Blur	渐进模糊
+Progressive Blur…	渐进模糊…
+Project 16-bit PNG must be 16-bit RGBA	工程中的 16 位 PNG 必须为 16 位 RGBA 格式
+Project PNG file size invalid	工程的 PNG 文件大小无效
+Project PNG frame size does not match IHDR	工程 PNG 的帧尺寸与 IHDR 标头不符
+Project PNG must have one frame	工程 PNG 只能包含一帧
+Project PNG operation	工程 PNG 操作
+Project assets require <=8-bit PNG; masks require grayscale without alpha	工程图像需要 8 位或更低位深的 PNG，蒙版需要不含 Alpha 通道的灰度图
+Project codec callbacks are required	缺少工程编解码回调
+Project file absent or oversized	工程文件不存在或过大
+Project file read failed	读取工程文件失败
+Project folders	工程文件夹
+Project image pixel budget exceeded	工程图像超过像素限额
+Project image replacement failed	替换工程图像失败
+Project is busy in another process	另一个进程正在使用此工程
+Project is not a directory package	工程不是目录包
+Project mask replacement failed	替换工程蒙版失败
+Project metadata exceeds size limit	工程元数据超出大小限制
+Project parent directory does not exist	工程的上级目录不存在
+Project paths may not cross a reparse point	工程路径不能经过重解析点
+Project pixel budget exceeded	工程像素总数超出上限
+Project tabs	工程选项卡
+Project workspace	工程工作区
+Projection	投影
+Proof Colors	校样颜色
+Proximity Match	近似匹配
+Publish verified version directory	发布已验证的版本目录
+Purple Amount	紫色数量
+Purple Hue High	紫色色相上限
+Purple Hue Low	紫色色相下限
+Purples	紫色
+Purples Luminance	紫色明亮度
+Purples Saturation	紫色饱和度
+Qt Color Dialog	颜色
+Qt and other dependency notices accompany this package.	安装包中附有 Qt 和其他依赖项的许可声明。
+Quality	质量
+Query DXGI device	查询 DXGI 设备
+Query bitmap source	查询位图来源
+RAW Development –	RAW 显影 –
+RAW Development – %1	RAW 显影 – %1
+RAW camera colour data is unusable	RAW 相机颜色数据不可用
+RAW image exceeds the import memory budget	RAW 图像超出导入内存限制
+RAW preview	RAW 预览
+RGB	RGB
+RGB Split	RGB 分离
+RGB Split…	RGB 分离…
+RGB to CMYK conversion failed	RGB 转 CMYK 失败
+RGBA buffer is not premultiplied	RGBA 缓冲区未进行 Alpha 预乘
+RSA provider unavailable	RSA 提供程序不可用
+RSA public key import failed	导入 RSA 公钥失败
+Radial	径向
+Radial RGB Split canvas bounds are invalid	径向 RGB 分离的画布边界无效
+Radial RGB Split canvas exceeds filter budget	径向 RGB 分离的画布超出滤镜处理上限
+Radial RGB Split requires canvas bounds	径向 RGB 分离需要画布边界
+Radius	半径
+Raise Layer	图层上移
+Range	范围
+Raster buffer is too short	栅格缓冲区长度不足
+Raster conversion cancelled	已取消栅格转换
+Raster dimensions differ	栅格尺寸不一致
+Raster dimensions exceed supported budget	栅格尺寸超出支持范围
+Raster dimensions must be 1..30000	栅格尺寸必须在 1 至 30,000 像素之间
+Ratio	比例
+Read CMYK ICC bytes	读取 CMYK 的 ICC 数据
+Read CMYK contexts	读取 CMYK 上下文
+Read CMYK output profile	读取 CMYK 输出配置文件
+Read CMYK profile count	读取 CMYK 配置文件数量
+Read CMYK source profile	读取 CMYK 源配置文件
+Read GIF container	读取 GIF 容器
+Read GIF frame	读取 GIF 帧
+Read GIF frame dimensions	读取 GIF 帧尺寸
+Read GIF frame metadata	读取 GIF 帧元数据
+Read GIF metadata	读取 GIF 元数据
+Read GIF palette	读取 GIF 调色板
+Read GIF palette size	读取 GIF 调色板大小
+Read GIF screen metadata	读取 GIF 逻辑屏幕元数据
+Read ICC context type	读取 ICC 上下文类型
+Read ICC profile	读取 ICC 配置文件
+Read ICC size	读取 ICC 配置文件大小
+Read ICC transformed pixels	读取经 ICC 转换的像素
+Read PDF source pixels	读取 PDF 源像素
+Read PDF source stride	读取 PDF 源图像行跨度
+Read RGBA pixels	读取 RGBA 像素
+Read color adapter	读取颜色适配器
+Read color adapter name	读取颜色适配器名称
+Read color context count	读取颜色上下文数量
+Read converted CMYK source	读取转换后的 CMYK 源图像
+Read dimensions	读取尺寸
+Read display DXGI device	读取显示器 DXGI 设备
+Read display color tile	读取显示颜色图块
+Read embedded color contexts	读取嵌入的颜色上下文
+Read encoded JPEG preview	读取已编码的 JPEG 预览
+Read encoded JPEG preview frame	读取已编码的 JPEG 预览帧
+Read encoded JPEG profile	读取已编码的 JPEG 配置文件
+Read encoded JPEG profile count	读取已编码的 JPEG 配置文件数量
+Read image type	读取图像类型
+Read local update payload	读取本地更新文件
+Read pixel format	读取像素格式
+Read project picker options	读取工程选择选项
+Read selected project directory	读取所选工程目录
+Read selected project folder	读取所选工程文件夹
+Read selected project folders	读取所选工程文件夹
+Read source color model	读取源颜色模型
+Read update HTTP status	读取更新 HTTP 状态
+Read update file size	读取更新文件大小
+Read update health result	读取更新自检结果
+Read update metadata	读取更新元数据
+Reading HDR images…	正在读取 HDR 图像…
+Reading PDF pages…	正在读取 PDF 页面…
+Ready when you are	就绪
+Receipt version mismatch	更新凭据版本不匹配
+Receive Dropped Files	接收拖放的文件
+Receive Dropped Images	接收拖放的图像
+Receiving dropped images…	正在接收拖放的图像…
+Receiving dropped images… %1 bytes	正在接收拖放的图像… %1 字节
+Recover interrupted activation before checking updates	请先恢复中断的激活流程，再检查更新
+Recovery found an unrelated target; preserving all packages	恢复时发现无关目标，已保留所有工程包
+Recovery stage collision; preserving all packages	恢复临时目录冲突，已保留所有工程包
+Recovery stage ownership is unknown; preserving packages	无法确定恢复临时目录的归属，已保留工程包
+Recovery target ownership is unknown	无法确定恢复目标的归属
+Rectangle	矩形
+Rectangular Marquee	矩形选框
+Rectilinear	直线投影
+Red	红色
+Red Hue	红原色色相
+Red Saturation	红原色饱和度
+Red:	红色：
+Redo	重做
+Redo %1	重做%1
+Reds	红色
+Reds Luminance	红色明亮度
+Reds Saturation	红色饱和度
+Reduce Noise	减少杂色
+Reduce Noise adjustment layers are 8-bit only. Export as PNG or JPEG (convert an HDR document to 16-Bit first), or remove the layer	“减少杂色”调整图层仅支持 8 位。请导出为 PNG 或 JPEG（HDR 文档需先转换为 16 位），或移除此图层。
+Reduce Noise adjustment layers are 8-bit only. Use Layer > Convert HDR to 16-Bit first	“减少杂色”调整图层仅支持 8 位。请先选择“图层 → 将 HDR 转换为 16 位”。
+Reduce Noise adjustments require format v24	“减少杂色”调整需要版本 24 或更高版本的工程格式
+Reduce Noise could not allocate its working memory	无法为“减少杂色”分配工作内存
+Reduce Noise job requires a receiver	减少杂色任务需要指定接收对象
+Reduce Noise needs a document of 83 megapixels or fewer	使用“减少杂色”时，文档不得超过 8300 万像素
+Reduce Noise settings required	缺少“减少杂色”设置
+Reduce Noise…	减少杂色…
+Reduced row read outside the grid	读取缩小后的像素行时超出网格范围
+Reducing noise…	正在减少杂色…
+Refine	优化
+Refine Saturation	微调饱和度
+Register display profile notification	注册显示器配置文件通知
+Register display profile notification after repeated deletion	多次删除后重新注册显示器配置文件通知
+Regular	常规
+Regular Italic	常规斜体
+Relative	相对
+Release Clipping Mask	释放剪贴蒙版
+Release check URL must be HTTPS (or plain loopback HTTP)	版本检查网址必须使用 HTTPS，本地回环网址也可使用 HTTP
+Release check cancelled	已取消检查新版本
+Release check read	读取版本检查结果
+Release check request	发送版本检查请求
+Release check response	接收版本检查响应
+Release check returned HTTP	版本检查返回 HTTP
+Release check returned HTTP %1	版本检查返回 HTTP %1
+Release check status	版本检查状态
+Release notes	版本说明
+Release page is not a CompositorWindows GitHub release	版本链接未指向 CompositorWindows 在 GitHub 上的发布页面
+Release response is missing tag_name, draft, prerelease or html_url	版本信息响应缺少 tag_name、draft、prerelease 或 html_url
+Release response is not a JSON object	版本信息响应不是 JSON 对象
+Release response is too large	版本信息响应过大
+Release tag is not vX.Y or vX.Y.Z	版本标签的格式必须为 vX.Y 或 vX.Y.Z
+Remove	移除
+Remove Background	移除背景
+Remove Background…	移除背景…
+Remove Chromatic Aberration	移除色差
+Remove Clipping Links	移除剪贴关系
+Remove color	移除颜色
+Remove point	移除控制点
+Rename Layer	重命名图层
+Rename Layer…	重命名图层…
+Rename…	重命名…
+Rendering preview…	正在渲染预览…
+Reorder Layers	调整图层顺序
+Replace	替换
+Replace Layer Mask	替换图层蒙版
+Required Boolean missing or malformed	缺少必需的布尔值或布尔值格式错误
+Required array missing or malformed	缺少必需的数组或数组格式错误
+Required finite number missing or malformed	缺少必需的有限数值或数值格式错误
+Required object missing or malformed	缺少必需的对象或对象格式错误
+Required string missing or malformed	缺少必需的字符串或字符串格式错误
+Resampling	重新采样
+Reserved payload path	更新文件路径使用了保留名称
+Reserved update receipt path	更新凭据路径使用了保留名称
+Reset	重置
+Reset Hue/Saturation	重置色相/饱和度
+Reset Levels	重置色阶
+Reset curve	重置曲线
+Resized image exceeds pixel budget	调整后的图像超出像素上限
+Resized layer transform exceeds limits	缩放后的图层变换超出范围
+Resized layers exceed pixel budget	调整后的图层超出像素上限
+Resolution	分辨率
+Resolution (pixels/inch)	分辨率（像素/英寸）
+Restart Compositor	重启 Compositor
+Restart cancelled. The installed update remains ready for the next launch.	已取消重启。下次启动时将使用已安装的更新。
+Restore	还原
+Restore Defaults	恢复默认设置
+Restore the current color	恢复当前颜色
+Restores the color the picker opened with.	恢复打开拾色器时的颜色。
+Retained previous version:	已保留的上一版本：
+Retained previous version: %1	已保留的上一版本：%1
+Retouch	修饰
+Retouch (R)	修饰 (R)
+Retouch Options	修饰选项
+Retouch compositor produced invalid premultiplied pixels	修饰合成器生成了无效的预乘像素
+Retouch diameter	修饰画笔直径
+Retouch did not produce a commit snapshot	修饰操作未生成可提交的快照
+Retouch dimensions exceed budget	修饰尺寸超出限制
+Retouch hardness	修饰画笔硬度
+Retouch hardness slider	修饰画笔硬度滑块
+Retouch lazy sample must use document RGBA grid	延迟修饰取样必须使用文档 RGBA 网格
+Retouch opacity	修饰画笔不透明度
+Retouch opacity slider	修饰画笔不透明度滑块
+Retouch sample must use document grid	修饰取样必须使用文档网格
+Retouch selection must use document grid	修饰选区必须使用文档网格
+Retouch session already started or finished	修饰操作已开始或已结束
+Retouch session is not active	当前没有进行中的修饰操作
+Retouch target is not a mask	修饰目标不是蒙版
+Retouch working tiles exceed budget	修饰工作图块超出限额
+Retry	重试
+Reveal All	显示全部
+Reverse	反向
+Revert	还原
+Right	右
+Right Edges	右对齐
+Rim Light	轮廓光
+Rim Light exceeds transient allocation budget	轮廓光所需的临时内存超出上限
+Rim Light requires a subject mask	轮廓光需要主体蒙版
+Rim Light subject mask exceeds transient memory budget	轮廓光的主体蒙版超出临时内存上限
+Rim Light…	轮廓光…
+Ring	光环
+Root is not a Compositor versioned installation	根目录并非按版本管理的 Compositor 安装目录
+Rotate	旋转
+Rotate 90° Clockwise	顺时针旋转 90°
+Rotate 90° Counterclockwise	逆时针旋转 90°
+Rotated transform exceeds project limits	旋转后的变换超出工程限制
+Rotation angle	旋转角度
+Roughness	粗糙度
+Round	圆形
+Roundness	圆度
+Ruler edge	标尺边缘
+Ruler fill	标尺背景
+Ruler text	标尺文字
+Ruler text format	标尺文字格式
+Ruler tick	标尺刻度
+Rulers	标尺
+Running version:	运行版本：
+Running version: %1	运行版本：%1
+Running version: %1\nActive installed version: %2	运行版本：%1\n当前安装版本：%2
+SHA256 creation failed	创建 SHA-256 哈希对象失败
+SHA256 finish failed	完成 SHA-256 计算失败
+SHA256 initialization failed	初始化 SHA-256 失败
+SHA256 property failed	读取 SHA-256 属性失败
+SHA256 provider unavailable	SHA-256 提供程序不可用
+SHA256 update failed	更新 SHA-256 失败
+SVG rasterization failed	SVG 栅格化失败
+Sample	取样
+Sample Ring	取样环
+Sample color	吸取颜色
+Sample original	从原图取样
+Sample ring	取样环
+Sampling	采样
+Sat:	饱和度：
+Saturation	饱和度
+Saturation Shift	饱和度偏移
+Saturation and brightness	饱和度和亮度
+Save	保存
+Save All	全部保存
+Save As	另存为
+Save Compositor Project	保存 Compositor 工程
+Save Project	保存工程
+Save Project As…	工程另存为…
+Save changes before closing this project?	关闭工程前是否保存更改？
+Save changes?	保存更改吗？
+Save failed and rollback needs recovery; all remaining transaction paths are preserved	保存失败，回滚操作需要恢复。已保留所有相关路径
+Save failed and rollback needs recovery; all remaining transaction paths are preserved. Save error:	保存失败，回滚操作需要恢复。已保留所有相关路径。保存错误：
+Save failed and rollback needs recovery; all remaining transaction paths are preserved. Save error: %1. Rollback error: %2	保存失败，回滚操作需要恢复。已保留所有相关路径。保存错误：%1。回滚错误：%2
+Save is unavailable until each shortcut is unique and valid. Change or clear these assignments:	快捷键必须有效且不重复才能保存。请更改或清除以下分配：
+Save is unavailable until each shortcut is unique and valid. Change or clear these assignments:\n	快捷键必须有效且不重复才能保存。请更改或清除以下分配：\n
+Save is unavailable until each shortcut is unique and valid. Change or clear these assignments:\n%1	快捷键必须有效且不重复才能保存。请更改或清除以下分配：\n%1
+Save transaction name collision	保存事务名称冲突
+Saving image	正在保存图像
+Saving layer	正在保存图层
+Saving project…	正在保存工程…
+Scale	缩放
+Scale (%)	缩放 (%)
+Scale PDF canvas rows	缩放 PDF 画布像素行
+Scale encoded JPEG preview	缩放已编码的 JPEG 预览
+Scale the PDF canvas	缩放 PDF 画布
+Scale…	缩放…
+Scanlines	扫描线
+Scanlines…	扫描线…
+Screen	滤色
+Scroll Left	向左滚动
+Scroll Right	向右滚动
+Search Layers	搜索图层
+Search commands	搜索命令
+Search commands and tools	搜索命令和工具
+Search fonts	搜索字体
+Search layers	搜索图层
+Search layers by name	按名称搜索图层
+Select	选择
+Select All	全选
+Select Color	选择颜色
+Select Image Alpha	载入图像不透明区域
+Select Mask Black Areas	选择蒙版黑色区域
+Select a folder to ungroup	请选择要取消编组的文件夹
+Select an image layer	请选择图像图层
+Select at least two images to focus stack	请至少选择两张图像进行焦点堆栈
+Select at least two images to focus stack.	请至少选择两张图像进行焦点堆栈。
+Select image:	选择图像：
+Select image: %1	选择图像：%1
+Select image; Ctrl-click selects alpha, Ctrl+Shift adds, Ctrl+Alt subtracts	选择图像。按住 Ctrl 单击可载入透明度选区，Ctrl+Shift 添加，Ctrl+Alt 减去
+Select mask:	选择蒙版：
+Select mask: %1	选择蒙版：%1
+Select mask; Shift-click enables/disables; Ctrl-click selects black areas; Alt-drag copies mask	选择蒙版。按住 Shift 单击可启用或停用，按住 Ctrl 单击可选择黑色区域，按住 Alt 拖动可复制蒙版
+Select one or more Compositor project folders ending in .comp.	请选择一个或多个以 .comp 结尾的 Compositor 工程文件夹。
+Selected GIF frame delay	所选 GIF 帧的延迟
+Selected folder is not a Compositor project	所选文件夹不是 Compositor 工程
+Selected mirror layer does not exist	所选的镜像图层不存在
+Selected pixel extent exceeds budget	所选像素范围超出上限
+Selected pixel transform requires image pixels and selection	变换所选像素需要图像像素和选区
+Selecting similar pixels…	正在选择相似像素…
+Selection	选区
+Selection %1 × %2 px	选区 %1 × %2 px
+Selection %1 × %2 px · Feather %3 px	选区 %1 × %2 px · 羽化 %3 px
+Selection Options	选区选项
+Selection amount	选区调整量
+Selection black	选区黑线
+Selection coverage is unavailable	选区覆盖范围不可用
+Selection cursor requires the GUI thread	选区光标必须在界面线程上创建
+Selection dash	选区虚线
+Selection dimensions do not match canvas	选区尺寸与画布不一致
+Selection draft black	选区预览黑线
+Selection draft path	选区预览路径
+Selection draft path close	关闭选区预览路径
+Selection draft sink	选区预览路径接收器
+Selection draft white	选区预览白线
+Selection exceeds source allocation limits	选区超出源图像内存分配上限
+Selection is too detailed to outline; reduce coverage detail	选区过于复杂，无法绘制轮廓。请减少选区细节。
+Selection mapping cancelled	已取消选区映射
+Selection mode	选区模式
+Selection must match document dimensions	选区尺寸必须与文档一致
+Selection must match source pixel grid	选区必须与源图像的像素网格一致
+Selection outline allocation failed	无法为选区轮廓分配内存
+Selection path	选区路径
+Selection path close	关闭选区路径
+Selection path exceeds point budget	选区路径超出点数上限
+Selection path sink	选区路径接收器
+Selection raster exceeds pixel budget	选区栅格超出像素上限
+Selection white	选区白线
+Semibold	半粗体
+Semibold Italic	半粗斜体
+Set DPI	设置分辨率
+Set JPEG quality	设置 JPEG 品质
+Set PDF image size	设置 PDF 图像大小
+Set PNG interlacing	设置 PNG 交错
+Set export dimensions	设置导出尺寸
+Set export resolution	设置导出分辨率
+Set export sRGB profile	设置导出用的 sRGB 配置文件
+Set lossless TIFF compression	设置 TIFF 无损压缩
+Set monitor profile	设置显示器配置文件
+Set monitor rendering intent	设置显示器渲染意图
+Set presentation alpha mode	设置显示 Alpha 模式
+Set presentation destination intent	设置目标渲染意图
+Set presentation destination profile	设置显示目标配置文件
+Set presentation source intent	设置源渲染意图
+Set presentation source profile	设置显示源配置文件
+Set project picker action	设置工程选择操作
+Set project picker field label	设置工程选择字段标签
+Set project picker title	设置工程选择窗口标题
+Set sRGB source profile	设置 sRGB 源配置文件
+Set source rendering intent	设置源渲染意图
+Settings	设置
+Shadow Tint	阴影色调
+Shadow clipping	阴影溢出
+Shadows	阴影
+Shadows Color	阴影颜色
+Shadows Luminance	阴影明亮度
+Shadows color	阴影颜色
+Shafts	光束分离度
+Shape	形状
+Shape %1 × %2 px	形状 %1 × %2 px
+Shape (U)	形状 (U)
+Shape Style	形状样式
+Shape color	形状颜色
+Shape draft fill	形状预览填充
+Shape draft outline	形状预览轮廓
+Shape draft path	形状预览路径
+Shape draft path close	关闭形状预览路径
+Shape draft path sink	形状预览路径接收器
+Shape exceeds pixel budget	形状超出像素上限
+Shape kind	形状类型
+Shape strokes require format v14	形状描边需要版本 14 或更高版本的工程格式
+Shape style JSON exceeds budget	形状样式的 JSON 数据超出容量上限
+Sharpen	锐化
+Sharpen Detail	锐化细节
+Sharpen Radius	锐化半径
+Sharpen adjustments require format v23	“锐化”调整需要版本 23 或更高版本的工程格式
+Sharpen settings required	缺少“锐化”设置
+Sharpen…	锐化…
+Shift Edge	移动边缘
+Shift add · Alt subtract · Drag inside to move · Delete clears · Ctrl+D deselect	Shift 添加 · Alt 减去 · 在选区内拖动以移动 · Delete 清除 · Ctrl+D 取消选择
+Shortcut	快捷键
+Show	显示
+Show %1	显示%1
+Show Calibration	显示校准
+Show Color	显示颜色
+Show Color Grading	显示颜色分级
+Show Controls	显示控件
+Show Curve	显示曲线
+Show Detail	显示细节
+Show Details...	显示详情…
+Show Effects	显示效果
+Show Extras	显示额外内容
+Show Geometry	显示几何
+Show Layer	显示图层
+Show Layers	显示图层
+Show Light	显示光线
+Show Mixer	显示混色器
+Show Optics	显示光学
+Show pixel distances while moving layers, and to the layer under the pointer with Ctrl held	移动图层时显示像素间距，按住 Ctrl 可查看与指针下方图层之间的距离
+Show project picker	显示工程选择窗口
+Show selected layers only	仅显示所选图层
+Signed development update source. Production updates are not configured.	当前使用已签名的开发版更新源，尚未配置正式版更新。
+Singular brush mapping	画笔映射不可逆
+Singular perspective mapping	透视映射不可逆
+Size	大小
+Skip This Version	跳过此版本
+Slider	滑块
+Smear	涂抹
+Smear (R)	涂抹 (R)
+Smear mode	涂抹模式
+Smooth	平滑
+Smooth Corners	平滑圆角
+Smooth the transitions into rounded corners. Requires a corner radius above zero.	让边线与圆角平滑过渡。圆角半径须大于零。
+Smudge	涂抹
+Snap	对齐
+Snap To	对齐到
+Snap guide	对齐参考线
+Snap to edges and centers	对齐到边缘和中心
+Snapshot results require a Layer-based retouch session	生成快照需要基于图层的修饰操作
+Soft Light	柔光
+Solid	实线
+Solid backgrounds are limited to 100 megapixels	纯色背景的像素数不得超过 1 亿
+Some dropped items could not be read.	部分拖放的项目无法读取。
+Some images could not be imported.	部分图像无法导入。
+Source selection origin exceeds supported extent	源选区的起点超出支持范围
+Split brush submissions into at most 65536 segments	每次提交的画笔描边不能超过 65,536 段
+Split to Layers	拆分为图层
+Split to Layers exceeds transient allocation budget	拆分为图层所需的临时内存超出上限
+Splitting channels…	正在分离通道…
+Spot Healing	污点修复
+Spot Healing (J)	污点修复 (J)
+Spot Healing uses an 8-bit kernel. Convert this 16-bit layer to 8-bit before retouching? This conversion can be undone.	污点修复使用 8 位算法。要在修饰前将此 16 位图层转换为 8 位吗？此转换可以撤销。
+Spread out depths bunched together, such as a distant city, so the haze builds through them in steps; 0 keeps the depth as the model sees it	拉开相近的深度值，让远处的城市等场景逐层起雾。设为 0 时保留模型估算的原始深度。
+Square	方形
+Square · 1080 × 1080	正方形 · 1080 × 1080
+Stack render cancelled	已取消图层堆栈渲染
+Standard	标准
+Star angle	星芒角度
+Star length	星芒长度
+Star strength	星芒强度
+Starburst	星芒
+Start graphics CPU workers	启动图形处理 CPU 工作线程
+Straight pixels require unmodified RGB PNG options	非预乘像素要求使用默认的 RGB PNG 选项
+Streaming export buffer budget is too small	流式导出缓冲区的内存额度不足
+Strength	强度
+Stroke	描边
+Stroke color	描边颜色
+Stroke painted beyond the layer: the layer now uses the resolution it is displayed at. Undo restores the original.	笔画超出了图层范围，图层已更改为当前显示分辨率。撤销可恢复原始分辨率。
+Stroke width	描边宽度
+Strong Contrast	强对比度
+Style	样式
+Subdivisions	细分数
+Subject model unavailable (%1); nothing blocks the light.	主体识别模型不可用（%1），光线不会被遮挡。
+Subject preview target is missing	找不到主体预览目标
+Subtract	减去
+Swap	交换
+Swap (X)	交换 (X)
+Swap colors	交换颜色
+Swap foreground and background (X)	交换前景色和背景色 (X)
+Tabloid · 11 × 17 in	小报 · 11 × 17 英寸
+Targeted adjustment	目标调整
+Temperature	色温
+Temperature is read-only for this decoder.	此解码器的色温为只读。
+Test HTTP feed must be a plain loopback URL without credentials or redirects	测试 HTTP 源必须是无凭据且不重定向的本地回环网址
+Test feed must be a local absolute directory or loopback HTTP URL	测试源必须是本地绝对目录或本地回环 HTTP 网址
+Text	文字
+Text Color	文字颜色
+Text Layer…	文本图层…
+Text alignment	文字对齐
+Text caret	文本插入光标
+Text color	文字颜色
+Text exceeds limit	文本长度超出限制
+Text font	字体
+Text is not valid UTF-8	文本不是有效的 UTF-8 编码
+Text overlay bitmap	文字叠加位图
+Text rasterization failed	文本栅格化失败
+Text selection	文字选区
+Text selection backdrop	文字选区背景
+Text selection backdrop copy	文字选区背景副本
+Text selection bounds	文字选区边界
+Text selection glyphs	文字选区字形
+Text selection invert	反相显示文字选区
+Text size	字号
+Text style	字体样式
+Texture	纹理
+The %1 document is no longer available	%1 文档已不可用
+The %1 source layer changed before Apply finished	应用完成前，%1 源图层已发生更改
+The 2012 response. Calibration reaches most of the strength used by Version 6.	2012 年版处理方式。校准强度已接近版本 6。
+The Add Noise document is no longer available	“添加杂色”滤镜的目标文档已不可用。
+The Add Noise source layer changed before Apply finished	应用“添加杂色”滤镜期间，源图层已更改。
+The Bloom document is no longer available	“泛光”滤镜的目标文档已不可用。
+The Bloom source layer changed before Apply finished	应用“泛光”滤镜期间，源图层已更改。
+The Camera Raw Filter document is no longer available	“Camera Raw 滤镜”滤镜的目标文档已不可用。
+The Camera Raw Filter source layer changed before Apply finished	应用“Camera Raw 滤镜”滤镜期间，源图层已更改。
+The Content-Aware Fill document is no longer available	“内容识别填充”滤镜的目标文档已不可用。
+The Content-Aware Fill source layer changed before Apply finished	应用“内容识别填充”滤镜期间，源图层已更改。
+The Dither document is no longer available	“抖动”滤镜的目标文档已不可用。
+The Dither source layer changed before Apply finished	应用“抖动”滤镜期间，源图层已更改。
+The Gaussian Blur document is no longer available	“高斯模糊”滤镜的目标文档已不可用。
+The Gaussian Blur source layer changed before Apply finished	应用“高斯模糊”滤镜期间，源图层已更改。
+The Lens Correction document is no longer available	“镜头校正”滤镜的目标文档已不可用。
+The Lens Correction source layer changed before Apply finished	应用“镜头校正”滤镜期间，源图层已更改。
+The Lens Effects document is no longer available	“镜头效果”滤镜的目标文档已不可用。
+The Lens Effects source layer changed before Apply finished	应用“镜头效果”滤镜期间，源图层已更改。
+The Motion Blur document is no longer available	“动感模糊”滤镜的目标文档已不可用。
+The Motion Blur source layer changed before Apply finished	应用“动感模糊”滤镜期间，源图层已更改。
+The PNG encoder produced an unexpected layout	PNG 编码器生成的像素布局不符合预期
+The Progressive Blur document is no longer available	“渐进模糊”滤镜的目标文档已不可用。
+The Progressive Blur source layer changed before Apply finished	应用“渐进模糊”滤镜期间，源图层已更改。
+The RGB Split document is no longer available	“RGB 分离”滤镜的目标文档已不可用。
+The RGB Split source layer changed before Apply finished	应用“RGB 分离”滤镜期间，源图层已更改。
+The Reduce Noise document is no longer available	“减少杂色”滤镜的目标文档已不可用。
+The Reduce Noise source layer changed before Apply finished	应用“减少杂色”滤镜期间，源图层已更改。
+The Rim Light document is no longer available	“轮廓光”滤镜的目标文档已不可用。
+The Rim Light source layer changed before Apply finished	应用“轮廓光”滤镜期间，源图层已更改。
+The Scanlines document is no longer available	“扫描线”滤镜的目标文档已不可用。
+The Scanlines source layer changed before Apply finished	应用“扫描线”滤镜期间，源图层已更改。
+The Sharpen document is no longer available	“锐化”滤镜的目标文档已不可用。
+The Sharpen source layer changed before Apply finished	应用“锐化”滤镜期间，源图层已更改。
+The Tonal Contrast document is no longer available	“色调对比度”滤镜的目标文档已不可用。
+The Tonal Contrast source layer changed before Apply finished	应用“色调对比度”滤镜期间，源图层已更改。
+The Vignette document is no longer available	“暗角”滤镜的目标文档已不可用。
+The Vignette source layer changed before Apply finished	应用“暗角”滤镜期间，源图层已更改。
+The Volumetric Light document is no longer available	“体积光”滤镜的目标文档已不可用。
+The Volumetric Light source layer changed before Apply finished	应用“体积光”滤镜期间，源图层已更改。
+The background mask exceeds the project mask budget	背景蒙版超出工程的蒙版容量上限
+The background mask exceeds the refinement memory budget	背景蒙版超出优化所需的内存上限
+The background removal document is no longer available	移除背景的文档已不可用
+The background removal source changed	移除背景的源图像已更改
+The background removal target is no longer available	移除背景的目标已不可用
+The copy destination changed; the prepared layers were not applied	复制目标已更改，未添加待复制的图层
+The depth layer would exceed the project's combined %1-megapixel image limit. Reduce the image size or remove other image layers before trying again.	添加深度图层后，工程内图像总像素将超过 %1 百万像素的上限。请缩小图像或移除其他图像图层后重试。
+The depth model is unavailable	深度模型不可用
+The depth shows no variation; the haze follows the height in the frame.	深度没有变化，将根据画面中的高度分布雾气。
+The destination resolution changed during PDF import	导入 PDF 时，目标文档的分辨率已更改
+The document changed while focus stacking; the result was not applied	焦点堆栈期间文档已更改，未应用堆栈结果
+The drop destination was closed	拖放目标已关闭
+The drop does not advertise virtual file contents	拖放数据未包含虚拟文件内容
+The drop is not backed by a native Windows provider	此拖放操作没有 Windows 原生提供程序支持
+The duplicate target was removed	要复制的目标已被移除
+The edit target no longer exists	编辑目标已不存在
+The expanded filter mask exceeds its allocation budget	扩展后的滤镜蒙版超出内存分配上限
+The folder picker could not be opened	无法打开文件夹选择窗口
+The font "%1" isn't installed, so the text was drawn with Segoe UI.	未安装字体“%1”，已改用 Segoe UI 显示文字。
+The four channel layers would exceed the project's combined %1-megapixel image limit. Reduce the image size or remove other image layers before trying again.	添加四个通道图层后，工程内图像总像素将超过 %1 百万像素的上限。请缩小图像或移除其他图像图层后重试。
+The gradient target changed during preview	渐变目标在预览期间发生了更改
+The import destination changed; the prepared images were not applied	导入目标已更改，未应用已准备好的图像
+The import destination was closed	导入目标已关闭
+The installed update is ready. Restart Compositor when you are ready.	已安装的更新可以使用了。可以随时重启 Compositor。
+The light's color	设置光源的颜色
+The moving layer does not fit a preview plate	移动中的图层超出预览范围
+The object-selection model is not installed	未安装对象选择模型
+The other window could not provide the dragged layers.	另一个窗口无法提供所拖动的图层。
+The project is busy; focus stack it again when the current operation finishes	工程正忙，请在当前操作完成后重试焦点堆栈
+The project path is not an existing directory	工程目录不存在
+The retouch target changed during the stroke	修饰目标在绘制期间发生了更改
+The selected pixel target was removed	所选像素目标已被移除
+The shortcut is empty.	快捷键不能为空。
+The shortcut settings could not be written. Your previous shortcuts are still active.	无法保存快捷键设置。原来的快捷键仍然有效。
+The shortcuts could not be saved. Your previous shortcuts are still active.	无法保存快捷键。原有快捷键仍然有效。
+The source layer changed before	源图层已在以下操作完成前发生更改：
+The source layer changed before %1 finished	“%1”完成前，源图层已发生更改
+The source layer changed. Reopen RGB Split to split its channels.	源图层已更改。请重新打开“RGB 分离”以分离通道。
+The source layer changed. Reopen Volumetric Light to extract its depth.	源图层已更改。请重新打开“体积光”以提取深度。
+The source layers changed; the prepared merge was not applied	源图层已更改，未应用合并结果
+The transform mask was removed	用于变换的蒙版已被移除
+These images are too large to focus stack together	图像过大，无法一起进行焦点堆栈
+This CMYK file has no embedded profile. Choose its CMYK source profile.	此 CMYK 文件没有嵌入配置文件。请选择源 CMYK 配置文件。
+This Layer	当前图层
+This PDF is password-protected. Save an unlocked copy and import it.	此 PDF 有密码保护。请另存一份已解锁的副本后导入。
+This RAW file cannot change white balance	此 RAW 文件不支持更改白平衡
+This Windows version cannot rasterize SVG	此 Windows 版本无法栅格化 SVG
+This build has no release version to compare.	此构建没有可供比较的版本号。
+This canvas is too large for 16-bit retouch working buffers. Convert this layer to 8-bit first? This conversion can be undone.	画布太大，无法分配 16 位修饰缓冲区。要先将此图层转换为 8 位吗？此转换可以撤销。
+This development updater accepts only the test channel	此开发版更新程序仅接受测试渠道
+This filter uses an 8-bit kernel. Convert this 16-bit layer to 8-bit first? This conversion can be undone.	此滤镜使用 8 位处理。是否先将此 16 位图层转换为 8 位？此转换可以撤销。
+This independent port is not endorsed by the upstream author.	本移植版独立维护，未经原作者背书。
+This layer has no editable image pixel target	此图层没有可编辑的图像像素
+This operation duplicates one non-folder layer	该操作一次只能复制一个非文件夹图层
+This project exceeds the 100-megapixel import budget	此工程超过 1 亿像素的导入上限
+This renderer does not support HDR	此渲染器不支持 HDR
+This version is already installed.	此版本已安装。
+Three-Way	三向
+Threshold	阈值
+Tint	色调
+Tint is read-only for this decoder.	此解码器的色调为只读。
+To	终点
+Tolerance	容差
+Tonal Contrast	色调对比度
+Tonal Contrast adjustments require format v21	“色调对比度”调整需要版本 21 或更高版本的工程格式
+Tonal Contrast settings required	缺少“色调对比度”设置
+Tonal Contrast…	色调对比度…
+Tone Balance	色调平衡
+Tone balance	色调平衡
+Too many PSD channels	PSD 通道过多
+Too many PSD layers	PSD 图层过多
+Too many embedded color contexts	嵌入的颜色上下文过多
+Too many embedded color profiles	嵌入的颜色配置文件过多
+Too many text runs	文本区段过多
+Tools	工具
+Top	顶部
+Top Edges	顶部对齐
+Top left	左上
+Top right	右上
+Tracking	字距
+Transform	变换
+Transform Layer	变换图层
+Transform Layer Mask	变换图层蒙版
+Transform Layers	变换图层
+Transform Options	变换选项
+Transform Selection	变换选区
+Transform cancelled	已取消变换
+Transform handle	变换控制点
+Transform handle must be in 0..7	变换控制柄编号必须在 0 至 7 之间
+Transform hierarchy exceeds depth budget	变换层级超出深度上限
+Transform hierarchy repeats layer identity	变换层级中的图层标识重复
+Transform monitor color tile	转换显示器颜色图块
+Transform outline	变换轮廓
+Transform sampling	变换采样
+Transform scale percent	变换缩放百分比
+Translucent masked layer	带蒙版的半透明图层
+Transparent	透明
+Trim	裁切透明边缘
+Trim requires full resolution	修剪需要完整分辨率
+Truncated CMYK layer section	CMYK 图层区段不完整
+Truncated EXR image	EXR 图像不完整
+Truncated PNG chunk	PNG 数据块不完整
+Truncated PSD resource	PSD 资源不完整
+Truncated virtual file descriptor header	虚拟文件描述符头不完整
+Truncated virtual file descriptors	虚拟文件描述符不完整
+Type	文字
+Type (T)	文字 (T)
+Type Options	文字选项
+UNC image path requires a server and share	UNC 图像路径必须包含服务器名和共享名
+UUID generation failed	无法生成 UUID
+Unavailable: the LibRaw decoder used here applies no lens profile.	不可用，当前 LibRaw 解码器未应用镜头配置文件。
+Undo	撤销
+Undo %1	撤销%1
+Undocks and re-attaches the dock widget	切换面板停靠状态
+Unexpected depth model graph interface	深度估计模型的计算图接口不符合预期
+Unexpected depth model tensor format	深度估计模型的张量格式不符合预期
+Unexpected model graph interface	模型的计算图接口不符合预期
+Unexpected model tensor format	模型的张量格式不符合预期
+Unexpected or missing metadata fields	元数据字段多余或缺失
+Ungroup	取消编组
+Units	单位
+Unknown	未知
+Unknown bake target	未知的应用目标
+Unknown blend mode	未知的混合模式
+Unknown command	未知命令
+Unknown copied layer	找不到复制的图层
+Unknown enum value	未知的枚举值
+Unknown fault injection	未知的故障注入类型
+Unknown guide orientation	未知的参考线方向
+Unknown hue range	未知的色相范围
+Unknown release check failure	检查更新时发生未知错误
+Unknown sampling value	未知的采样值
+Unknown selection cursor mode	未知的选区光标模式
+Unknown selection cursor tool	未知的选区光标工具
+Unknown text alignment	未知的文本对齐方式
+Unlink Layer Mask	取消链接图层蒙版
+Unlink Mask	取消链接蒙版
+Unlink mask	取消链接蒙版
+Unlink mask:	取消链接蒙版：
+Unlink mask: %1	取消链接蒙版：%1
+Unmap display color tile	解除显示颜色图块映射
+Unprofiled CMYK cannot be assumed sRGB	无法将未指定配置文件的 CMYK 图像视为 sRGB 图像
+Unregistered command	未注册的命令
+Unsafe journal paths	保存日志中的路径不安全
+Unsafe payload path	更新文件路径不安全
+Unsafe payload path character	更新文件路径中包含不安全的字符
+Unsafe payload path component	更新文件路径中存在不安全的名称
+Unsaved Changes	尚未保存的更改
+Unsupported GIF disposal mode	不支持此 GIF 帧处置方式
+Unsupported PSD compression	不支持此 PSD 压缩方式
+Unsupported PSD version	不支持此 PSD 版本
+Unsupported Photoshop artboard bounds or folder properties	不支持此 Photoshop 画板的边界或图层组属性
+Unsupported RAW file: LibRaw does not recognise this format	不支持此 RAW 文件，LibRaw 无法识别其格式
+Unsupported RAW output layout	不支持此 RAW 输出布局
+Unsupported bounded JPEG preview format	不支持此受限的 JPEG 预览格式
+Unsupported deep filter kind	不支持此高位深滤镜类型
+Unsupported embedded PNG dimensions or sample format	不支持内嵌 PNG 的尺寸或采样格式
+Unsupported filter kind	不支持此滤镜类型
+Unsupported or malformed Photoshop artboard descriptor	Photoshop 画板描述符不受支持或格式无效
+Unsupported package entry	不支持此工程包条目
+Unsupported project color space	不支持此工程的颜色空间
+Unterminated virtual filename	虚拟文件名缺少结束符
+Untitled	未命名
+Untitled %1	未命名 %1
+Untitled.comp	未命名.comp
+Untrusted update signing key	更新签名密钥不受信任
+Up	向上
+Up and Down change hue by one degree. Hold Shift for ten degrees.	按上下方向键调整色相，每次 1°。按住 Shift 时每次调整 10°。
+Update	更新
+Update %1 is available.	有新版本 %1 可供更新。
+Update Available	有可用更新
+Update HTTP response was not successful	更新 HTTP 请求失败
+Update Shape Style	更新形状样式
+Update cancelled	已取消更新
+Update cancelled during health check	自检期间更新已取消
+Update cancelled. Active installed version:	已取消更新。当前安装版本：
+Update cancelled. Active installed version: %1.	更新已取消。当前安装版本为 %1。
+Update cancelled. The active installed version could not be read.	已取消更新，无法读取当前安装版本。
+Update cancelled. The active installed version could not be read. %1	更新已取消，无法读取当前安装版本。%1
+Update channel differs from installation	更新渠道与安装渠道不同
+Update channel mismatch	更新渠道不匹配
+Update channel mismatch or downgrade rejected	更新渠道不匹配或无法降级
+Update configuration is not a JSON object	更新配置不是 JSON 对象
+Update configuration must be an ordinary file	更新配置必须是普通文件
+Update downgrade rejected	已拒绝降级更新
+Update failed and automatic rollback could not complete; launcher recovery is required	更新失败，自动回滚未能完成。需要使用启动器恢复。
+Update file cannot be a directory or reparse point	更新文件不能是目录或重解析点
+Update file count exceeds limit	更新文件数量超过上限
+Update files must be an array	更新文件列表必须是数组
+Update has no Compositor.exe	更新包缺少 Compositor.exe
+Update installed. Restart Compositor when you are ready.	更新已安装。可以随时重启 Compositor。
+Update lock cannot be a reparse point	更新锁不能是重解析点
+Update metadata exceeds size limit	更新元数据超出大小限制
+Update metadata signature rejected	更新元数据签名被拒绝
+Update payload exceeds total size budget	更新文件总大小超出限额
+Update product/schema mismatch	更新产品或架构不匹配
+Update progress	更新进度
+Update source has an invalid length or contains a null character	更新源长度无效或包含空字符
+Update status	更新状态
+Updates are not configured for this development build. No update source is configured, and production updates are not available.	此开发版尚未配置更新，未设置更新源，也无法接收正式版更新。
+Updates are not configured for this development build. The installation version is invalid.	此开发版尚未配置更新，安装版本无效。
+Updates are not configured for this development build. This copy is not in a versioned installation.	此开发版尚未配置更新，当前副本未安装在按版本管理的目录中。
+Updating preview…	正在更新预览…
+Upright	透视校正
+Usage: Compositor --render-project project.comp --output result.png	用法：Compositor --render-project project.comp --output result.png
+Use Blur to retouch a mask. Clone, Healing, Smudge and Liquify edit image pixels.	请用模糊工具修饰蒙版。仿制、修复、涂抹和液化工具用于编辑图像像素。
+Use Layer > Convert HDR to 16-Bit before retouching	修饰前请先选择“图层 > 将 HDR 转换为 16 位”
+Use Layer > Convert HDR to 16-Bit before this spatial filter	使用此空间滤镜前，请选择“图层 → 将 HDR 转换为 16 位”。
+Use colored window controls on the left. Turn off for the native Windows title bar.	在窗口左侧使用彩色控制按钮。关闭此选项可使用 Windows 原生标题栏。
+Using software brush:	正在使用软件画笔：
+Using software brush: %1	正在使用软件画笔：%1
+Using software retouch coverage:	正在使用软件计算修饰范围：
+Using software retouch coverage: %1	正在使用软件计算修饰范围：%1
+Val:	明度：
+Values brighter than white and negative colors will be clipped. This conversion can be undone.	超过白点的亮度值和负颜色值将被截断。此转换可以撤销。
+Vectorscope	矢量示波器
+Verify staged payload	验证暂存的更新文件
+Verifying files and testing the installed version…	正在验证文件并测试已安装的版本…
+Version 1	版本 1
+Version 2	版本 2
+Version 3	版本 3
+Version 4	版本 4
+Version 5	版本 5
+Version 6	版本 6
+Version component exceeds limit	版本号字段超过上限
+Version directory contains a reparse point	版本目录中包含重解析点
+Version directory contains an unlisted payload	版本目录中包含未列出的更新文件
+Version directory is missing signed payloads	版本目录中缺少签名的更新文件
+Version must be strict major.minor.patch	版本号必须严格遵循“主版本号.次版本号.修订号”格式
+Vertical	垂直
+Vertical Centers	垂直居中对齐
+Vertical HD · 1080 × 1920	竖屏高清 · 1080 × 1920
+Vertical Photoshop text was rasterized and can't be retyped.	Photoshop 竖排文字已栅格化，无法再编辑文字内容。
+Vertical Spacing	垂直分布间距
+Vertical guide %1	垂直参考线 %1
+Vibrance	自然饱和度
+View	视图
+View scale must be finite and positive	视图缩放比例必须是有限正数
+Viewport composite job requires a receiver	视口合成任务需要指定接收对象
+Viewport composition cancelled	已取消视口合成
+Vignette	暗角
+Vignette Color	暗角颜色
+Vignette Feather	暗角羽化
+Vignette Highlights	暗角高光
+Vignette Midpoint	暗角中点
+Vignette Roundness	暗角圆度
+Vignette Style	暗角样式
+Vignette adjustments require format v20	“暗角”调整需要版本 20 或更高版本的工程格式
+Vignette color	暗角颜色
+Vignette…	暗角…
+Virtual directories are unsupported	不支持虚拟目录
+Virtual file descriptor count exceeds the transfer limit	虚拟文件描述符数量超过传输上限
+Virtual file descriptors require global memory	虚拟文件描述符需要全局内存
+Virtual global-memory contents are shorter than their declared size	虚拟全局内存内容小于声明的大小
+Virtual global-memory contents require a declared size	虚拟全局内存内容必须声明大小
+Virtual image capture requires a live UI owner	接收虚拟图像需要有效的界面窗口
+Virtual image completion callback threw	虚拟图像完成回调发生异常
+Virtual image contents do not match their declared size	虚拟图像内容与声明的大小不符
+Virtual image contents exceed their declared size	虚拟图像内容超过声明的大小
+Virtual image filename contains a path or invalid character	虚拟图像文件名含有路径或无效字符
+Virtual image filename has an unsupported suffix	不支持该虚拟图像文件的扩展名
+Virtual image filename has invalid trailing characters	虚拟图像文件名的末尾含有无效字符
+Virtual image filename is a reserved device name	虚拟图像文件名是系统保留的设备名称
+Virtual image filename length is invalid	虚拟图像文件名长度无效
+Virtual image is empty	虚拟图像为空
+Virtual image progress callback threw	虚拟图像进度回调发生异常
+Virtual image storage medium is unsupported	不支持此虚拟图像存储介质
+Virtual image stream returned an invalid byte count	虚拟图像流返回了无效的字节数
+Virtual image transfer cancelled	已取消传输虚拟图像
+Virtual image transfer exceeds its byte budget	虚拟图像传输超过字节数上限
+Visualize	显示范围
+Vivid Light	亮光
+Volumetric Light	体积光
+Volumetric Light exceeds transient allocation budget	体积光所需的临时内存超出上限
+Volumetric Light requires its prepared scene	请等待体积光场景准备完成
+Volumetric Light…	体积光…
+W :  %1 px\nH :  %2	宽：%1 px\n高：%2
+Wait for update health check	等待更新自检
+Waiting for the image provider to finish cancelling…	正在等待图像源完成取消操作…
+Wand	魔棒
+Wand (W)	魔棒 (W)
+Wand layers	魔棒取样图层
+Wand mode	魔棒模式
+Wand outline exceeds 8000000 edges	魔棒轮廓超过 800 万条边
+Wand parameters	魔棒参数
+Wand sample size	魔棒取样大小
+Wand tolerance	魔棒容差
+Watching the nearest existing ancestor until the profile key exists	在配置文件注册表项创建之前，将监视最近的现有上级项
+Web	网页
+Web · 1366 × 768	网页 · 1366 × 768
+Web · 1440 × 900	网页 · 1440 × 900
+What's New	更新内容
+White	白色
+White Balance	白平衡
+White · Reveal	白色 · 显示
+Whites	白色色阶
+Width	宽度
+Width in %1	宽度（%1）
+Width in centimeters	宽度（厘米）
+Width in inches	宽度（英寸）
+Width in millimeters	宽度（毫米）
+Width in pixels	宽度（像素）
+Width:height	宽高比
+Width:height, such as 4:5 or 3:2	宽高比，例如 4:5 或 3:2
+WinHTTP connect	建立 WinHTTP 连接
+WinHTTP open	初始化 WinHTTP
+WinHTTP redirect policy	设置 WinHTTP 重定向策略
+WinHTTP request	创建 WinHTTP 请求
+WinHTTP timeouts	设置 WinHTTP 超时
+Windows Imaging Component	Windows 图像处理组件
+Windows found an invalid display ICC profile	Windows 检测到显示器 ICC 配置文件无效
+Windows rejected the ICC profile	Windows 拒绝了此 ICC 配置文件
+Windows rejected the display ICC profile	Windows 拒绝了显示器 ICC 配置文件
+Windows reported no display profile; using sRGB (also the Advanced Color convention)	Windows 未提供显示器配置文件，将使用 sRGB 显示（符合高级颜色模式的约定）
+Windows returned incomplete PDF page pixels	Windows 返回的 PDF 页面像素不完整
+Windows returned unexpected PDF page dimensions	Windows 返回的 PDF 页面尺寸不符合预期
+Working on the layer…	正在处理图层…
+Works best with a distinct, opaque subject. Transparent objects, fine hair and fur may need manual mask cleanup.	主体清晰且不透明时效果最佳。透明物体、发丝和毛发等部分可能需要手动修整蒙版。
+Workspace drop completion callback threw	工作区拖放完成回调发生异常
+Write PNG sRGB declaration	写入 PNG sRGB 声明
+Write staged payload	写入暂存更新文件
+Write update metadata	写入更新元数据
+Writing the file	正在写入文件
+X position	X 位置
+Y position	Y 位置
+Yellow	黄色
+Yellow-Blue	黄色-蓝色
+Yellow-Blue value	黄色-蓝色数值
+Yellows	黄色
+Yellows Luminance	黄色明亮度
+Yellows Saturation	黄色饱和度
+Yes	是
+Yes to All	全部是
+Zoom	缩放
+Zoom Options	缩放选项
+Zoom percentage	缩放百分比
+\n… and %1 more	\n…另有 %1 个
+a shape without fill is kept as pixels	无填充的形状将保留为像素
+amount	数量
+and	和
+angle	角度
+blue	蓝色
+blues	蓝色
+calibration	校准
+centimeters	厘米
+choke	阻塞
+cm	厘米
+color	颜色
+copy	副本
+curve	曲线
+cyans	青色
+dashed strokes are kept as pixels	虚线描边将保留为像素
+degrees	度
+detail	细节
+details	细节
+differs from the first image (	与第一张图像的尺寸不同（
+distance	距离
+effect	效果
+effects	效果
+exposure	曝光度
+feather	羽化
+finished	已完成
+gamma	伽马值
+gaussian	高斯分布
+geometry	几何
+gradient fills are kept as pixels	渐变填充将保留为像素
+grading	颜色分级
+green	绿色
+greens	绿色
+has no embedded profile.	未嵌入配置文件。
+highlights	高光
+import destination was closed	导入目标已关闭
+in	英寸
+inches	英寸
+is assigned to	已分配给
+is available.	现已发布。
+is up to date.	已是最新版本。
+lens	镜头
+light	光线
+like the first image	，与第一张图像相同
+magentas	洋红
+midpoint	中点
+midtones	中间调
+millimeters	毫米
+mixer	混色器
+mm	毫米
+monochromatic	单色
+ms	毫秒
+none	无
+offset	偏移
+only rectangle and ellipse shapes become editable	只有矩形和椭圆可转换为可编辑的形状
+only solid colour fills become editable shapes	只有纯色填充才能转换为可编辑的形状
+only solid colour strokes become editable	仅纯色描边可继续编辑
+optics	光学
+percent	百分比
+pixels	像素
+pixels/inch	像素/英寸
+px	像素
+query the current profile again	重新查询当前配置文件
+radius	半径
+red	红色
+reds	红色
+roughness	粗糙度
+roundness	圆度
+sRGB · Transparent	sRGB · 透明
+seed	种子
+semi-transparent strokes are kept as pixels	半透明描边将保留为像素
+shadows	阴影
+sharpen	锐化
+size	大小
+slider	滑块
+strength	强度
+the corner radii could not be read	无法读取圆角半径
+the fill colour could not be read	无法读取填充颜色
+the path does not match the ellipse bounds	路径与椭圆边界不符
+the path does not match the rectangle bounds	路径与矩形边界不符
+the path does not match the rounded rectangle	路径与圆角矩形不符
+the path is not an axis-aligned rectangle	路径不是与坐标轴平行的矩形
+the shape bounds could not be read	无法读取形状边界
+the shape is empty	形状为空
+the shape is too large to edit	形状过大，无法编辑
+the stroke colour could not be read	无法读取描边颜色
+the stroke width could not be read or is too wide	无法读取描边宽度或描边过宽
+the vector path is compound, open, or truncated	矢量路径为复合路径、未闭合或不完整
+threshold	阈值
+tonal	色调对比度
+unavailable	不可用
+unequal corner radii are kept as pixels	半径不一致的圆角将保留为像素
+unknown module	未知模块
+unknown save failure	未知的保存错误
+unknown version	未知版本
+value	数值
+vignette	暗角
+white	白色
+width	宽度
+yellows	黄色
+· Feather %1 px	· 羽化 %1 px
+… and %1 more	…另有 %1 个
