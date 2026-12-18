@@ -14,7 +14,11 @@ BEGIN
   BLOCK "040904B0"
   BEGIN
    VALUE "CompanyName", "Compositor Windows contributors"
+#ifdef COMPOSITOR_PORTABLE
+   VALUE "FileDescription", "Compositor Windows - Portable (custom build)"
+#else
    VALUE "FileDescription", "Compositor Windows"
+#endif
    VALUE "FileVersion", COMPOSITOR_VERSION_STRING
    VALUE "ProductName", "Compositor Windows"
    VALUE "ProductVersion", COMPOSITOR_VERSION_STRING

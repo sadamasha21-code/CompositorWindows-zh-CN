@@ -4,7 +4,7 @@
 
 namespace compositor::logging {
 
-void install();
+void install(QString directory = {});
 void trace(const QString& message);
 QString logPath();
 

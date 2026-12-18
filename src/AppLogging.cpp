@@ -76,10 +76,10 @@ QString logPath() {
     return path;
 }
 
-void install() {
+void install(QString directory) {
     QMutexLocker lock(&mutex);
     if(installed)return;
-    auto directory=QStandardPaths::writableLocation(QStandardPaths::AppLocalDataLocation);
+    if(directory.isEmpty())directory=QStandardPaths::writableLocation(QStandardPaths::AppLocalDataLocation);
     if(directory.isEmpty())directory=QDir::homePath()+"/AppData/Local/CompositorWindows";
     directory+="/logs";
     QDir().mkpath(directory);
