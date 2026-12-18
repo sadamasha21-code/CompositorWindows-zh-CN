@@ -187,7 +187,26 @@ Manifest decodeManifest(const QJsonObject&o){Manifest m;if(string(o["format"])!=
             l.animation=std::move(animation);
         }
         m.images.push_back(image);m.masks.push_back(mask);m.animationImages.push_back(std::move(frameImages));d.layers.push_back(std::move(l));}
-    if(!optional(o,"guides")){if(version<8)fail("Guides require format v8");auto guides=array(o["guides"]);if(guides.size()>1000)fail("Guide count exceeds limit");for(auto value:guides){auto g=object(value);Guide guide;guide.id=uuid(g["id"]).toStdString();auto orientation=string(g["orientation"]);if(orientation=="horizontal")guide.horizontal=true;else if(orientation=="vertical")guide.horizontal=false;else fail("Unknown guide orientation");guide.position=number(g["position"]);if(std::abs(guide.position)>1000000)fail("Invalid guide");d.guides.push_back(std::move(guide));}}
+    if(!optional(o,"guides")){
+        if(version<8)fail("Guides require format v8");
+        const auto guides=array(o["guides"]);
+        if(guides.size()>1000)fail("Guide count exceeds limit");
+        std::unordered_set<std::string> guideIds;
+        for(auto value:guides){
+            const auto g=object(value);
+            Guide guide;
+            guide.id=uuid(g["id"]).toStdString();
+            if(!guideIds.insert(guide.id).second)fail("Duplicate guide UUID");
+            // Mac CanvasGuide stores axis. Earlier Windows projects stored orientation.
+            const auto axis=string(g.contains("axis")?g["axis"]:g["orientation"]);
+            if(g.contains("orientation")&&string(g["orientation"])!=axis)fail("Conflicting guide directions");
+            if(axis=="horizontal")guide.horizontal=true;
+            else if(axis=="vertical")guide.horizontal=false;
+            else fail("Unknown guide orientation");
+            guide.position=bounded(g["position"],-1000000,1000000);
+            d.guides.push_back(std::move(guide));
+        }
+    }
     graph(d);if(!m.project.activeLayer.empty()&&std::none_of(d.layers.begin(),d.layers.end(),[&](auto&l){return l.id==m.project.activeLayer;}))fail("Active layer does not exist");return m;
 }
 QJsonObject encodeManifest(const Document&d,const std::string&active){QJsonArray layers;for(auto&l:d.layers){if(!l.transform.valid())fail("Invalid transform");QJsonObject r{{"id",qstr(l.id)},{"name",qstr(l.name)},{"isVisible",l.visible},{"transform",encodeTransform(l.transform)},{"isGroup",l.group},{"opacity",l.opacity},{"blendMode",blendNames.at(size_t(l.blend))}};if(l.raster)r["imageFile"]=qstr(l.id+(l.deep&&l.deep->isHdr()?".exr":".png"));if(!l.parentId.empty())r["parentID"]=qstr(l.parentId);if(!l.maskSourceId.empty())r["maskSourceID"]=qstr(l.maskSourceId);if(l.mask){if(!l.mask->raster)fail("Missing mask raster");r["maskFile"]=qstr(l.id+".mask.png");r["maskEnabled"]=l.mask->enabled;r["maskLinked"]=l.mask->linked;if(l.mask->placement)r["maskPlacement"]=encodeTransform(*l.mask->placement);}if(!l.adjustmentJson.empty())r["adjustment"]=parseJson(QByteArray::fromStdString(l.adjustmentJson));if(!l.shapeJson.empty()&&l.raster)r["shape"]=parseJson(QByteArray::fromStdString(l.shapeJson));if(l.effects.specified)r["effects"]=encodeEffects(l.effects);if(l.animation){
@@ -196,7 +215,16 @@ QJsonObject encodeManifest(const Document&d,const std::string&active){QJsonArray
             frames.append(QJsonObject{{"imageFile",qstr(i==animation.selectedFrame?l.id+".png":l.id+".frame-"+std::to_string(i)+".png")},{"delayMs",frame.delayMs}});}
         r["windowsGif"]=QJsonObject{{"selectedFrame",int(animation.selectedFrame)},{"frames",frames}};
     }if(l.text){QJsonObject t{{"text",qstr(l.text->value)},{"fontFamily",qstr(l.text->fontFamily)},{"fontSize",l.text->fontSize},{"red",l.text->red},{"green",l.text->green},{"blue",l.text->blue},{"alpha",l.text->alpha}};auto writeRuns=[&](const char*key,const std::vector<TextRun>&values,bool font){if(values.empty())return;QJsonArray items;for(const auto&run:values){QJsonObject item{{"location",run.location},{"length",run.length}};if(font){item["fontFamily"]=qstr(run.fontFamily);item["fontSize"]=run.fontSize;if(!regularStyle(run.fontStyle))item["fontStyle"]=qstr(run.fontStyle);}else{item["red"]=run.red;item["green"]=run.green;item["blue"]=run.blue;}items.append(item);}t[key]=items;};writeRuns("colorRuns",l.text->colorRuns,false);writeRuns("fontRuns",l.text->fontRuns,true);if(!regularStyle(l.text->fontStyle))t["fontStyle"]=qstr(l.text->fontStyle);if(l.text->alignment==TextAlignment::Center)t["alignment"]="Center";else if(l.text->alignment==TextAlignment::Right)t["alignment"]="Right";if(l.text->tracking!=0)t["tracking"]=l.text->tracking;if(l.text->leading!=0)t["leading"]=l.text->leading;if(l.text->boxWidth&&l.text->boxHeight)t["boxSize"]=QJsonObject{{"width",*l.text->boxWidth},{"height",*l.text->boxHeight}};r["text"]=t;}layers.append(r);}
-    QJsonObject result{{"format","com.compositor.project"},{"version",formatVersion(d)},{"colorSpace","sRGB"},{"resolution",d.resolution},{"documentID",qstr(d.id)},{"width",d.width},{"height",d.height},{"layers",layers}};if(!active.empty())result["activeLayerID"]=qstr(active);if(!d.guides.empty()){QJsonArray guides;for(const auto&guide:d.guides)guides.append(QJsonObject{{"id",qstr(guide.id)},{"orientation",guide.horizontal?"horizontal":"vertical"},{"position",guide.position}});result["guides"]=guides;}if(d.cmykProfile)result["cmykProfile"]=QJsonObject{{"file","cmyk.icc"},{"name",qstr(d.cmykProfile->name)},{"sha256",qstr(d.cmykProfile->sha256)}};decodeManifest(result);graph(d);return result;}
+    QJsonObject result{{"format","com.compositor.project"},{"version",formatVersion(d)},{"colorSpace","sRGB"},{"resolution",d.resolution},{"documentID",qstr(d.id)},{"width",d.width},{"height",d.height},{"layers",layers}};if(!active.empty())result["activeLayerID"]=qstr(active);
+    if(!d.guides.empty()){
+        QJsonArray guides;
+        for(const auto&guide:d.guides){
+            const auto axis=guide.horizontal?"horizontal":"vertical";
+            guides.append(QJsonObject{{"id",qstr(guide.id)},{"axis",axis},{"orientation",axis},{"position",guide.position}});
+        }
+        result["guides"]=guides;
+    }
+    if(d.cmykProfile)result["cmykProfile"]=QJsonObject{{"file","cmyk.icc"},{"name",qstr(d.cmykProfile->name)},{"sha256",qstr(d.cmykProfile->sha256)}};decodeManifest(result);graph(d);return result;}
 fs::path marker(const fs::path&p){return p/L".compositor-transaction";}
 bool owns(const fs::path&p,const std::string&tx){return existsPath(marker(p))&&readFile(marker(p),128).toStdString()==tx;}
 struct Journal {std::string tx,phase;bool original{};fs::path stage,backup;};
